@@ -78,7 +78,8 @@ def filter_readout(data, truth, fits):
     for method in CORE:
         if method in fits:
             methods[method + "_residual"] = residuals(x, fits[method]["phase"])
-    y = [truth["arc"], np.column_stack((np.cos(truth["phase"]), np.sin(truth["phase"])))]
+    true_phase = truth["phase"].astype(float)
+    y = [truth["arc"].astype(float), np.column_stack((np.cos(true_phase), np.sin(true_phase)))]
     rows = []
     for name, z in methods.items():
         if x.shape != z.shape or not np.isfinite(z).all():
