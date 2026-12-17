@@ -20,6 +20,7 @@ SIM_METRICS = (
     "gene_aligned",
     "gene_native",
 )
+TIE = 1e-12
 
 
 def directions(values):
@@ -27,7 +28,7 @@ def directions(values):
     x = np.asarray(values)
     if not np.isfinite(x).all():
         raise ValueError("Nonfinite paired contrast")
-    tol = 1e-12
+    tol = TIE
     return {
         "positive": int((x > tol).sum()),
         "negative": int((x < -tol).sum()),
@@ -48,6 +49,43 @@ def distribution(x):
         "min": x.min(),
         "max": x.max(),
     }
+
+
+def mixture_joint(table):
+    """Compare phase recovery and gradient association on the same draws."""
+    rows = []
+    measures = (("agreement", "arc_gain"), ("native", "arc_native"), ("agreement", "arc_dcor"))
+    for panel, data in table[table.panel.isin(["mixed", "mixed_small"])].groupby("panel"):
+        for phase, gradient in measures:
+            if phase not in data or gradient not in data:
+                continue
+            wide = data.pivot(index="draw", columns="method", values=[phase, gradient])
+            for a, b in combinations((*CORE, "scprisma_alpha"), 2):
+                if a not in wide[phase] or b not in wide[phase]:
+                    continue
+                d = wide.loc[:, [(phase, a), (phase, b), (gradient, a), (gradient, b)]].dropna()
+                if d.empty:
+                    continue
+                if not np.isfinite(d.to_numpy()).all():
+                    raise ValueError("Nonfinite joint contrast")
+                p = d[phase, a] - d[phase, b]
+                g = d[gradient, a] - d[gradient, b]
+                rows.append(
+                    {
+                        "panel": panel,
+                        "phase": phase,
+                        "gradient": gradient,
+                        "first": a,
+                        "second": b,
+                        "n": len(d),
+                        "first_both": ((p > TIE) & (g < -TIE)).sum(),
+                        "second_both": ((p < -TIE) & (g > TIE)).sum(),
+                        "first_phase_only": ((p > TIE) & (g > TIE)).sum(),
+                        "first_gradient_only": ((p < -TIE) & (g < -TIE)).sum(),
+                        "ties": ((abs(p) <= TIE) | (abs(g) <= TIE)).sum(),
+                    }
+                )
+    return pd.DataFrame(rows)
 
 
 def simulation_tables(table):
@@ -131,6 +169,7 @@ def simulation_tables(table):
         "simulation_summary": pd.DataFrame(means),
         "simulation_contrasts": pd.DataFrame(contrasts),
         "mixture_change": pd.DataFrame(changes),
+        "mixture_joint": mixture_joint(table),
     }
 
 

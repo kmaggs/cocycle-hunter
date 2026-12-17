@@ -252,6 +252,84 @@ def simulations(root, folder, preview):
     finish(fig, folder, "simulation", preview)
 
 
+def joint(root, folder, preview):
+    """Each dot pairs two orders for the same simulated cells and expression panel."""
+    raw = pd.read_csv(root / "simulation.csv", float_precision="round_trip")
+    counts = pd.read_csv(root / "mixture_joint.csv") if not preview else None
+    table = raw[raw.panel == "mixed"]
+    fig = plt.figure(figsize=(7.45, 4.85))
+    guide(
+        fig,
+        0.10,
+        0.965,
+        ["Both favor cHunter", "Both favor comparator", "Split or tied"],
+        [TEAL, WARM, MUTED],
+        ["o", "s", "D"],
+    )
+    labels = [("pca", "PCA"), ("velocycle", "VeloCycle"), ("scprisma", "scPrisma"), ("scprisma_alpha", "scPrisma*")]
+    axes = [
+        ("A", "Circular ranks", "agreement", "arc_gain", 0.555),
+        ("B", "Original spacing", "native", "arc_native", 0.133),
+    ]
+    for letter, title, x, y, bottom in axes:
+        head(fig, 0.012, bottom + 0.335, letter, title)
+        wide = table.pivot(index="draw", columns="method", values=[x, y])
+        for k, (m, label) in enumerate(labels):
+            if preview and (m not in wide[x] or "chunter" not in wide[x]):
+                continue
+            dx = wide[x]["chunter"] - wide[x][m]
+            dy = wide[y][m] - wide[y]["chunter"]
+            valid = dx.notna() & dy.notna()
+            dx, dy = dx[valid], dy[valid]
+            better = (dx > 1e-12) & (dy > 1e-12)
+            worse = (dx < -1e-12) & (dy < -1e-12)
+            if not preview:
+                row = counts[
+                    (counts.panel == "mixed")
+                    & (counts["first"] == "chunter")
+                    & (counts.second == m)
+                    & (counts.gradient == y)
+                ]
+                if len(row) != 1 or len(dx) != 20:
+                    raise ValueError("Incomplete simulation pairs")
+                r = row.iloc[0]
+                if (len(dx), better.sum(), worse.sum()) != (r.n, r.first_both, r.second_both):
+                    raise ValueError("Paired coordinates disagree with the summary")
+            if max(abs(dx).max(), abs(dy).max()) > 1.025:
+                raise ValueError("Expand the plotting limits")
+            ax = fig.add_axes([0.09 + 0.229 * k, bottom, 0.20, 0.262])
+            ax.set_xlim(-1.06, 1.06)
+            ax.set_ylim(-1.06, 1.06)
+            ax.set_xticks([-1, -0.5, 0, 0.5, 1])
+            ax.set_yticks([-1, -0.5, 0, 0.5, 1] if k == 0 else [])
+            ax.spines["bottom"].set_visible(False)
+            ax.tick_params(axis="x", length=0, pad=2)
+            ax.grid(False)
+            ax.axhline(0, color="#859098", lw=0.6)
+            ax.axvline(0, color="#859098", lw=0.6)
+            ax.set_title(label, fontsize=8.3, pad=3, weight="bold")
+            if k == 0:
+                ax.set_ylabel("Reduction in\ngradient gain", labelpad=4)
+            for ids, color, shape in [
+                (better, TEAL, "o"),
+                (worse, WARM, "s"),
+                (~(better | worse), MUTED, "D"),
+            ]:
+                ax.scatter(
+                    dx[ids],
+                    dy[ids],
+                    color=color,
+                    marker=shape,
+                    s=16,
+                    alpha=0.77,
+                    linewidth=0.28,
+                    edgecolors="white",
+                    zorder=3,
+                )
+    fig.text(0.53, 0.046, "Cycle agreement of cHunter minus comparator", ha="center", fontsize=8.4)
+    finish(fig, folder, "joint", preview)
+
+
 def fibroblasts(root, folder, preview):
     data = pd.read_csv(root / "markers.csv")
     data = data[(data.scale == "rank") & (data.adjustment == "depth") & data.method.isin(METHODS)]
@@ -432,15 +510,15 @@ if __name__ == "__main__":
     parser.add_argument("--preview", action="store_true", help="Draw watermarked drafts only inside the run directory")
     parser.add_argument(
         "--panels",
-        choices=("sim", "cap", "mouse", "composition"),
+        choices=("sim", "cap", "mouse", "composition", "joint"),
         nargs="+",
-        default=["sim", "cap", "mouse", "composition"],
+        default=["sim", "cap", "mouse", "composition", "joint"],
     )
     options = parser.parse_args()
     style()
     root = WORK / "preview" if options.preview else OUT
     path = root / "figures" if options.preview else FIGURES
     for selected in options.panels:
-        {"sim": simulations, "cap": fibroblasts, "mouse": prostate, "composition": composition}[selected](
-            root, path, options.preview
-        )
+        {"sim": simulations, "cap": fibroblasts, "mouse": prostate, "composition": composition, "joint": joint}[
+            selected
+        ](root, path, options.preview)

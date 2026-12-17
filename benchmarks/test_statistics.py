@@ -23,7 +23,24 @@ from .statistics import (
     triplet_signs,
     wrap,
 )
-from .summaries import directions, prostate_contrasts
+from .summaries import directions, mixture_joint, prostate_contrasts
+
+
+def test_joint_draws_align_both_targets_and_keep_ties():
+    columns = ["panel", "method", "draw", "agreement", "arc_gain"]
+    pairs = [(0.8, 0.1), (0.4, 0.6), (0.7, 0.6), (0.1, -0.01), (0.5 + 1e-14, 0.7), (0.7, 0.2)]
+    frame = pd.DataFrame(
+        [("mixed", "pca", i, 0.5, 0.2) for i in reversed(range(len(pairs)))]
+        + [("mixed", "chunter", i, a, b) for i, (a, b) in enumerate(pairs)]
+        + [("mixed", "chunter", 9, 0.9, 0.1), ("circle", "pca", 9, 0.1, 0.8)],
+        columns=columns,
+    )
+    row = mixture_joint(frame).iloc[0]
+    assert row["first"] == "chunter" and row["second"] == "pca"
+    assert row.n == 6 and row.ties == 2
+    assert row.first_both == row.second_both == row.first_phase_only == row.first_gradient_only == 1
+    with pytest.raises(ValueError, match="duplicate"):
+        mixture_joint(pd.concat([frame, frame.iloc[:1]]))
 
 
 def test_prostate_differences_require_matching_draw_and_scale():

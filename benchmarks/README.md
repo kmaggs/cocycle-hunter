@@ -66,6 +66,8 @@ A complete run takes hours. For a small first run use `python -m benchmarks.run 
 
 A successful checkpoint is reused when its hashes match. Use `python -m benchmarks.audit --progress` to verify currently available fits. Retain failure records and inspect any discrepancy before a rerun. Use a different `CHUNTER_WORK` directory for a fresh campaign. Reruns across operating systems or BLAS libraries can differ numerically, especially for nearly uniform soft permutation matrices.
 
+With dense spliced and unspliced arrays, VeloCycle 0.1.0.5 prints `except` when its preprocessing helper switches from the sparse-matrix accessor to the dense input path. Use the per-fit status and audit results to check completion. On fibroblasts the adapter check also compares the full optimization histories between input paths.
+
 ### Score and audit
 
 ```bash

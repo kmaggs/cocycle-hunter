@@ -30,7 +30,7 @@ LINE = "#CBD8DA"
 BG = "#EEF4F3"
 SOURCE = "https://github.com/kmaggs/cocycle-hunter/tree/benchmarks/velocycle-scprisma/benchmarks"
 OUTFILE = HERE / "output/pdf/benchmark-report.pdf"
-PAGES = 8
+PAGES = 9
 
 
 def fonts():
@@ -195,7 +195,7 @@ def overview(doc, e):
     y = doc.section(y + 19, "How to read the comparison")
     doc.para(
         y,
-        "Separate phase accuracy from evidence that a cycle exists. The prostate VeloCycle calculation uses a single count matrix outside the paired cell-cycle workflow. Page 6 shows how the scores change when we preserve the fitted angles. Pages 7 and 8 give software checks and methods.",
+        "Phase accuracy and evidence for a cycle are separate questions. The prostate VeloCycle fit uses one count matrix outside the paired cell-cycle workflow. Pages 6–7 examine angle spacing and joint outcomes in mixtures. Pages 8–9 give software checks and methods.",
         9.3,
         MUTED,
     )
@@ -392,6 +392,50 @@ def spacing_page(doc, e):
     )
 
 
+def joint_page(doc, e):
+    y = doc.title(
+        "Checks   /   Simulated mixtures",
+        "Two outcomes in the same draw",
+        "Did one method recover the cycle better while also picking up less of the unrelated gradient? We compared fitted orders on the same 3,000 cells in each of 20 simulations.",
+    )
+    y = doc.figure("joint", y + 12, 471)
+    y = doc.para(
+        y + 3,
+        "Each dot compares cHunter with the method above the panel. To the right of zero, cHunter tracks the true cycle more closely. Above zero, it predicts less of the gradient (comparator gain minus cHunter gain). The upper right favors cHunter on both measures. The lower left favors the comparator on both. Some dots overlap.",
+        8.7,
+        MUTED,
+    )
+    for gradient, label in (("arc_gain", "A    Circular ranks"), ("arc_native", "B    Original spacing")):
+        y = doc.section(y + 8, label)
+        rows = []
+        for m in (*CORE[1:], "scprisma_alpha"):
+            v = e.joint(m, gradient)
+            rows.append(
+                [
+                    DISPLAY.get(m, "scPrisma*"),
+                    v.first_both,
+                    v.second_both,
+                    v.first_phase_only,
+                    v.first_gradient_only,
+                    v.ties,
+                ]
+            )
+        y = doc.table(
+            y + 3,
+            ["Comparator", "cHunter both", "Other both", "Cycle only", "Gradient only", "Tied"],
+            rows,
+            [0.22, 0.165, 0.165, 0.16, 0.18, 0.11],
+            step=16,
+            font=8.4,
+        )
+    doc.para(
+        y + 9,
+        "Cycle only and Gradient only count draws favoring cHunter on just that measure and its comparator on the other. Tied includes a tie on either measure. The star marks fitted α. We added this descriptive check after seeing partial results. Counts ignore the size of a difference. Both orders can be weak even when one scores better.",
+        8.5,
+        MUTED,
+    )
+
+
 def sensitivity_page(doc, e):
     y = doc.title(
         "Checks   /   Model choices",
@@ -539,6 +583,7 @@ if __name__ == "__main__":
         prostate_page,
         composition_page,
         spacing_page,
+        joint_page,
         sensitivity_page,
         methods_page,
     ):

@@ -44,6 +44,13 @@ class Evidence:
     def change(self, name, metric="agreement"):
         return self.one("mixture_change", method=name, first="mixed", minus="circle", metric=metric)
 
+    def joint(self, second, gradient="arc_gain"):
+        row = self.one("mixture_joint", panel="mixed", first="chunter", second=second, gradient=gradient)
+        counts = row[["first_both", "second_both", "first_phase_only", "first_gradient_only", "ties"]]
+        if row.n != 20 or counts.sum() != row.n:
+            raise ValueError("Incomplete joint comparison")
+        return row
+
     def compare(self, a, b, metric="agreement", panel="mixed"):
         return self.one("simulation_contrasts", first=a, minus=b, metric=metric, panel=panel)
 

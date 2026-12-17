@@ -202,6 +202,14 @@ def check_tables(tables, root):
     require(len(targets) == len(set(targets)) and not set(targets) & set(cfg["anchors"]), "validation targets")
     for (key, _, _, _), block in tables["markers"].groupby(["task", "method", "scale", "adjustment"]):
         require(sorted(block.gene) == sorted(cfg["panels"][key]["validation"]), key + " held-out targets")
+    joint = tables["mixture_joint"]
+    scores = tables["simulation"]
+    for row in joint.itertuples():
+        total = row.first_both + row.second_both + row.first_phase_only + row.first_gradient_only + row.ties
+        subset = scores[scores.panel == row.panel]
+        a = set(subset.loc[subset.method == row.first, "draw"])
+        b = set(subset.loc[subset.method == row.second, "draw"])
+        require(total == row.n == len(a & b), row.panel + " matched outcomes")
     for name, expected_table in summarize(tables).items():
         actual = tables[name]
         pd.testing.assert_frame_equal(
