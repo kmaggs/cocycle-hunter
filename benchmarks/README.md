@@ -6,7 +6,7 @@ We compare cHunter, a PC1–PC2 angle, [VeloCycle](https://doi.org/10.1038/s4159
 |---|---|---|
 | **Simulated processes** | Counts from a cycle alone, a cycle with an independent gradient and a second recurrent model | Recovery of the true phase and gene peaks, prediction of the unrelated gradient, and behavior on negative controls |
 | **Cultured fibroblasts** | Training genes from human cells undergoing the cell cycle | Whether inferred order predicts expression of 73 markers held out across five folds, and the direction of spliced versus unspliced RNA peak separation |
-| **Mouse prostate regeneration** | Androgen-response counts in shuffled L1 cells sampled from 22 libraries | Whether the inferred order recovers the sequence of 11 experimental stages, how tightly each stage clusters and whether late regeneration approaches intact samples |
+| **Mouse prostate regeneration** | Androgen-response counts in shuffled L1 cells from 22 libraries, with a paired L1/L2/L3 sensitivity | Whether the inferred order recovers the sequence of 11 experimental stages, how tightly each stage clusters and whether late regeneration approaches intact samples |
 
 The simulation measures accuracy against a known phase. The biological datasets supply indirect validation. They contain no ground-truth phase for individual sequenced cells. No comparison here estimates or validates RNA velocity.
 
@@ -31,6 +31,7 @@ python -m benchmarks.acquire
 python -m benchmarks.simulate
 python -m benchmarks.fibroblasts
 python -m benchmarks.prostate
+python -m benchmarks.luminal prepare
 ```
 
 [Capolupo fibroblasts](https://zenodo.org/records/12517650) and [Karthaus prostate](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE146811) come from their public deposits. The code verifies the inputs before fitting. The simulation uses the existing [Lederer generator](../examples/Synthetic/lederer_utils.py) and the [recurrent model](simulate.py). Model inputs contain counts, depths and a feature mask. Distinct truth files contain cell IDs, outcomes and annotation fields. Time labels are used to balance sampling and evaluate predictions only.
@@ -44,6 +45,7 @@ python -m benchmarks.prisma_spectrum
 python -m benchmarks.sensitivity chunter2_su
 python -m benchmarks.ring_nulls
 python -m benchmarks.full_ring
+python -m benchmarks.luminal fit
 ```
 
 `benchmarks.run` runs the main comparison and most sensitivities. It fits the 100-step scPrisma ordering before the reduced mixture filter. The two additional scPrisma commands check the CPU tutorial and a matched change in alpha estimation. The ring tests operate on the cHunter geometry. Use [DIAGNOSTICS.md](DIAGNOSTICS.md) to distinguish the exploratory full-size topology analysis from the smaller prespecified controls.
@@ -65,12 +67,52 @@ A successful checkpoint is reused when its hashes match. Use `python -m benchmar
 ### Score and audit
 
 ```bash
+python -m benchmarks.provenance
 python -m benchmarks.audit
 python -m benchmarks.evaluate
 python -m benchmarks.exact_test
+python -m benchmarks.luminal score
+python -m benchmarks.recheck
 ```
 
 A full analysis checks the planned fits, input and truth fingerprints, source hashes, array shapes, rounded permutations and training histories. The exact stage test enumerates all 1,814,400 distinct assignments up to rotation and reversal. It checks the primary Monte Carlo calculation. Development previews are segregated under the work directory.
 
 Runtime is elapsed time per operation under concurrent CPU load, including any first-use package compilation. Memory is the worker's cumulative high-water mark. Neither is a controlled performance comparison. The records preserve numerical warnings even when the results pass finite-value and independent consistency checks.
 
+The pooled luminal check has a distinct working directory and adds 200 fits to the initial 1,678. It pairs each L1 draw with one draw from the eligible L1, L2 and L3 cells in the same libraries. The sampling design and timing of this addition are in [DIAGNOSTICS.md](DIAGNOSTICS.md). `luminal prepare` needs the L1 inputs and original GEO files. It never changes them. `luminal score` reads the finished primary predictions.
+
+### Check the release
+
+From a checkout containing the results, the following command verifies recorded predictions, denominators, source hashes and tables without downloading expression data or retraining the models.
+
+```bash
+source benchmarks/env.sh
+python -m benchmarks.verify_release
+```
+
+For a closer check, run the input preparation commands and `python -m benchmarks.recheck`. This recalculates held-out marker predictions and RNA peaks with pivoted QR, checks gradient gains, and counts chronologically ordered stage triplets directly, including both library series. The [GEO reader](geo_counts.py) streams the two large DEFLATE chunks in bounded blocks. It verifies the sparse indices, nonzero integer counts, annotation join and selected feature identities.
+
+### Build a fresh report
+
+The figures and report use an independent publishing environment. The TeX inserts are generated from completed numerical tables. Build these after scoring and review any errors or failed comparisons before recording new checksums.
+
+```bash
+uv venv --python 3.10.17 benchmarks/.run/publishing
+publisher=benchmarks/.run/publishing/bin/python
+uv pip install --python "$publisher" -r benchmarks/publication-requirements.txt
+"$publisher" -m benchmarks.plots
+"$publisher" -m benchmarks.report
+python -m benchmarks.paper
+python -m benchmarks.verify_release --record
+python -m benchmarks.verify_release
+```
+
+The independent input replay uses the active environment unless `--python` specifies another interpreter. To reproduce the fresh-environment check in the original run, use the commands below after generating inputs. This step creates the provenance file, so it precedes the final checksum step.
+
+```bash
+clean="$PWD/benchmarks/.run/reproduce"
+BENCHMARK_VENV="$clean/venv" CHUNTER_WORK="$clean" bash benchmarks/setup.sh
+python -m benchmarks.provenance --python "$clean/venv/bin/python"
+```
+
+The historical 29-gene comparison uses the raw-count workflow on both cell populations. It isolates the feature panel within the benchmark. It cannot reproduce a separate analysis with density selection, smoothing, a broader baseline, or a different normalization.
