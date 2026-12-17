@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Prostate regeneration · Paired luminal cell orders</title>
+<style>
+:root {
+ color-scheme:light dark;
+ --bg:light-dark(#fff,#102028); --fg:light-dark(#152f39,#ecf6f8);
+ --note:light-dark(#496370,#b0c8d0); --line:light-dark(#d2dfe3,#3a505a);
+ --wash:light-dark(#f0f6f5,#1d343e); --l1:light-dark(#384f82,#9cbdf6);
+ --all:light-dark(#007264,#57d6bc); --connector:light-dark(#91aaa9,#839ea0);
+}
+* {box-sizing:border-box}
+body {background:var(--bg); color:var(--fg); font:15px/1.46 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; margin:0}
+main {width:min(100%,1024px); margin:auto; padding:clamp(16px,4vw,44px)}
+h1,h2,p {margin:0}
+.eyebrow {font-size:12px; font-weight:650; text-transform:uppercase; letter-spacing:.11em; color:var(--all)}
+h1 {margin:5px 0 8px; font:500 clamp(27px,4.5vw,40px)/1.2 Georgia,serif; letter-spacing:-.02em}
+h2,summary {font-size:18px; font-weight:620; letter-spacing:-.01em}
+p {color:var(--note); max-width:86ch}
+form {display:grid; grid-template-columns:1fr 1.4fr 1fr 1fr; gap:12px; margin:21px 0 16px}
+label {font-size:13px; font-weight:550; color:var(--note); display:block; min-width:0}
+select {
+ width:100%; min-height:42px; font-family:inherit; font-size:15px; font-weight:400; line-height:1.2;
+ color:var(--fg); background-color:var(--bg); border:1px solid var(--connector);
+ border-radius:6px; padding:8px; margin:5px 0 0;
+}
+table {width:100%; table-layout:fixed; font-variant-numeric:tabular-nums; border-collapse:collapse}
+th,td {text-align:right; padding:7px 5px; border-bottom:1px solid var(--line); vertical-align:middle}
+th:first-child,td:first-child {text-align:left}
+thead th {font-size:12px; font-weight:560; color:var(--note); line-height:1.28}
+tbody th {font-weight:550}
+#scores {margin-bottom:8px}
+#scores td {font-size:17px}
+#scores thead {background:var(--wash)}
+#scores th,#scores td {padding:10px 11px}
+#scores th:first-child {width:24%}
+#scores td:nth-child(2) {font-weight:620}
+small,.note {font-size:13px; color:var(--note)}
+#point {display:flex; align-items:baseline; gap:6px 22px; flex-wrap:wrap; justify-content:space-between; margin:23px 0 7px}
+.legend {display:inline-flex; align-items:center; gap:7px; font-size:14px; text-align:left}
+.dot {width:11px; height:11px; display:inline-block; flex-shrink:0; background:var(--bg); border:2px solid var(--l1); border-radius:50%}
+.dot.pooled {border:0; border-radius:1px; background:var(--all)}
+#means {font-size:14px}
+#means th:first-child {width:11%}
+#means th:nth-child(2) {width:11%}
+#means th:nth-child(3) {width:46%; text-align:center}
+#means th:nth-child(4),#means th:nth-child(5) {width:10%}
+#means th:last-child {width:12%}
+#means td:nth-child(4) {color:var(--l1)}
+#means td:nth-child(5) {color:var(--all)}
+#means td:nth-child(3),#means th:nth-child(3) {padding:0 17px}
+#means tr.emphasis {background:var(--wash)}
+#means tr.separator th,#means tr.separator td {border-top:2px solid var(--connector)}
+.track {position:relative; height:32px}
+.track i {position:absolute; width:1px; height:100%; top:0; background:var(--line)}
+.track .segment {position:absolute; height:2px; top:calc(50% - 1px); background:var(--connector)}
+.track .dot {position:absolute; top:50%; transform:translate(-50%,-50%)}
+.track .dot:not(.pooled) {width:13px; height:13px}
+.track .pooled {width:8px; height:8px}
+.ticks {display:flex; justify-content:space-between; color:var(--note); font-size:12px; padding:5px 0}
+.ticks span {width:0; display:flex; justify-content:center; white-space:nowrap}
+#guide {margin-top:10px}
+details {margin-top:18px; border-top:1px solid var(--line); padding-top:14px}
+summary {cursor:pointer; padding:.25em 0}
+details p {margin:6px 0 12px; font-size:14px}
+#triple {max-width:375px; display:block}
+#walk {margin-top:10px; font-size:14px}
+#walk th:first-child {width:25%}
+#walk td:last-child {font-weight:560}
+footer {font-size:13px; color:var(--note); margin:23px 0 0; border-top:1px solid var(--line); padding-top:15px}
+footer p+p {margin-top:6px}
+@media(max-width:720px){
+ form {grid-template-columns:1fr 1fr}
+ #means th:nth-child(3) {width:35%}
+ #means th:first-child {width:14%}
+ #means th:nth-child(2) {width:12%}
+ #means th:nth-child(4),#means th:nth-child(5) {width:12%}
+ #means th:last-child {width:15%}
+ #scores th,#scores td {padding:9px 5px}
+ #scores td {font-size:15px}
+ #means td:nth-child(3),#means th:nth-child(3) {padding:0 10px}
+}
+@media(max-width:520px){
+ body {font-size:14px}
+ form {gap:10px}
+ select {min-height:44px; font-size:16px; padding:6px 2px}
+ .wide {display:none}
+ thead th,small,.note {font-size:12px}
+ #means {font-size:13px}
+ th,td,#scores th,#scores td {padding:7px 2px}
+ #scores th:first-child {width:22%}
+ #scores td {font-size:13px}
+ #scores .legend {font-size:12px; gap:4px}
+ #means th:first-child {width:16%}
+ #means th:nth-child(2) {width:12%}
+ #means th:nth-child(3) {width:36%}
+ #means th:nth-child(4),#means th:nth-child(5) {width:18%}
+ #walk th:first-child {width:20%}
+ #walk td,#walk th {font-size:12px}
+ .ticks span:nth-child(2),.ticks span:nth-child(4) {display:none}
+}
+@media(max-width:370px){form {grid-template-columns:1fr} #means{font-size:12px}}
+@media print {main {padding:0} details {break-inside:avoid} body {font-size:12px}}
+</style>
+<main id="prostate-view">
+<header>
+<div class="eyebrow">Mouse prostate · GSE146811</div>
+<h1>Does including L2 and L3 change the order?</h1>
+<p>Each fit uses 100 cells per stage from two libraries. Time labels enter only after fitting. The pooled sample replaces some L1 cells with L2 and L3 cells from the same libraries.</p>
+</header>
+<form>
+<label>Method<select id="method"><option value="chunter">cHunter</option><option value="pca">PCA angle</option><option value="velocycle">VeloCycle</option><option value="scprisma">scPrisma</option></select></label>
+<label>Androgen panel<select id="panel"><option value="prostate">Hallmark</option><option value="prostate_legacy">Historical 29</option></select></label>
+<label>Angle spacing<select id="mode"><option value="rank">Circular ranks</option><option value="native">Original angles</option></select></label>
+<label>Paired draw<select id="seed"></select></label>
+</form>
+<table id="scores" aria-label="Chronological agreement and return">
+<thead><tr><th>Cells</th><th>Mean order<br>20 draws</th><th>Order<br>this draw</th><th>Triples<br>of 165</th><th>Return<br>rad</th></tr></thead>
+<tbody>
+<tr><th scope="row"><span class="legend"><i class="dot"></i>L1</span></th><td></td><td></td><td></td><td></td></tr>
+<tr><th scope="row"><span class="legend"><i class="dot pooled"></i>L1–L3</span></th><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+<p class="note" id="status" aria-live="polite"></p>
+<section>
+<div id="point"><h2>Stage distance from intact</h2><span class="note" id="cohort"></span></div>
+<table id="means" aria-label="Angular distance of each stage mean from the intact mean in radians">
+<thead>
+<tr><th>Stage</th><th>L2+L3<br>of 100</th>
+<th>Distance in radians<div class="ticks" aria-hidden="true"><span>0</span><span>π/4</span><span>π/2</span><span>3π/4</span><span>π</span></div></th>
+<th>L1</th><th>L1–L3</th><th class="wide">Change</th></tr>
+</thead>
+<tbody id="stageRows"></tbody>
+</table>
+<p id="guide" class="note">C and R are days after castration and androgen add-back. A positive return means the R28 stage mean lies closer to intact than C28. The shortest distance ignores direction. Stage order uses direction as well.</p>
+</section>
+<details open>
+<summary>Inspect one of the 165 triples</summary>
+<p>Choose three stages in chronological order. Each fit allows one reversal for all triples together. Starting at the first stage, the second must come before the third around the circle. Ties receive half a point.</p>
+<label>Chronological sequence<select id="triple"></select></label>
+<table id="walk" aria-label="Forward distances in radians from the first stage after one global orientation">
+<thead><tr><th>Cells</th><th id="bLabel"></th><th id="cLabel"></th><th>Order</th></tr></thead>
+<tbody>
+<tr><th scope="row">L1</th><td></td><td></td><td></td></tr>
+<tr><th scope="row">L1–L3</th><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+<p class="note" id="strength"></p>
+</details>
+<details>
+<summary>What changes when we change spacing?</summary>
+<p>Ranks place cells at equal intervals, retaining midranks for ties. They can stretch a narrow arc across a full turn. Stage means can move even when individual cell order stays fixed. scPrisma returns a permutation, so both views use equal spacing for this method.</p>
+<p>The table shows the mean of 20 triplet scores, then the selected draw’s score, number of correctly ordered triples and return. The 20 draws reuse the same 22 libraries. They measure sensitivity to sampling. The stage triples are dependent, and chance agreement exceeds 50% because the scoring rule allows a global reversal.</p>
+<p>The L1 rank analysis with the Hallmark panel is primary. Pooling includes all three luminal subtypes and was added after fitting began. A change in eligible genes can accompany sampling. Both panels use raw UMI counts, without imputation or density filtering. The historical panel uses the original 29 candidate genes with this common preprocessing.</p>
+<p>VeloCycle uses total counts as an exploratory proxy. The comparison concerns the chronology of one intervention and recovery. It cannot establish repeated cycling, velocity or elapsed time.</p>
+</details>
+<footer><p>Each draw contains 1,100 cells. All displayed distances are in radians. Differences use unrounded values. The paired data come from the released cell orders and gene panels for the same draw.</p></footer>
+<noscript>Turn on JavaScript for the paired comparison. The numerical results are also in the luminal paired and summary tables.</noscript>
+<script type="application/json" id="measured">REPLACE_WITH_MEASURED_DATA</script>
+<script>
+(() => {
+  "use strict";
+  const get = id => document.getElementById(id);
+  const data = JSON.parse(get("measured").textContent);
+  const seeds = Object.keys(data.draws).sort();
+  const options = (element, rows) => rows.forEach(([value, label]) => element.add(new Option(label, value)));
+  options(get("seed"), seeds.map((key, i) => [key, String(i + 1) + " · " + key]));
+  options(get("triple"), data.triples.map((indices, i) => [i, indices.map(n => data.labels[n]).join(" → ")]));
+  get("triple").selectedIndex = data.triples.findIndex(([a,b,c]) => a === 0 && b === 4 && c === 10);
+  const numeric = (value, places=2) => value.toFixed(places);
+  const pct = n => (100 * n / 165).toFixed(1) + "%";
+  const signed = (n, k=2) => (n < 0 ? "−" : n > 0 ? "+" : "") + numeric(Math.abs(n), k);
+  const point = (tag, cls, parent, value) => {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (value !== undefined) el.textContent = value;
+    parent.append(el);
+    return el;
+  };
+  const mean = values => values.reduce((x, y) => x + y, 0) / values.length;
+  const rows = data.labels.map((text, i) => {
+    const row = point("tr", [4,10].includes(i) ? "emphasis" : [1,5].includes(i) ? "separator" : "", get("stageRows"));
+    point("th", "", row, text).scope = "row";
+    const count = point("td", "", row);
+    const track = point("div", "track", point("td","",row));
+    track.setAttribute("aria-hidden","true");
+    [0,25,50,75,100].forEach(x => point("i","",track).style.left = x + "%");
+    const stem = point("div","segment",track);
+    const left = point("div","dot",track);
+    const right = point("div","dot pooled",track);
+    const values = [point("td","",row), point("td","",row), point("td","wide",row)];
+    return {count,stem,left,right,values};
+  });
+  function draw() {
+    const seed = get("seed").value;
+    const panel = get("panel").value;
+    const group = [panel, get("method").value, get("mode").value].join("/");
+    const all = data.panels[group];
+    const pair = all[seed];
+    const avg = pair.map((_, j) => mean(seeds.map(k => all[k][j].correct)));
+    const {rows:summary} = get("scores").tBodies[0];
+    pair.forEach((entry,j) => {
+      const cols = [pct(avg[j]),pct(entry.correct),entry.correct,signed(entry.return)];
+      cols.forEach((text,k) => summary[j].cells[k+1].textContent = text);
+    });
+    const delta = (x,y) => signed(100 * (y - x) / 165, 2);
+    get("status").textContent = "Pooled minus L1 in percentage points · " + delta(avg[0],avg[1]) +
+       " across draws and " + delta(pair[0].correct,pair[1].correct) + " for this draw.";
+    const [l2,l3] = data.draws[seed];
+    const [g1,g2] = data.genes[panel+"_"+seed];
+    const sum = v => v.reduce((x,y) => x+y,0);
+    get("cohort").textContent = sum(l2)+" L2 · "+sum(l3)+" L3 · "+(g1 === g2 ? g1+" genes per fit" : g1+" L1 genes · "+g2+" pooled genes");
+    rows.forEach(({count,stem,left,right,values},i) => {
+      count.textContent = l2[i] + l3[i];
+      const [a,b] = pair.map(r => Math.abs(r.angle[i]));
+      const percent = r => Math.max(0,Math.min(100,r*100/Math.PI)) + "%";
+      left.style.left = percent(a);
+      right.style.left = percent(b);
+      stem.style.left = percent(Math.min(a,b));
+      stem.style.width = percent(Math.abs(a-b));
+      [numeric(a),numeric(b),signed(b-a)].forEach((val,k) => values[k].textContent = val);
+    });
+    const t = Number(get("triple").value);
+    const [a,b,c] = data.triples[t];
+    get("bLabel").textContent = "To "+data.labels[b]+" (rad)";
+    get("cLabel").textContent = "To "+data.labels[c]+" (rad)";
+    const lines = get("walk").tBodies[0].rows;
+    const score = {"+":"Correct", "-":"Reversed", "=":"Tie"};
+    const context = pair.map((r,j) => {
+      const arc = i => (r.angle[i] - r.angle[a] + 2*Math.PI) % (2*Math.PI);
+      const digits = Math.abs(arc(b)-arc(c)) < 0.001 ? 5 : 3;
+      const out = [numeric(arc(b),digits),numeric(arc(c),digits),score[r.triples[t]]];
+      out.forEach((val,k) => lines[j].cells[k+1].textContent = val);
+      return [a,b,c].map(i => numeric(r.strength[i])).join(", ");
+    });
+    get("strength").textContent = "From " + data.labels[a] + " in the chosen direction. Mean resultant lengths for these three stages are "+
+       context[0]+" in L1 and "+context[1]+" in L1–L3. A value near zero means the stage direction can be unstable.";
+  }
+  ["method","panel","mode","seed","triple"].forEach(id => get(id).addEventListener("change", draw));
+  draw();
+})();
+</script>
+</main>

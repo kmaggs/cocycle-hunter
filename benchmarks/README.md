@@ -73,6 +73,7 @@ python -m benchmarks.evaluate
 python -m benchmarks.exact_test
 python -m benchmarks.luminal score
 python -m benchmarks.recheck
+python -m benchmarks.viewer
 ```
 
 A full analysis checks the planned fits, input and truth fingerprints, source hashes, array shapes, rounded permutations and training histories. The exact stage test enumerates all 1,814,400 distinct assignments up to rotation and reversal. It checks the primary Monte Carlo calculation. Development previews are segregated under the work directory.
@@ -80,6 +81,8 @@ A full analysis checks the planned fits, input and truth fingerprints, source ha
 Runtime is elapsed time per operation under concurrent CPU load, including any first-use package compilation. Memory is the worker's cumulative high-water mark. Neither is a controlled performance comparison. The records preserve numerical warnings even when the results pass finite-value and independent consistency checks.
 
 The pooled luminal check has a distinct working directory and adds 200 fits to the initial 1,678. It pairs each L1 draw with one draw from the eligible L1, L2 and L3 cells in the same libraries. The sampling design and timing of this addition are in [DIAGNOSTICS.md](DIAGNOSTICS.md). `luminal prepare` needs the L1 inputs and original GEO files. It never changes them. `luminal score` reads the finished primary predictions.
+
+Open `benchmarks/output/prostate.html` locally to compare stage means before and after pooling. Choose a method, panel, angle spacing and draw. The first table gives mean agreement across draws and the selected pair's scores. The connected dots show each stage's shortest angular distance from intact, which is invariant to direction. The individual triplet comparison below it uses forward angles and the single global direction of each fit. The page works offline and uses only aggregate stage measurements.
 
 ### Check the release
 

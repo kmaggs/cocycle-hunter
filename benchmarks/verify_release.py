@@ -260,6 +260,7 @@ def checksum_list(root):
         *(root / "luminal").glob("*"),
         *HERE.glob("*.py"),
         *HERE.glob("*.md"),
+        *HERE.glob("*.html"),
         *HERE.glob("*.sh"),
         *(HERE / "panels").glob("*.tsv"),
         *HERE.glob("*.txt"),
@@ -271,6 +272,7 @@ def checksum_list(root):
         ROOT / "src/chunter/data_utils.py",
         *(HERE / "figures").glob("*"),
         *(HERE / "output/pdf").glob("*.pdf"),
+        *(HERE / "output").glob("*.html"),
         *(HERE / "paper").glob("*.tex"),
     ]
     entries = []
@@ -293,9 +295,11 @@ def verify(root, record=False):
     check_tables(tables, root)
     check_provenance(tables, root)
     from .luminal_results import verify as verify_luminal
+    from .viewer import verify_viewer
 
     require(root == OUT, "Use CHUNTER_OUT to select another results directory")
     verify_luminal()
+    verify_viewer(root)
     checks = checksum_list(root)
     path = root / "SHA256SUMS"
     if record:
