@@ -52,3 +52,7 @@ On 17 December, after seeing the first isolated and mixed 3,000-cell fitted-alph
 ## Spacing of prostate angles
 
 On 17 December we saw concentrated cHunter angles and a difference between rank and native return in the first three L1 fits. Both scales were already part of the L1 protocol. Before fitting any pooled cells we added a descriptive analysis using the original angle spacing for both members of the pooled comparison on both panels. Report chronology and endpoint return on both scales for each circular method. Linear controls retain only their rank-based chronology score. Rank spacing answers a question about order and can stretch a narrow occupied arc around the full circle. An angular contrast after ranking is a distance in this transformed space. Neither scale establishes physical time or repeated cycling.
+
+## Numerical ties in descriptive counts
+
+In a partial-table replay on 17 December, rounding intermediate values to 12 significant figures changed a sign count for simulated gene-peak agreement. The two paired differences were about −1.1 × 10⁻¹⁶ and +2.2 × 10⁻¹⁶. We now preserve round-trip precision and count paired differences of absolute size at most 10⁻¹² as numerical ties when reporting directions across simulation draws or marker genes. This convention has no effect on the estimates, intervals, stage tests or returned orders.

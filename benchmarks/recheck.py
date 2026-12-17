@@ -130,10 +130,13 @@ def validate_sim(key, table, truth, est):
 
 
 def run(root=OUT, inputs=INPUTS):
-    replay = json.loads((root / "provenance.json").read_text())["input_replay"]
-    for name, digest in replay.items():
-        if sha256(inputs / name) != digest:
-            raise ValueError("Regenerated file differs: " + name)
+    manifest = json.loads((root / "provenance.json").read_text())
+    replay = manifest["input_replay"]
+    pooled = manifest["luminal_replay"]
+    for directory, files in [(inputs, replay), (inputs.parent / "luminal/inputs", pooled)]:
+        for name, digest in files.items():
+            if sha256(directory / name) != digest:
+                raise ValueError("Regenerated file differs: " + str(directory / name))
     design = json.loads((inputs / "cap.json").read_text())
     frames = {
         name: pd.read_csv(root / f"{name}.csv") for name in ["inputs", "simulation", "prostate", "markers", "anchors"]
@@ -164,7 +167,7 @@ def run(root=OUT, inputs=INPUTS):
                 table = subset("simulation")
                 validate_sim(key, table, truth, est)
                 totals["gradient scores"] += len(table)
-    print("Verified", len(replay), "input files and", dict(totals))
+    print("Verified", len(replay) + len(pooled), "input files and", dict(totals))
 
 
 if __name__ == "__main__":

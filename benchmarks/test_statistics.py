@@ -22,6 +22,15 @@ from .statistics import (
     triplet_signs,
     wrap,
 )
+from .summaries import directions
+
+
+def test_sign_count_ignores_roundoff():
+    eps = np.finfo(float).eps
+    counts = directions([eps, -eps, 1e-12, -1e-12, 0, 0.01, 1e-11, -0.11])
+    assert counts == {"positive": 2, "negative": 1, "numerical_ties": 5}
+    with pytest.raises(ValueError, match="Nonfinite"):
+        directions([np.nan])
 
 
 def test_phase_conventions():

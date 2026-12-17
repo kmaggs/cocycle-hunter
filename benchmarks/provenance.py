@@ -44,6 +44,23 @@ def check_software():
     return versions
 
 
+def compare_inputs(fresh, original):
+    """Require identical files and complete coverage in both directions."""
+    expected = {path.name: path for path in original.glob("*") if not path.name.startswith(".")}
+    found = {path.name: path for path in fresh.glob("*") if not path.name.startswith(".")}
+    if not found or set(found) != set(expected):
+        raise ValueError(
+            f"Incomplete regeneration in {fresh.name}. Difference {sorted(found.keys() ^ expected.keys())}"
+        )
+    checks = {}
+    for name in sorted(found):
+        digest = sha256(found[name])
+        if digest != sha256(expected[name]):
+            raise ValueError(f"Fresh data differ for {name}")
+        checks[name] = digest
+    return checks
+
+
 def replay(python, modules):
     """Replay from deposited data only. Never overwrite the campaign's input files."""
     with tempfile.TemporaryDirectory(dir=WORK) as tmp:
@@ -52,18 +69,11 @@ def replay(python, modules):
         environment = {**os.environ, "CHUNTER_WORK": tmp}
         for module in modules:
             subprocess.run([python, "-m", "benchmarks." + module], cwd=ROOT, env=environment, check=True)
-        checks = {}
-        for path in sorted((folder / "inputs").glob("*")):
-            expected = INPUTS / path.name
-            digest = sha256(path)
-            if not expected.exists() or digest != sha256(expected):
-                raise ValueError(f"Fresh data differ for {path.name}")
-            checks[path.name] = digest
-    if set(modules) == {"simulate", "fibroblasts", "prostate"} and set(checks) != {p.name for p in INPUTS.glob("*")}:
-        raise ValueError("Incomplete regeneration")
-    if not checks:
-        raise ValueError("No fresh inputs")
-    return checks
+        primary = compare_inputs(folder / "inputs", INPUTS)
+        # The pooled preparation must read its L1 references from this fresh reconstruction.
+        subprocess.run([python, "-m", "benchmarks.luminal", "prepare"], cwd=ROOT, env=environment, check=True)
+        pooled = compare_inputs(folder / "luminal/inputs", WORK / "luminal/inputs")
+    return primary, pooled
 
 
 if __name__ == "__main__":
@@ -75,11 +85,12 @@ if __name__ == "__main__":
     print("Validated installed Python modules", {k: len(v["sha256"]) for k, v in packages.items()}, flush=True)
     if not args.software_only:
         modules = ["simulate", "fibroblasts", "prostate"]
-        fingerprints = replay(str(Path(args.python).absolute()), modules)
+        fingerprints, pooled = replay(str(Path(args.python).absolute()), modules)
         report = {
             "packages": packages,
             "input_replay": fingerprints,
-            "scripts": {s: sha256(HERE / (s + ".py")) for s in modules + ["geo_counts", "storage"]},
+            "luminal_replay": pooled,
+            "scripts": {s: sha256(HERE / (s + ".py")) for s in modules + ["geo_counts", "storage", "luminal"]},
         }
         write_json(OUT / "provenance.json", report)
-        print("Fresh input checksums match", len(fingerprints), "files")
+        print("Fresh input checksums match", len(fingerprints), "primary and", len(pooled), "pooled files")

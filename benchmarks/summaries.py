@@ -22,6 +22,19 @@ SIM_METRICS = (
 )
 
 
+def directions(values):
+    """Do not interpret floating-point noise near zero as a win or loss."""
+    x = np.asarray(values)
+    if not np.isfinite(x).all():
+        raise ValueError("Nonfinite paired contrast")
+    tol = 1e-12
+    return {
+        "positive": int((x > tol).sum()),
+        "negative": int((x < -tol).sum()),
+        "numerical_ties": int((np.abs(x) <= tol).sum()),
+    }
+
+
 def distribution(x):
     x = np.asarray(x, dtype=float)
     if not len(x) or not np.isfinite(x).all():
@@ -67,6 +80,7 @@ def simulation_tables(table):
                 ("velocycle", "velocycle200"),
                 ("scprisma300", "scprisma"),
                 ("scprisma_alpha", "scprisma"),
+                ("chunter", "scprisma_alpha"),
                 ("scprisma300", "scprisma_alpha"),
                 ("scprisma_numpy", "scprisma"),
                 ("chunter", "chunter2"),
@@ -88,7 +102,7 @@ def simulation_tables(table):
                             "first": a,
                             "minus": b,
                             **bootstrap_means(vals),
-                            "positive": (vals > 0).sum(),
+                            **directions(vals),
                         }
                     )
     changes = []
@@ -110,7 +124,7 @@ def simulation_tables(table):
                             "method": method,
                             "metric": m,
                             **bootstrap_means(vals),
-                            "positive": (vals > 0).sum(),
+                            **directions(vals),
                         }
                     )
     return {
@@ -152,7 +166,7 @@ def marker_tables(frame, anchors):
     differences = []
     for (panel, scale, adjust), block in frame.groupby(["panel", "scale", "adjustment"]):
         wide = block.pivot(index="gene", columns="method", values="gain_s")
-        for a, b in combinations(CORE, 2):
+        for a, b in [*combinations(CORE, 2), ("chunter", "scprisma_alpha"), ("scprisma_alpha", "scprisma")]:
             if a not in wide or b not in wide:
                 continue
             delta = (wide[a] - wide[b]).dropna().to_numpy()
@@ -165,7 +179,7 @@ def marker_tables(frame, anchors):
                         "first": a,
                         "minus": b,
                         **distribution(delta),
-                        "positive": int((delta > 0).sum()),
+                        **directions(delta),
                     }
                 )
     return {"marker_summary": pd.DataFrame(summaries), "marker_contrasts": pd.DataFrame(differences)}

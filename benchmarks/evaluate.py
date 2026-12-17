@@ -24,7 +24,8 @@ from .synthetic_scores import filter_readout, reference_peaks, scores
 
 def write_csv(path, table):
     path.parent.mkdir(exist_ok=True, parents=True)
-    table.to_csv(path, index=False, float_format="%.12g", lineterminator="\n")
+    # Keep the round-trip representation. Premature rounding can change close comparisons.
+    table.to_csv(path, index=False, lineterminator="\n")
 
 
 def null_scores(key):

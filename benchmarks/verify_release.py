@@ -2,6 +2,7 @@
 
 import argparse
 import gzip
+import hashlib
 import json
 from collections import Counter, defaultdict
 from itertools import combinations
@@ -220,7 +221,9 @@ def check_provenance(tables, root):
     manifest = json.loads((root / "provenance.json").read_text())
     replay = manifest["input_replay"]
     scripts = manifest["scripts"]
-    require(set(scripts) == {"simulate", "fibroblasts", "prostate", "geo_counts", "storage"}, "input script list")
+    require(
+        set(scripts) == {"simulate", "fibroblasts", "prostate", "geo_counts", "storage", "luminal"}, "input script list"
+    )
     for script, digest in scripts.items():
         require(sha256(HERE / (script + ".py")) == digest, "input script " + script)
     for tool, count in [("scPrisma", 12), ("velocycle", 11)]:
@@ -238,6 +241,17 @@ def check_provenance(tables, root):
     if "skipped" in tables:
         expected.update(key + ".skip.json" for key in tables["skipped"].task)
     require(set(replay) == expected, "reconstructed input file coverage")
+    design = json.loads((root / "luminal/design.json").read_text())
+    preparation = design.pop("preparation_code")
+    require(preparation == {k: scripts[k] for k in ("luminal", "geo_counts", "prostate", "storage")}, "pooled scripts")
+    encoded = (json.dumps(design, sort_keys=True, indent=2, allow_nan=False) + "\n").encode()
+    pooled = {"luminal.json": hashlib.sha256(encoded).hexdigest()}
+    require(set(design["inputs"]) == {k for g in MOUSE for k in tasks(g)}, "pooled design coverage")
+    for key, fields in design["inputs"].items():
+        pooled[key + ".npz"] = fields["features"]
+        pooled[key + ".truth.npz"] = fields["labels"]
+        require(fields["parent_labels"] == replay[key + ".truth.npz"], key + " L1 reference")
+    require(manifest["luminal_replay"] == pooled, "pooled input reconstruction")
 
 
 def checksum_list(root):
@@ -267,7 +281,7 @@ def checksum_list(root):
 
 
 def verify(root, record=False):
-    tables = {p.stem: pd.read_csv(p) for p in root.glob("*.csv")}
+    tables = {p.stem: pd.read_csv(p, float_precision="round_trip") for p in root.glob("*.csv")}
     with gzip.open(root / "fit_records.json.gz", "rt") as f:
         records = json.load(f)
     with (
