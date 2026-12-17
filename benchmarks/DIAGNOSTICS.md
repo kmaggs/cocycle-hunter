@@ -66,3 +66,9 @@ Repeat the three-PC cHunter and PCA fits for all 190 original inputs and the 40 
 ## Paired summaries for the stage readout
 
 After seeing early prostate fits on 17 December we added a descriptive table of method differences on the same sampled cells. It parallels the paired simulation and marker tables. Include all six pairs among primary methods, cHunter against the linear baselines for chronology, and the two contrasts with the fitted-alpha scPrisma sensitivity. For each panel and angle scale report the distribution of paired differences and use the same 10⁻¹² tolerance for numerical ties in direction counts. No new tests or confidence intervals. The stage-label tests assess association with the intervention sequence separately for each method and cannot establish that one method is more accurate than another.
+
+## Joint outcomes in the same simulated mixture
+
+On 17 December, after viewing the separate averages and paired phase comparisons in the first 12 complete full-size primary mixtures, we added a descriptive check. A weak order can carry little information about either the gradient or the cycle. Averages over separate outcomes can also mask a trade-off within a draw.
+
+For each pair among the four primary methods and the fitted-alpha scPrisma sensitivity, count draws in which one method recovers the cycle better and carries less gradient information on the **same** simulated cells. Give both directions, both types of trade-off, and any ties. Use the existing absolute tolerance of 10⁻¹² for either difference. Evaluate circular rank agreement with gradient prediction gain, original angle agreement with original angle gain, and rank agreement with distance correlation. Include both sizes of mixture. Keep the effect sizes, draws and primary tests unchanged. The counts are post hoc, give each draw equal weight, and do not distinguish small from large differences.
