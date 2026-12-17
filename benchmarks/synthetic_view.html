@@ -60,6 +60,7 @@ details p{margin-top:8px}
 <label id="topLabel" hidden>Top<select id="topView"></select></label>
 <label id="bottomLabel" hidden>Bottom<select id="bottomView"></select></label>
 <label id="layerControl">Input<select id="layer"><option value="">Spliced</option><option value="_su">Spliced + unspliced</option></select></label>
+<label id="angleControl" hidden>Spacing<select id="spacing"><option value="native">Original angles</option><option value="rank">Circular ranks</option></select></label>
 <label id="referenceControl" hidden>Left column<select id="reference"><option value="truth">True phase</option><option value="gradient">Gradient</option></select></label>
 <div id="tools" class="control">
 <button id="minus" aria-label="Zoom out">−</button><span id="zoom">100%</span><button id="plus" aria-label="Zoom in">+</button><button id="plane">Axes 1–2</button><button id="reset">Reset view</button>
@@ -77,10 +78,12 @@ details p{margin-top:8px}
 <details>
 <summary>Reading the two embeddings and the colors</summary>
 <p id="genesNote" hidden>Each fit starts with the same 3,000 cells. The smaller panel uses the first 150 genes in the original random ordering. We recompute the total per cell, log normalization and PCA for each panel. Both diffusion maps use ten neighbors in the three PC scores, one random-walk step and three output coordinates. Each fit uses its own axes. Differences in panel depth can also affect the outcome.</p>
+<p id="angleNote" hidden>Every row shows the same 3,000 simulated cells. Each point has three coordinates. The middle column uses the polar angle of the first two, atan2(y, x), about their natural origin. The right column uses cHunter on all three. The top row uses a one-step diffusion map on a symmetric ten-neighbor graph built from PC1–3. The lower row uses those PCs directly. Spacing changes the reference phase and both estimates together. Select a point to keep track of it across panels.</p>
+<p id="gainNote" hidden>The mixture adds one independent gradient gene per cycle gene. Gradient gain is the reduction in held-out squared error when using a sine and cosine of the fitted angle to predict that gradient. Lower gain is desirable when phase agreement is high. The true gradient values were used only for evaluation and display.</p>
 <p id="multiNote">Each panel uses all cells from the first draw. For the mixed and isolated examples the cell identities and cycle phases match. The mixture adds 300 independent gradient genes. The two-layer option uses spliced and unspliced counts as separate features and recomputes the depth. The recurrent switch has a single count matrix.</p>
 <p id="singleNote" hidden>All six fits use spliced counts from the same isolated cycle. Diffusion map on PC1–3 builds the neighbor graph from the first three PC scores. Diffusion map on RNA builds it directly from normalized expression. Both use the first three nonconstant graph modes at one random-walk step. Smoothed resistance moves each point halfway to the Gaussian-weighted mean of its ten nearest neighbors in resistance space. Filtered resistance keeps the 90% of original resistance positions with the smallest distance to neighbor ten. We apply each change separately before estimating cHunter angles.</p>
-<p>Effective resistance uses the first three nonconstant modes of the degree-adjusted, corrected resistance embedding of a symmetric 10-nearest-neighbor graph. PCA uses the first three principal components. We fit cHunter separately in each geometry. The panels use orthographic projection and equal length units on the three axes within each plot. Each embedding has its own scale and arbitrary axis directions.</p>
-<p>Color in the first column shows simulated phase, or the independent gradient if selected. The middle column shows the circular coordinate returned by cHunter, and the last column spaces cells by circular rank, using midranks for ties. Original angles can cluster tightly even when the ranks span a full turn. The mean resultant length R approaches 1 for tightly clustered angles. Low R alone does not establish a loop.</p>
+<p id="geometryNote">Effective resistance uses the first three nonconstant modes of the degree-adjusted, corrected resistance embedding of a symmetric 10-nearest-neighbor graph. PCA uses the first three principal components. We fit cHunter separately in each geometry. The panels use orthographic projection and equal length units on the three axes within each plot. Each embedding has its own scale and arbitrary axis directions.</p>
+<p id="colorNote">Color in the first column shows simulated phase, or the independent gradient if selected. The middle column shows the circular coordinate returned by cHunter, and the last column spaces cells by circular rank, using midranks for ties. Original angles can cluster tightly even when the ranks span a full turn. The mean resultant length R approaches 1 for tightly clustered angles. Low R alone does not establish a loop.</p>
 <p>For comparison, we allow a single rotation and possible reversal of the entire fitted order in each view. The native agreement uses the simulated phase. The rank agreement also ranks the simulated phase. Gradient coloring never enters these scores. This illustration does not establish average performance across draws.</p>
 </details>
 <noscript>Enable JavaScript to rotate the plots or open the accompanying PDF for static figures.</noscript>
@@ -90,20 +93,28 @@ details p{margin-top:8px}
 (() => {
   "use strict";
   const $ = id => document.getElementById(id);
-  const {cases,colors,single,genes} = JSON.parse($("data").textContent);
+  const {cases,colors,single,genes,projection} = JSON.parse($("data").textContent);
   const tau = 2*Math.PI;
   const gradient = ["#451176","#6550a1","#237eaa","#18a389","#86be50","#e7b620"];
-  const names = single || {ef:"Effective resistance",pca:"Principal components"};
+  const names = single || projection || {ef:"Effective resistance",pca:"Principal components"};
   if(single){
     $("multiNote").hidden=$("exampleControl").hidden=true;
     $("topLabel").hidden=$("bottomLabel").hidden=false;
     $("singleNote").hidden=Boolean(genes);
     $("genesNote").hidden=!genes;
+    document.querySelector(".eyebrow").textContent="cHunter   /   Isolated cycle";
     document.querySelector("h1").textContent=genes?"Half the genes, same cells":"One simulated cycle in 3D";
     for(const id of ["topView","bottomView"]){
       for(const [value,name] of Object.entries(names))$(id).add(new Option(name,value));
       $(id).value=(id==="topView"?"pca":"pcmap")+(genes?"150":"");
     }
+  }
+  if(projection){
+    $("multiNote").hidden=$("geometryNote").hidden=$("colorNote").hidden=true;
+    $("angleNote").hidden=$("angleControl").hidden=false;
+    $("example").replaceChildren();
+    for(const [id,item] of Object.entries(cases))$("example").add(new Option(item.label,id));
+    document.querySelector("h1").textContent="Polar angle and cHunter in 3D";
   }
   const fields = {truth:"Simulated phase", native:"cHunter · original angles",rank:"cHunter · circular ranks"};
   let current, key, ref, index=-1, yaw=-0.42, pitch=0.56, zoom=1, pending=false, drag=null;
@@ -166,12 +177,12 @@ details p{margin-top:8px}
       e.preventDefault();schedule();
     });
   }
-  for (const geom of ["ef","pca"]) {
+  for (const geom of (projection?["pcmap","pca"]:["ef","pca"])) {
     const row={geom,views:[],points:[]}, section=create("section",$("rows")), head=create("div",section);
     head.className="rowhead";row.title=create("h2",head);
     row.note=create("p",head);
     const plots=create("div",section);plots.className="plots";
-    for(const kind of ["truth","native","rank"]) {
+    for(const kind of (projection?["truth","polar","chunter"]:["truth","native","rank"])) {
       const figure=create("figure",plots);
       const cap=create("figcaption",figure);
       const title=create("h3",cap,fields[kind]), metric=create("span",cap);metric.className="metric";
@@ -184,9 +195,9 @@ details p{margin-top:8px}
   function setData(event){
     const selected=index>=0?current.id[index]:null;
     key=$("example").value;
-    $("layerControl").hidden=Boolean(single)||key==="switch";
-    $("referenceControl").hidden=key!=="mixture";
-    ref=key==="mixture"?$("reference").value:"truth";
+    $("layerControl").hidden=Boolean(single||projection)||key==="switch";
+    $("referenceControl").hidden=!key.startsWith("mixture");
+    ref=key.startsWith("mixture")?$("reference").value:"truth";
     $("gradientLegend").hidden=ref!=="gradient";
     if(single){
       const a=$("topView"), b=$("bottomView");
@@ -198,6 +209,12 @@ details p{margin-top:8px}
       const subset=a.value==="density"||b.value==="density";
       $("subsetNote").hidden=!subset;
       current=subset?cases.kept:cases.all;
+    }else if(projection){
+      const panel=cases[key];
+      const mode=$("spacing").value;
+      current={...panel,...panel[mode]};
+      $("gainNote").hidden=!current.gradient;
+      document.querySelector(".eyebrow").textContent="cHunter   /   "+panel.label;
     }else current=cases[key+(key==="switch"?"":$("layer").value)];
     const features=current.columns===current.genes ? "" : " · "+current.columns.toLocaleString("en-US")+" features";
     const sizes=genes?[...new Set(rows.map(r=>r.geom.endsWith("150")?150:300))].sort().join(" and "):current.genes;
@@ -205,18 +222,24 @@ details p{margin-top:8px}
     for(const row of rows) {
       const item=current[row.geom], r=item.metrics;
       row.title.textContent=names[row.geom];
-      row.note.textContent="90% of angles span "+r.arc90.toFixed(2)+"°  ·  R "+(r.resultant>.99995?"> 0.9999":"= "+r.resultant.toFixed(4));
+      if(projection){
+        row.note.textContent=r.gain?"Gradient gain    ·    Polar "+(100*r.gain.polar).toFixed(1)+"%    ·    cHunter "+(100*r.gain.chunter).toFixed(1)+"%":"Isolated cycle  ·  No gradient";
+      }else row.note.textContent="90% of angles span "+r.arc90.toFixed(2)+"°  ·  R "+(r.resultant>.99995?"> 0.9999":"= "+r.resultant.toFixed(4));
       const middle=[0,1,2].map(d=>item.xyz.reduce((s,p)=>s+p[d],0)/current.cells);
       row.xyz=item.xyz.map(p=>p.map((v,d)=>v-middle[d]));
       for(const v of row.views){
         const truth=v.kind==="truth";
         v.title.textContent=truth && ref==="gradient"?"Independent gradient":fields[v.kind];
+        if(projection&&!truth){
+          const axes=row.geom==="pcmap"?"D":"PC";
+          v.title.textContent=v.kind==="polar"?"Polar angle · "+axes+"1–2":"cHunter · "+axes+"1–3";
+        }
         v.metric.textContent=truth?"":"Agreement "+fmt(r[v.kind]);
         v.colors=quantize(truth?current[ref]:item[v.kind],truth&&ref==="gradient");
         v.canvas.setAttribute("aria-label",names[row.geom]+" · "+v.title.textContent+" · "+current.cells+" cells. Use the arrow keys to rotate.");
       }
     }
-    index=single&&selected!==null?current.id.indexOf(selected):-1;schedule();
+    index=(single||projection)&&selected!==null?current.id.indexOf(selected):-1;schedule();
   }
   function render(){
     pending=false;
@@ -268,9 +291,12 @@ details p{margin-top:8px}
     }
     $("probe").textContent=index<0?"Linked views · select a point to inspect the same cell in both embeddings.":
       "Source row "+current.id[index]+" · True phase "+fmt(current.truth[index])+" rad · "+
-      rows.map(row=>names[row.geom]+" "+fmt(current[row.geom].native[index])+" rad").join(" · ")+(current.gradient?" · Gradient "+fmt(current.gradient[index]):"");
+      rows.map(row=>{
+        const m=current[row.geom];
+        return names[row.geom]+(projection?" · Polar "+fmt(m.polar[index])+" rad · cHunter "+fmt(m.chunter[index])+" rad":" "+fmt(m.native[index])+" rad");
+      }).join(" · ")+(current.gradient?" · Gradient "+fmt(current.gradient[index]):"");
   }
-  for(const id of ["example","layer","reference","topView","bottomView"])$(id).addEventListener("change",setData);
+  for(const id of ["example","layer","reference","topView","bottomView","spacing"])$(id).addEventListener("change",setData);
   $("plane").onclick=()=>{pitch=0;yaw=0;zoom=1;schedule();};
   $("reset").onclick=home;$("plus").onclick=()=>changeZoom(1.2);$("minus").onclick=()=>changeZoom(1/1.2);
   window.addEventListener("resize",schedule);

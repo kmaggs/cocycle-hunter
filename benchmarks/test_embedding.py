@@ -3,12 +3,17 @@
 import json
 
 import numpy as np
+import pandas as pd
+import pytest
 
 from .embedding import DIRECTORY, alignment, arc90, load
 from .embedding_views import markup
 from .example_views import half_inputs, inputs, interactive
 from .one_example import variants
 from .phase_metrics import TAU, circular_agreement
+from .projection import polar, records
+from .projection_views import interactive as projection_view
+from .projection_views import mixed, mixed_table
 from .storage import HERE
 
 
@@ -87,3 +92,46 @@ def test_half_panel_scores():
             life = saved[name + "_lifetimes"]
             assert np.all(np.diff(life) <= 0)
             np.testing.assert_allclose(record["top_over_second"], life[0] / life[1])
+
+
+def test_projection_comparisons():
+    with pytest.raises(ValueError):
+        polar(np.zeros((1, 3)))
+    data, table = records()
+    for name, rows in [("projection", table), ("mixed_projection", mixed_table())]:
+        df = pd.read_csv(DIRECTORY / (name + ".csv"), float_precision="round_trip")
+        pd.testing.assert_frame_equal(df, pd.DataFrame(rows), rtol=1e-10, atol=1e-10)
+    for half in [False, True]:
+        src, scores = mixed(half)
+        for field in ("row_id", "true"):
+            np.testing.assert_array_equal(src[field], data[field])
+        for geom in ("pca", "pcmap"):
+            xyz = src[geom + "_xyz"]
+            phase = src[geom + "_polar"]
+            np.testing.assert_allclose(np.angle(xyz[:, 0] + 1j * xyz[:, 1]), phase, atol=1e-12)
+            for method in ("polar", "chunter"):
+                key = geom + "_" + method
+                record = scores[key]
+                np.testing.assert_allclose(circular_agreement(src[key], src["true"]), record["agreement"])
+                np.testing.assert_allclose(circular_agreement(src[key], src["true"], ranks=False), record["native"])
+    marker = '<script type="application/json" id="data">'
+
+    def parsed(text):
+        return json.loads(text.split(marker)[1].split("</script>", 1)[0])
+
+    page = parsed((HERE / "output/projection.html").read_text())
+    computed = parsed(projection_view())
+    assert page["cases"].keys() == computed["cases"].keys()
+    for name, example in computed["cases"].items():
+        release = page["cases"][name]
+        assert example["id"] == release["id"]
+        for mode in ("native", "rank"):
+            for geom in ("pcmap", "pca"):
+                actual = release[mode][geom]
+                expected = example[mode][geom]
+                for field in ("xyz", "chunter", "polar"):
+                    np.testing.assert_allclose(actual[field], expected[field], atol=2e-7)
+                for m in ("chunter", "polar"):
+                    np.testing.assert_allclose(actual["metrics"][m], expected["metrics"][m])
+                    if "gradient" in example:
+                        np.testing.assert_allclose(actual["metrics"]["gain"][m], expected["metrics"]["gain"][m])

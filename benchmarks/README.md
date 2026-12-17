@@ -16,6 +16,8 @@ See [the protocol frozen before production fitting](PROTOCOL.md), [the follow-up
 
 ## Inspect the simulated cycles
 
+The [polar angle viewer](output/projection.html) compares cHunter and the projected angle on the same 3D positions. Switch between isolated cycles and mixtures with 150 or 300 genes per process. The [PDF](output/pdf/projection.pdf) shows two camera views for each mixed panel, followed by the isolated examples. These plots use only draw 19001, with the same 3,000 cells throughout. [Mixed scores](figures/embedding/mixed_projection.csv) and [isolated scores](figures/embedding/projection.csv) can be read directly.
+
 Download and open the [rotatable single-draw comparison](output/single-example.html) locally or see its [PDF](output/pdf/single-example.pdf). It opens with cHunter on three PC scores and on a diffusion map built from those same scores. Drag a panel to rotate all views. Use **Axes 1–2** to look along the third axis. Selecting a cell highlights it across the six panels. The [150- and 300-gene viewer](output/gene-count.html) holds the 3,000 cells fixed. A [static view](output/pdf/pc-diffusion-150.pdf) shows the smaller panel. The [multi-example viewer](output/synthetic-3d.html) and [four-page PDF](output/pdf/synthetic-3d.pdf) compare resistance and PCA for the isolated cycle, mixture and switch. These [illustrations](DIAGNOSTICS.md#reading-the-3d-examples) are separate from the across-draw comparisons.
 
 ## Reproduction
@@ -133,14 +135,17 @@ python -m benchmarks.verify_release --record
 python -m benchmarks.verify_release
 ```
 
-To regenerate the optional 3D figures, run the commands below after the simulation fits. To render directly from the saved arrays, only the two publishing commands are needed. The first three commands replace the stored example arrays.
+To regenerate the optional 3D figures, run the commands below after the simulation fits. To render directly from the saved arrays, only the four publishing commands are needed. The fitting commands replace the stored example arrays.
 
 ```bash
 python -m benchmarks.embedding
 python -m benchmarks.one_example
 python -m benchmarks.half_panel
+python -m benchmarks.mixed_projection
 "$publisher" -m benchmarks.embedding_views
 "$publisher" -m benchmarks.example_views
+"$publisher" -m benchmarks.projection
+"$publisher" -m benchmarks.projection_views
 ```
 
 The replay regenerates all primary and pooled inputs from the source data and checks every file against the fitting inputs. It uses the active environment unless `--python` specifies another interpreter. To reproduce the fresh-environment check in the original run, use the commands below after generating inputs. This step creates the provenance file, so it precedes the final checksum step.

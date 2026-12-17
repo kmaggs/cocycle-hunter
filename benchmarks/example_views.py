@@ -133,7 +133,7 @@ def panel(visible, stem, *, overhead=False, half=False):
     def label(x, y, s, sz=10, bold=False, color=INK, ha="left"):
         fig.text(x, 1 - y / h, s, color=color, fontsize=sz, weight="bold" if bold else "normal", ha=ha)
 
-    title = "Looking along the third axis of each 3D fit" if overhead else "One simulated cycle in 3D"
+    title = "Looking along the third axis of each 3D fit" if overhead else "One isolated cycle in 3D"
     label(0.03, 0.35, title, 17, True)
     label(
         0.03,

@@ -115,3 +115,24 @@ After viewing the diffusion results at 300 genes we used the same 3,000 cells an
 | Diffusion map from those PCs | 0.425 | 0.510 | 221.23° | 1.16 |
 
 Diffusion widened the occupied arc. Agreement in ordering changed by only 0.023, and remained well below 0.893 for diffusion on the full panel. The result applies to this draw and nested subset. Panel composition and total depth changed together. The [array archive](figures/embedding/half_panel.npz) includes the selected genes, source rows, depths, original and diffusion coordinates, phases and ordered lifetimes.
+
+### Matched polar angles on the isolated and mixed examples
+
+After inspecting the diffusion coordinates, we scored the polar direction in the first two coordinates of each embedding using `atan2(y, x)` at its original origin. The third coordinate enters the cHunter fit but is omitted from the projected angle. We made no adjustment to the center or relative axis scales. This comparison therefore changes both the dimension used for phase estimation and the estimator. It cannot isolate the effect of cohomology.
+
+We then applied the same comparison to the matched mixed example. For the smaller mixed panel we selected exactly the 150 cyclic genes and 150 independent gradient genes of the reduced control, in its existing order. We verified the first 600 rows against the control and fitted all 3,000 rows. This keeps the same cyclic genes, cell identities, phase and gradient across the paired panel comparisons. Within each panel the two estimators use identical coordinates in the common dimensions. We recompute the total, log normalization, PCA and diffusion graph after changing the gene set.
+
+| Mixed genes per process | Angle estimator | Rank agreement | Gradient gain on ranks |
+|---|---|---:|---:|
+| 150 | PC1–PC2 polar | 0.726 | 9.6% |
+| 150 | cHunter in PC1–3 | 0.547 | 11.7% |
+| 150 | D1–D2 polar | 0.669 | 20.7% |
+| 150 | cHunter in D1–3 | 0.577 | 24.8% |
+| 300 | PC1–PC2 polar | 0.737 | 32.3% |
+| 300 | cHunter in PC1–3 | 0.837 | 0.4% |
+| 300 | D1–D2 polar | 0.821 | 16.8% |
+| 300 | cHunter in D1–3 | 0.894 | 0.2% |
+
+Higher agreement favors phase recovery. Lower gradient gain indicates less prediction of the independent gradient with one harmonic. It cannot demonstrate independence. The best joint result changed between the two selected panels. In the isolated examples the D1–D2 angle agreed with the true order at 0.755 for 150 genes and 0.901 for 300. The corresponding PC1–PC2 values were 0.757 and 0.903. These are descriptive observations within draw 19001. A change selected after inspecting outcomes requires independent evaluation.
+
+The [isolated](figures/embedding/projection.csv) and [mixed tables](figures/embedding/mixed_projection.csv) include both angle spacings. `pca` means the ordinary PC scores, and `pcmap` means a time-one diffusion map computed on the PC1–3 graph. `polar` denotes the two-axis angle in that space. Arrays are in `projection.npz`, `mixed_projection.npz` and `mixed_half.npz`. All fits for these illustrations use the spliced layer. The mixed half-panel export first failed a numeric check on string gene names after scoring. We validated strings separately and reran the unchanged estimators. Every printed score matched the first attempt.
