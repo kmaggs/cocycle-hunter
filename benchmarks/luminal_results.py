@@ -48,12 +48,26 @@ def contrast(phase_l1, phase_mixed, stage, keep, linear=False):
     else:
         out["shared_rank_agreement"] = circular_agreement(phase_l1[keep], phase_mixed[keep])
         before, after = returns(a, stage), returns(b, stage)
+        native = stage_triples(phase_l1, stage)
+        native_mixed = stage_triples(phase_mixed, stage)
+        native_before = returns(phase_l1, stage)
+        native_after = returns(phase_mixed, stage)
+        native_shared = stage_triples(phase_l1[keep], stage[keep])
+        native_mixed_shared = stage_triples(phase_mixed[keep], stage[keep])
         out.update(
             return_l1=before,
             return_pooled=after,
             return_delta=after - before,
             return_l1_shared=returns(a[keep], stage[keep]),
             return_pooled_shared=returns(b[keep], stage[keep]),
+            native_l1=native,
+            native_pooled=native_mixed,
+            native_delta=native_mixed - native,
+            native_return_l1=native_before,
+            native_return_pooled=native_after,
+            native_return_delta=native_after - native_before,
+            native_shared_delta=native_mixed_shared - native_shared,
+            native_omission_delta=native_mixed_shared - native_mixed,
         )
     return out
 
@@ -150,9 +164,15 @@ def paired_scores(ref, est, alt, fit, design, measurements):
             field = "linear" if linear else "phase"
             tag = f"{key}__{m}__{field}"
             comp = contrast(est[tag], fit[tag], stage, keep, linear)
-            check(comp["l1"], measurements.at[(key, method), "triplets"], key + " baseline")
+            check(comp["l1"], measurements.at[(key, method, "rank"), "triplets"], key + " baseline")
             if not linear:
-                check(comp["return_l1"], measurements.at[(key, method), "contrast"], key + " baseline return")
+                check(comp["return_l1"], measurements.at[(key, method, "rank"), "contrast"], key + " baseline return")
+                check(comp["native_l1"], measurements.at[(key, method, "native"), "triplets"], key + " native order")
+                check(
+                    comp["native_return_l1"],
+                    measurements.at[(key, method, "native"), "contrast"],
+                    key + " native return",
+                )
             rows.append({**shared, "method": method, **comp})
     return pd.DataFrame(rows), pd.DataFrame(denominators), shares
 
@@ -175,6 +195,14 @@ def summary(table):
             "return_delta",
             "return_l1_shared",
             "return_pooled_shared",
+            "native_l1",
+            "native_pooled",
+            "native_delta",
+            "native_return_l1",
+            "native_return_pooled",
+            "native_return_delta",
+            "native_shared_delta",
+            "native_omission_delta",
         ]:
             if b[k].notna().any():
                 require(np.isfinite(b[k]).all(), p + " " + m + " " + k)
@@ -198,7 +226,7 @@ def calculate(store=False):
         require(digest == sha256(HERE / (s + ".py")), "pooled source " + s)
     main = pd.read_csv(OUT / "inputs.csv").set_index("task", verify_integrity=True)
     scores = pd.read_csv(OUT / "prostate.csv")
-    measurements = scores.loc[scores.scale == "rank"].set_index(["task", "method"], verify_integrity=True)
+    measurements = scores.set_index(["task", "method", "scale"], verify_integrity=True)
     with gzip.open(DEST / "fit_records.json.gz", "rt") as stream:
         logs = json.load(stream)
     manifest = {(x["task"], x["method"]): x for x in logs}

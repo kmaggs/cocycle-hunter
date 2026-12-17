@@ -51,14 +51,29 @@ def test_common_cells_and_fixed_spacing():
     assert np.isclose(a["delta"], 0)
     assert np.isclose(a["shared_rank_agreement"], 1)
     assert np.isclose(a["return_delta"], 0)
+    assert np.isclose(a["native_delta"], 0)
+    assert np.isclose(a["native_return_delta"], 0)
     b = contrast(phi, phi * 1.7, stage, mask, linear=True)
     assert np.isclose(b["shared_abs_spearman"], 1)
-    assert "return_l1" not in b
+    assert "return_l1" not in b and "native_l1" not in b
     theta = rng.normal(size=len(stage))
     exact = contrast(phi, theta, stage, mask)
     # Explicitly take ranks over all cells before restricting to retained rows.
     u = np.argsort(np.argsort(theta % TAU)) * TAU / len(stage)
     assert exact["pooled_shared"] == stage_triples(u[mask], stage[mask])
+    assert exact["native_pooled"] == stage_triples(theta, stage)
+    assert np.isclose(
+        exact["native_omission_delta"], stage_triples(theta[mask], stage[mask]) - stage_triples(theta, stage)
+    )
+
+
+def test_equal_ranks_do_not_imply_equal_native_return():
+    stage = np.repeat(np.arange(11), 10)
+    angle = 0.2 + np.arange(len(stage)) / len(stage) * 5.8
+    both = contrast(angle, angle / 20, stage, np.ones(len(stage), dtype=bool))
+    assert np.isclose(both["delta"], 0) and np.isclose(both["return_delta"], 0)
+    assert np.isclose(both["native_delta"], 0)
+    assert both["native_return_l1"] > 0 > both["native_return_pooled"]
 
 
 def test_distinct_formulations_of_triplets_and_gain():

@@ -10,7 +10,7 @@ We compare cHunter, a PC1–PC2 angle, [VeloCycle](https://doi.org/10.1038/s4159
 
 The simulation measures accuracy against a known phase. The biological datasets supply indirect validation. They contain no ground-truth phase for individual sequenced cells. No comparison here estimates or validates RNA velocity.
 
-Read [the protocol frozen before production fitting](PROTOCOL.md), [the follow-up checks](DIAGNOSTICS.md) and [the methods and applicability notes](METHODS.md). Settings that change the PC count, RNA representation, estimator configuration or software environment are checks **within** these three benchmarks.
+See [the protocol frozen before production fitting](PROTOCOL.md), [the follow-up checks](DIAGNOSTICS.md), [the methods and applicability notes](METHODS.md) and [the guide to tables and prediction archives](TABLES.md). Settings that change the PC count, RNA representation, estimator configuration or software environment are checks **within** these three benchmarks.
 
 ## Reproduction
 
@@ -107,7 +107,7 @@ python -m benchmarks.verify_release --record
 python -m benchmarks.verify_release
 ```
 
-The independent input replay uses the active environment unless `--python` specifies another interpreter. To reproduce the fresh-environment check in the original run, use the commands below after generating inputs. This step creates the provenance file, so it precedes the final checksum step.
+The replay regenerates all primary and pooled inputs from the source data and checks every file against the fitting inputs. It uses the active environment unless `--python` specifies another interpreter. To reproduce the fresh-environment check in the original run, use the commands below after generating inputs. This step creates the provenance file, so it precedes the final checksum step.
 
 ```bash
 clean="$PWD/benchmarks/.run/reproduce"

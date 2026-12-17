@@ -37,14 +37,16 @@ def ci(row):
 
 def table(e):
     rows = []
-    for m in CORE:
+    for m in (*CORE, "scprisma_alpha"):
+        if m not in CORE:
+            rows.append(r"\hline")
         fields = [
-            DISPLAY[m],
+            DISPLAY[m] if m in CORE else r"scPrisma$^{*}$",
             f"{e.sim(m, 'circle')['mean']:.3f}",
             f"{e.sim(m)['mean']:.3f}",
             pct(e.markers(m)["median"]),
             pct(e.stage(m).agreement),
-            "$" + probability(e.stage(m).holm_4) + "$",
+            "$" + probability(e.stage(m).holm_4) + "$" if m in CORE else "---",
         ]
         rows.append(" & ".join(fields) + r" \\")
     return (
@@ -67,10 +69,11 @@ Method & Cycle & Mixture & Gain & Triplets & Adj.\ $P$ \\
 \end{tabular}
 \par\smallskip
 \begin{minipage}{\linewidth}\raggedright\small
-Simulation entries give mean circular rank agreement with known phase over 20 independent draws (maximum 1).
+All scores use circular ranks. Simulation entries give mean agreement with known phase over 20 independent draws (maximum 1).
 Gain is the median reduction in held-out squared error for 73 spliced marker genes with the small training panel.
-Triplets gives the mean percentage of correctly ordered stage triples over 20 balanced subsamples.
-The Holm-adjusted $P$ values test prostate chronology only. VeloCycle uses total counts as an exploratory proxy in prostate.
+The triplet column gives the mean percentage of correctly ordered stage triples over 20 balanced subsamples.
+The Holm-adjusted $P$ values apply only to the four primary prostate tests.
+The extra scPrisma run ($^{*}$) estimates $\alpha$ from the data. This post hoc check is outside the primary family. VeloCycle uses total counts as an exploratory proxy in prostate.
 \end{minipage}
 \endgroup
 \end{table}"""
@@ -85,6 +88,16 @@ def simulation(e):
     leakage = four(lambda m: e.sim(m, metric="arc_gain")["mean"])
     native = four(lambda m: e.sim(m, metric="native")["mean"])
     switch = four(lambda m: e.sim(m, "switch", "gene_agreement")["mean"])
+    chance = four(lambda m: e.sim(m, "shuffle", "accidental_agreement")["mean"])
+
+    def recovery(representation):
+        estimates = []
+        for metric in ("arc_gain", "cycle_gain"):
+            row = e.one("filter_summary", representation=representation, metric=metric)
+            if row["n"] != 20:
+                raise ValueError("Incomplete filtering comparison")
+            estimates.append(pct(row["mean"]))
+        return " and ".join(estimates)
 
     def hits(panel):
         return int(e.one("ring_summary", panel=panel)["p_le_0.05"])
@@ -93,12 +106,18 @@ def simulation(e):
 We compared cHunter, the angle in the first two principal components (PCA), VeloCycle~\cite{{lederer_statistical_2024-1}} and scPrisma~\cite{{karin_scprisma_2023}} on 20 paired simulations (Table~\ref{{tab:matched-orders}}, Figure~\ref{{fig:bench-sim}}).
 For an isolated cycle, the mean difference in rank agreement for cHunter minus VeloCycle was {ci(isolated)} (95\% paired bootstrap interval).
 After adding an independent expression gradient, the differences for cHunter relative to VeloCycle, scPrisma and PCA were {ci(v)}, {ci(s)} and {ci(a)}, respectively.
-Mean agreement using the original angles in the mixture was {native}.
+In a post hoc comparison with the same scPrisma implementation and a data-derived spectral parameter $\alpha$, the corresponding difference for cHunter was {ci(e.compare("chunter", "scprisma_alpha"))}.
+Mean agreement using the original angles in the mixture was {native}. With this spacing, the cHunter minus VeloCycle difference was {ci(e.compare("chunter", "velocycle", "native"))}.
 Mean predictive gain for the unrelated gradient was {leakage}. Low gradient predictability is informative only when cycle recovery is high.
 
 In the separate recurrent transcription model, mean agreement with the noiseless ordering of gene peaks was {switch}.
+After independently shuffling each gene of the reduced cycle, mean agreement with the original cell labels was {chance}.
 Recovery of a known phase and evidence for a ring were distinct questions. At nominal $P\leq0.05$, the cHunter ring score exceeded the within-gene shuffle reference in {hits("circle_small")}/20 reduced isolated cycles and {hits("mixed_small")}/20 reduced mixtures.
-A subsequent analysis at full size gave {hits("circle")}/20 and {hits("mixed")}/20, compared with {hits("arc_full")}/20 open arcs and {hits("shuffle_full")}/20 shuffled controls."""
+A subsequent analysis at full size gave {hits("circle")}/20 and {hits("mixed")}/20, compared with {hits("arc_full")}/20 open arcs and {hits("shuffle_full")}/20 shuffled controls.
+
+We also asked whether removing a cycle preserved information about the independent gradient.
+In reduced mixtures, mean predictive gains for the gradient and cycle, respectively, were {recovery("unfiltered")} before filtering, {recovery("scprisma_filter")} after scPrisma filtering and {recovery("chunter_residual")} after subtracting the first harmonic of the cHunter order.
+This readout favors preservation of the gradient and removal of the cycle. It assesses the resulting expression matrix separately from phase recovery."""
 
 
 def fibroblasts(e):
@@ -130,12 +149,16 @@ def prostate(e):
         sentence = r"None of the four methods reached the Holm-adjusted $P\leq 0.05$ threshold for agreement with the intervention sequence."
     ret = four(lambda m: e.prostate(m).contrast, lambda x: "$" + f"{x:+.2f}" + "$")
     old = four(lambda m: e.stage(m, "prostate_legacy").agreement, pct)
+    native = four(lambda m: e.stage(m, scale="native").agreement, pct)
+    high = int(e.fit("chunter", "prostate").high_concentration)
+    native_return = e.prostate("chunter", scale="native").contrast
     return rf"""\par\noindent\textbf{{Recovery of the intervention sequence in luminal cells.}}
 We withheld the collection times of L1 cells during fitting, then tested whether the inferred order recovered the chronology of androgen withdrawal and add-back~\cite{{karthaus_regenerative_2020}} (Table~\ref{{tab:matched-orders}}, Figure~\ref{{fig:bench-prostate}}).
 {sentence} Exhaustive stage relabeling yielded the same decisions.
 Linear orderings based on PC1 and diffusion pseudotime gave {pct(e.stage("pc1").agreement)} and {pct(e.stage("dpt").agreement)} triplet agreement, respectively.
 For the historical 29-gene panel, agreement was {old}.
-For the main panel, the mean decrease in angular distance from intact samples between late castration and late regeneration was {ret} radians. Positive values indicate a return toward the intact mean.
+On the main panel, the mean decrease in angular distance from intact samples between late castration and late regeneration was {ret} radians after rank spacing. Positive values indicate a return toward the intact mean.
+Keeping the original angular spacing gave triplet agreement of {native}. The original cHunter angles had a resultant length above 0.90 in {high}/20 fits and gave a mean distance contrast of \({native_return:+.2f}\) radians. Rank spacing can expand a narrow arc and move the stage means.
 These cross-sectional samples capture a single withdrawal and recovery sequence. They cannot establish periodic recurrence or the trajectory of any individual cell."""
 
 
@@ -143,6 +166,7 @@ def composition(e):
     meta = e.exchanges()
     shifts = four(lambda m: 100 * e.pooled(m).delta, lambda x: "$" + f"{x:+.2f}" + "$")
     stable = four(lambda m: e.pooled(m).shared_rank_agreement_median)
+    native_shifts = four(lambda m: 100 * e.pooled(m).native_delta, lambda x: "$" + f"{x:+.2f}" + "$")
     changes = e.tables["luminal_inputs"]
     changed = changes.loc[changes.added.notna() | changes.removed.notna()]
     if (
@@ -154,7 +178,7 @@ def composition(e):
         raise ValueError("Update the description of paired feature differences")
     return rf"""In a post hoc check we included all three luminal subtypes while keeping the same libraries and sample sizes (Figure~\ref{{fig:bench-composition}}).
 Across the paired draws, L2 and L3 cells replaced {meta["low"]}--{meta["high"]} of the 1,100 L1 cells.
-The mean changes in stage agreement on the main panel, in percentage points, were {shifts}.
+The mean changes in stage agreement on the main panel, in percentage points, were {shifts} after rank spacing and {native_shifts} with the original angles.
 Median order agreement between fits on the L1 cells shared by each pair was {stable}.
 These comparisons describe sensitivity to subtype composition under the same sampling scheme."""
 
@@ -169,8 +193,8 @@ def methods(e):
         else "differed from the paired fits in at least one fold"
     )
     sensitivity = four(lambda m: e.markers(m, adjustment="depth_prefix")["median"], pct)
-    soft = e.select("fits", method="scprisma")
-    exceed = int(soft[soft.panel.isin(["circle", "mixed"])].large_error.sum())
+    exceed = e.solver_errors("scprisma")
+    exceed_alpha = e.solver_errors("scprisma_alpha")
     n1, n2 = (int(e.fit("chunter", p).high_concentration) for p in ("circle", "mixed"))
     return rf"""\subsubsection*{{Matched comparisons of cell ordering}}
 \par\noindent\textbf{{Inputs and estimators.}}
@@ -181,9 +205,10 @@ We used spliced expression where available and analyzed concatenated spliced and
 The cHunter coordinate used the most persistent one-dimensional class on three principal components, with two components as a sensitivity analysis.
 PCA denotes the polar angle of the first two scores.
 We used scPrisma's de novo cyclic reconstruction~\cite{{karin_scprisma_2023}} with the Torch tutorial settings (100 iterations, heuristic $\alpha$), inverted the rounded ordering and verified that it was a permutation.
+Across datasets, primary readouts used equally spaced circular ranks, with midranks for ties. We repeated the comparisons using the original angular spacing. For scPrisma the output is a permutation with equal spacing by construction.
 We also estimated $\alpha$ at 100 iterations, and compared 300 iterations and the NumPy implementation on smaller panels.
-In {exceed} of 40 primary large fits, at least one soft row or column sum differed from unity by more than 0.1.
-We retained the rounded orders and report these numerical diagnostics alongside the results.
+At least one row or column sum of the soft assignment differed from unity by more than 0.1 in {exceed}/40 large tutorial fits and {exceed_alpha}/40 matched runs with fitted $\alpha$.
+We retained all valid rounded orders. The numerical discrepancies limit interpretation of the soft assignments.
 
 We used the phase model of VeloCycle 0.1.0.5~\cite{{lederer_statistical_2024-1}} with raw counts, one harmonic, empirical gene priors, a PCA phase prior of concentration five and 5,000 stochastic variational updates. We also fitted 200 updates on the main simulated pairs.
 The paired workflow receives both RNA layers. Its phase likelihood uses spliced counts.
@@ -198,7 +223,7 @@ For estimated angles $\hat\theta_j$ and reference phases $\theta_j$, we computed
   A = \max_{{s\in\{{-1,1\}}}}
     \left|n^{{-1}}\sum_{{j=1}}^n \exp\!\left(i[\hat\theta_j-s\theta_j]\right)\right|.
 \]
-We first replaced angles by equally spaced circular ranks, retaining midranks for ties. We repeated the analysis using the original angular spacing.
+We applied the same rank transformation to the known phase for the primary agreement score.
 For cHunter, the resultant length of the original angles exceeded 0.90 in {n1}/20 isolated cycles and {n2}/20 mixtures, indicating strong concentration.
 We used 10,000 paired bootstrap resamples of independent draws for 95\% percentile intervals.
 To measure leakage we predicted the unrelated gradient with a first harmonic of the inferred order in five held-out cell folds.
@@ -225,11 +250,11 @@ Of {meta["l1_all"]:,} annotated L1 cells, {meta["l1_selected"]:,} belonged to th
 Of 100 Hallmark androgen-response genes, {meta["mapped"]} had a mapped mouse symbol and {meta["mapped"] - len(meta["absent"])} were in the matrix.
 We drew 50 cells without replacement per library in each of 20 draws and randomly shuffled cells before fitting. Common panel filtering retained {observed_range(mouse.cells)} cells and {observed_range(mouse.genes)} genes per main fit.
 The experimental stages were intact, days 1, 7, 14 and 28 after castration, and days 1, 2, 3, 7, 14 and 28 after androgen add-back.
-For each fit, we calculated the fraction of the 165 triples of stage mean directions in chronological circular order, allowing one reversal for the entire fit and counting ties as one half.
+For each fit, we computed each stage's circular mean after ranking the cells together, then calculated the fraction of the 165 triples of stage mean directions in chronological circular order, allowing one reversal for the entire fit and counting ties as one half.
 We averaged over fits, then compared the statistic with 19,999 random assignments of whole-stage labels shared across fits, repeating the reversal choice. Upper-tail $P$ values included the observed assignment. We applied Holm correction across the four primary tests and checked all $10!/2$ distinct circular assignments.
 We examined each library series separately, used 1,000 within-library bootstrap samples conditional on fitted phases, and assessed refitting stability in overlapping cells.
 We mapped PC1 and diffusion pseudotime ranks to a circle solely for the triplet comparison.
-For circular estimators we subtracted the intact-to-regeneration day 28 angular distance from the intact-to-castration day 28 distance.
+For circular estimators we subtracted the intact-to-regeneration day 28 angular distance from the intact-to-castration day 28 distance, repeating both chronology and distance contrasts at the original spacing.
 Repeated subsamples of the same libraries measure stability. They do not provide biological replication.
 
 \par\noindent\textbf{{Sensitivity to luminal subtype composition.}}
@@ -262,7 +287,7 @@ Small points in A--D denote individual draws. In A, B, D and F, symbols and line
     "prostate": (
         "regeneration",
         r"""\textbf{Ordering an intervention sequence in mouse prostate.}
-(A) Distributions of L1 cell ranks in the first balanced draw. We centered the intact mean and selected one orientation per method for display. Curves use a von Mises kernel with concentration 8 and common scaling. C and R indicate days after castration and androgen add-back.
+(A) Distributions of L1 cell ranks in the first balanced draw. All panels use circular ranks. We centered the intact mean and selected one orientation per method for display. Curves use a von Mises kernel with concentration 8 and common scaling. C and R indicate days after castration and androgen add-back.
 (B) Fraction of chronologically ordered stage triplets. Open diamonds indicate mean agreement after whole-stage relabeling. PC1 and diffusion pseudotime serve as linear baselines.
 (C) Positive values indicate that the late regeneration mean direction is closer to intact than the late castration mean. In B and C, small points, large points and lines denote individual subsamples, means and ranges.
 (D) Within-stage mean resultant length. Points show means and bars show interquartile ranges over 20 subsamples. Values near zero indicate that a mean direction may be unstable.""",
@@ -273,7 +298,7 @@ Small points in A--D denote individual draws. In A, B, D and F, symbols and line
 (A) The bars show the mean fractions of L2 and L3 in the balanced samples of 100 cells per stage.
 Diamonds show the combined fraction among eligible cells before library balancing.
 C and R indicate days after castration and androgen add-back.
-(B, C) Differences in stage triplet agreement between orders fitted to all three subtypes and to L1 alone on the main and historical androgen-response panels.
+(B, C) Differences in stage triplet agreement based on circular ranks between orders fitted to all three subtypes and to L1 alone on the main and historical androgen-response panels.
 Points denote the 20 paired changes. Large symbols and bars indicate their mean and range.
 Positive values indicate greater chronology agreement when including L2 and L3.""",
     ),

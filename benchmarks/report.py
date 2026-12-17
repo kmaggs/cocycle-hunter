@@ -30,6 +30,7 @@ LINE = "#CBD8DA"
 BG = "#EEF4F3"
 SOURCE = "https://github.com/kmaggs/cocycle-hunter/tree/benchmarks/velocycle-scprisma/benchmarks"
 OUTFILE = HERE / "output/pdf/benchmark-report.pdf"
+PAGES = 8
 
 
 def fonts():
@@ -86,7 +87,7 @@ class Brief:
         self.line(HEIGHT - 45)
         self.text(LEFT, HEIGHT - 27, "Analysis code and source tables", 8.5, "Bold", TEAL)
         self.c.linkURL(SOURCE, (LEFT, 21, LEFT + 167, 37), relative=0, thickness=0)
-        self.text(RIGHT, HEIGHT - 27, f"{self.page}   /   7", 8.4, "Bold", MUTED, "right")
+        self.text(RIGHT, HEIGHT - 27, f"{self.page}   /   {PAGES}", 8.4, "Bold", MUTED, "right")
         return y
 
     def section(self, y, heading):
@@ -98,8 +99,8 @@ class Brief:
             raise ValueError("Column widths must sum to 1")
         for i, row in enumerate([heads, *rows]):
             base = y + i * step
-            if i == 0:
-                self.c.setFillColor(HexColor(BG))
+            if i == 0 or row[0] == "scPrisma*":
+                self.c.setFillColor(HexColor(BG if not i else "#F5F1F8"))
                 self.c.rect(LEFT, HEIGHT - base - step, TEXT, step, fill=1, stroke=0)
             x = LEFT
             for j, (value, share) in enumerate(zip(row, widths, strict=True)):
@@ -137,7 +138,7 @@ class Brief:
         )
 
     def save(self):
-        if self.page != 7:
+        if self.page != PAGES:
             raise ValueError("Unexpected report length")
         self.c.save()
         self.stream.seek(0)
@@ -171,7 +172,7 @@ def overview(doc, e):
     )
     y = doc.para(
         y + 9,
-        "The first two columns give mean agreement with true phase (0 to 1). Fibroblasts show median error reduction for withheld genes with the small panel. Prostate shows the fraction of correctly ordered stage triplets. P values apply only to prostate and are Holm-adjusted across four methods.",
+        "All scores use circular ranks. Simulation columns give mean agreement with true phase (0 to 1). Fibroblasts show median error reduction for withheld genes on the small panel. Prostate shows the fraction of correctly ordered stage triplets. P values apply only to prostate, with Holm adjustment across four methods. *The additional scPrisma run estimates alpha from the data. This post hoc check lies outside the four tests.",
         8.4,
         MUTED,
     )
@@ -194,7 +195,7 @@ def overview(doc, e):
     y = doc.section(y + 19, "How to read the comparison")
     doc.para(
         y,
-        "Separate phase accuracy from evidence that a cycle exists. Compare the biological results within each dataset. The prostate VeloCycle calculation uses a single count matrix outside the paired cell-cycle workflow. Software and numerical checks appear on pages 6 and 7.",
+        "Separate phase accuracy from evidence that a cycle exists. The prostate VeloCycle calculation uses a single count matrix outside the paired cell-cycle workflow. Page 6 shows how the scores change when we preserve the fitted angles. Pages 7 and 8 give software checks and methods.",
         9.3,
         MUTED,
     )
@@ -257,7 +258,7 @@ def prostate_page(doc, e):
         "Reconstructing withdrawal and recovery",
         "Each draw samples 50 luminal L1 cells from each of 22 libraries before shared panel exclusions. The 11 stages cover intact tissue, four collections after castration and six after androgen add-back.",
     )
-    y = doc.figure("regeneration", y + 6, 457)
+    y = doc.figure("regeneration", y + 6, 441)
     y = doc.para(
         y + 6,
         "A. The first draw, with intact centered at zero and one display reversal allowed. Curves show phase density (von Mises kernel, concentration 8) and dots mark stage means. C and R labels give days since castration and add-back. B, C. Points are 20 refits. Lines span their range, filled symbols show means and diamonds show mean chance agreement. A positive distance contrast means day 28 of regeneration lies closer to intact than day 28 after castration. D. Mean concentration across refits with interquartile ranges. A low resultant R makes a stage direction unstable.",
@@ -274,7 +275,7 @@ def prostate_page(doc, e):
     )
     doc.para(
         y + 7,
-        "Return is the mean contrast in radians. Refit is median agreement on overlapping cells. The two library series are descriptive checks. The 20 draws reuse cells and cannot increase biological replication.",
+        "All panels use rank angles. Return is the mean contrast in rank radians. Refit is median agreement on overlapping cells. The two series are descriptive checks. Twenty draws reuse cells and do not provide biological replication.",
         8.2,
         MUTED,
     )
@@ -305,7 +306,7 @@ def composition_page(doc, e):
     )
     y = doc.para(
         y + 7,
-        "Change gives the average difference in triplet agreement in percentage points. Shared Δ repeats this comparison on L1 cells present in both samples, retaining the spacing of each full fit. Return Δ is the change in angular contrast in radians. Order gives median rank agreement on shared L1 cells.",
+        "All scores here use circular ranks. Change gives the average difference in triplet agreement in percentage points. Shared Δ repeats this comparison on shared L1 cells with the spacing of each full fit. Return Δ is the change in angular contrast in radians. Order gives median rank agreement on shared L1 cells.",
         8.4,
         MUTED,
     )
@@ -314,6 +315,80 @@ def composition_page(doc, e):
         y,
         "The detection screen retained Mak in one additional pooled sample. The feature sets were identical within the other 39 pairs. Both comparisons keep the same 22 libraries. They measure sensitivity to cellular composition under the raw-count workflow. Small average shifts alone cannot establish equivalence.",
         9.2,
+    )
+
+
+def spacing_page(doc, e):
+    y = doc.title(
+        "Checks   /   Angle spacing",
+        "How much does angle spacing matter?",
+        "Circular ranks place cells at equal intervals around the circle, with midranks for ties. Native angles keep the spacing of the fit. The same cells and fitted orders underlie both sets of scores.",
+    )
+    y = doc.section(y + 15, "Mixture phase recovery and fibroblast marker prediction")
+    rows = [
+        [
+            DISPLAY[m],
+            f"{e.sim(m)['mean']:.3f}",
+            f"{e.sim(m, metric='native')['mean']:.3f}",
+            percent(e.markers(m)["median"]),
+            percent(e.markers(m, scale="native")["median"]),
+            percent(e.markers(m, "cap_large")["median"]),
+            percent(e.markers(m, "cap_large", "native")["median"]),
+        ]
+        for m in CORE
+    ]
+    y = doc.table(
+        y + 4,
+        ["Method", "Mix rank", "Mix native", "Small rank", "Small native", "Large rank", "Large native"],
+        rows,
+        [0.165, 0.119, 0.131, 0.14, 0.153, 0.14, 0.152],
+        step=19.5,
+        font=8.2,
+    )
+    y = doc.para(
+        y + 7,
+        "Mix gives mean phase agreement across 20 simulations. The small and large panels give median error reductions for the same 73 withheld fibroblast genes. scPrisma supplies a permutation, so both versions of its phase use equal spacing.",
+        8.6,
+        MUTED,
+    )
+    for pooled in (False, True):
+        label = "L1, L2 and L3" if pooled else "L1 only"
+        y = doc.section(y + 16, "Prostate chronology and return toward intact samples, " + label)
+        rows = []
+        for m in CORE:
+            score = e.pooled(m)
+            subset = e.select("luminal_fits" if pooled else "fits", panel="prostate", method=m)
+            if len(subset) != 20:
+                raise ValueError("Incomplete prostate concentration check")
+            rows.append(
+                [
+                    DISPLAY[m],
+                    percent(score.pooled if pooled else score.l1),
+                    percent(score.native_pooled if pooled else score.native_l1),
+                    f"{(score.return_pooled if pooled else score.return_l1):+.2f}",
+                    f"{(score.native_return_pooled if pooled else score.native_return_l1):+.2f}",
+                    f"{int((subset.native_resultant > 0.90).sum())}/20",
+                ]
+            )
+        y = doc.table(
+            y + 4,
+            ["Method", "Rank order", "Native order", "Rank return", "Native return", "R > 0.90"],
+            rows,
+            [0.18, 0.153, 0.175, 0.165, 0.181, 0.146],
+            step=19.5,
+            font=8.3,
+        )
+    y = doc.para(
+        y + 8,
+        "Order is mean agreement over 165 stage triplets per fit. Return is the mean difference between the distances from intact to late castration and late regeneration, in radians on the corresponding scale. Both tables use the main androgen-response panel. Only the L1 rank scores entered the four primary tests.",
+        8.6,
+        MUTED,
+    )
+    y = doc.section(y + 15, "Why the two readings can differ")
+    doc.para(
+        y,
+        "R here measures how tightly all native cell angles in a fit cluster, across stages. High values flag fits in which ranking can expand a narrow arc around the circle. Changing the spacing can move the mean direction of each stage even when individual cells retain their order. A return measured in rank angles describes relative position in this sample. Neither scale provides a clock.",
+        9.5,
     )
 
 
@@ -366,13 +441,11 @@ def sensitivity_page(doc, e):
         MUTED,
     )
     y = doc.section(y + 13, "Concentration and solver behavior")
-    main = e.select("fits", method="scprisma")
-    large = main[main.panel.isin(["circle", "mixed"])]
     warnings = sum(int(e.tables[name].matmul.sum()) for name in ("fits", "luminal_fits"))
     high = [int(e.fit("chunter", p).high_concentration) for p in ("circle", "mixed")]
     y = doc.para(
         y,
-        f"cHunter had native resultant length above 0.90 in {high[0]} of 20 isolated cycles and {high[1]} of 20 mixtures. A concentrated angle can look well spread after ranking. In the 40 large simulations, {int(large.large_error.sum())} scPrisma tutorial fits had at least one soft row or column sum more than 0.1 from unity. We retained the checked permutations. Across all configurations, {warnings} runs logged matrix multiplication warnings. Each successful result passed a finite-value check.",
+        f"cHunter had native resultant length above 0.90 in {high[0]} of 20 isolated cycles and {high[1]} of 20 mixtures. A concentrated angle can look well spread after ranking. A soft row or column sum differed from one by more than 0.1 in {e.solver_errors('scprisma')}/40 large scPrisma tutorial fits and {e.solver_errors('scprisma_alpha')}/40 with fitted alpha. All rounded permutations were checked. Across all configurations, {warnings} runs logged matrix multiplication warnings. Each successful result passed a finite-value check.",
         9.1,
     )
     y = doc.section(y + 13, "Prostate panel and VeloCycle input sensitivity")
@@ -387,7 +460,7 @@ def sensitivity_page(doc, e):
     y = doc.section(y + 13, "Software check")
     doc.para(
         y,
-        f"The earliest draw of eight panels was repeated with the original VeloCycle dependency pins. The smallest agreement between installations was {meta['min_stack']:.3f}. This measures reproducibility of a model against itself, independently of the biological comparisons.",
+        f"The earliest draw of eight panels was repeated with the original VeloCycle dependency pins. The smallest agreement between installations was {meta['min_stack']:.6f}. This measures reproducibility of a model against itself, independently of the biological comparisons.",
         9.1,
     )
 
@@ -455,6 +528,15 @@ def methods_page(doc, e):
 if __name__ == "__main__":
     report = Brief()
     evidence = Evidence()
-    for page in (overview, simulation_page, cap_page, prostate_page, composition_page, sensitivity_page, methods_page):
+    for page in (
+        overview,
+        simulation_page,
+        cap_page,
+        prostate_page,
+        composition_page,
+        spacing_page,
+        sensitivity_page,
+        methods_page,
+    ):
         page(report, evidence)
     report.save()

@@ -59,17 +59,24 @@ class Evidence:
     def fit(self, name, panel):
         return self.one("fit_summary", panel=panel, method=name)
 
+    def solver_errors(self, method):
+        runs = self.select("fits", method=method)
+        large = runs[runs.panel.isin(["circle", "mixed"])]
+        if len(large) != 40 or not (large.status == "ok").all():
+            raise ValueError("Incomplete large-panel solver diagnostics")
+        return int(large.large_error.sum())
+
     def primary(self):
         return [
             [
-                DISPLAY[m],
+                DISPLAY[m] if m in CORE else "scPrisma*",
                 f"{self.sim(m, 'circle')['mean']:.3f}",
                 f"{self.sim(m)['mean']:.3f}",
                 percent(self.markers(m)["median"]),
                 percent(self.stage(m).agreement),
-                probability(self.stage(m).holm_4),
+                probability(self.stage(m).holm_4) if m in CORE else "—",
             ]
-            for m in CORE
+            for m in (*CORE, "scprisma_alpha")
         ]
 
     def validation(self):

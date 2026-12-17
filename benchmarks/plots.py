@@ -311,7 +311,7 @@ def prostate(root, folder, preview):
     head(fig, 0.012, 0.968, "A", "Cell distributions across the intervention")
     guide(fig, 0.55, 0.973, ["Intact", "Castration", "Regeneration"], [MUTED, WARM, TEAL])
     for i, m in enumerate(METHODS):
-        ax = fig.add_axes([0.099 + 0.224 * i, 0.556, 0.202, 0.342])
+        ax = fig.add_axes([0.099 + 0.228 * i, 0.556, 0.187, 0.342])
         ax.set_title(NAMES[m], fontsize=9.5, weight="bold", color=COLORS[m], pad=5)
         ax.set_xlim(-0.5, 0.5)
         ax.set_ylim(10.22, -0.92)
@@ -360,7 +360,7 @@ def prostate(root, folder, preview):
         ax,
         [NAMES[m] for m in METHODS],
         (-3.24, 3.24),
-        "Late castration minus late regeneration (rad)",
+        "Rank angle to intact, C28 − R28 (rad)",
         [-3, -1.5, 0, 1.5, 3],
     )
     for i, m in enumerate(METHODS):
@@ -431,7 +431,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--preview", action="store_true", help="Draw watermarked drafts only inside the run directory")
     parser.add_argument(
-        "--panels", choices=("sim", "cap", "mouse"), nargs="+", default=["sim", "cap", "mouse", "composition"]
+        "--panels",
+        choices=("sim", "cap", "mouse", "composition"),
+        nargs="+",
+        default=["sim", "cap", "mouse", "composition"],
     )
     options = parser.parse_args()
     style()
