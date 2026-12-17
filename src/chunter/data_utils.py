@@ -87,6 +87,67 @@ def uncompress_gz(gz_path, out_path):
     """
     Uncompress a .gz file.
     """
-    with gzip.open(gz_path, "rb") as f_in:
-        with open(out_path, "wb") as f_out:
-            shutil.copyfileobj(f_in, f_out)
+    with gzip.open(gz_path, "rb") as f_in, open(out_path, "wb") as f_out:
+        shutil.copyfileobj(f_in, f_out)
+
+
+def download_verified(urls, destination, checksum, *, uncompress=False):
+    """Fetch a public file atomically and verify the SHA-256 of its final contents.
+
+    Retry a transient network error through alternate official endpoints. Never
+    accept a partial download or overwrite an existing file of unknown origin.
+    """
+    import hashlib
+    import http.client
+    import tempfile
+    import time
+    import urllib.error
+    import zlib
+    from pathlib import Path
+
+    def digest(path):
+        result = hashlib.sha256()
+        with path.open("rb") as source:
+            for chunk in iter(lambda: source.read(2**20), b""):
+                result.update(chunk)
+        return result.hexdigest()
+
+    path = Path(destination)
+    if path.exists():
+        if digest(path) != checksum:
+            raise ValueError(f"Existing file failed SHA-256 verification: {path}")
+        return path
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if not urls or isinstance(urls, str):
+        raise ValueError("Supply a nonempty sequence of URLs")
+    attempts = max(4, len(urls))
+    for step in range(attempts):
+        url = urls[step % len(urls)]
+        with tempfile.TemporaryDirectory(dir=path.parent) as folder:
+            temporary = Path(folder) / "download"
+            try:
+                with urllib.request.urlopen(url, timeout=180) as source, temporary.open("wb") as dest:
+                    shutil.copyfileobj(source, dest, 2**20)
+                if uncompress:
+                    output = Path(folder) / "uncompressed"
+                    uncompress_gz(temporary, output)
+                else:
+                    output = temporary
+                if digest(output) != checksum:
+                    raise ValueError(f"SHA-256 mismatch for {url}")
+                output.replace(path)
+                return path
+            except (
+                urllib.error.URLError,
+                TimeoutError,
+                ConnectionError,
+                http.client.HTTPException,
+                gzip.BadGzipFile,
+                zlib.error,
+                EOFError,
+                ValueError,
+            ) as exc:
+                if step + 1 == attempts:
+                    raise RuntimeError(f"Could not obtain verified contents for {path.name}") from exc
+                time.sleep(2**step)
