@@ -33,6 +33,29 @@ The tables in `results/` separate three questions. The units differ, so averagin
 - `anchors.csv` gives orientation strength and leave-one-anchor-out agreement. `marker_summary.csv` describes the pooled held-out genes from five folds. `marker_contrasts.csv` takes differences **within the same gene** before summarizing. Medians of differences need not equal differences of medians. Gene-level ranges reflect the marker panel and cannot estimate between-donor uncertainty.
 - `adapter.csv` checks whether leaving the unspliced layer out of phase estimation changes the initialization, training history, fitted coefficients or phase. `proxy_rank_agreement` tests dependence on substituting total counts. These are input checks against the paired fit.
 
+### How to reproduce a fibroblast score
+
+Take **MKI67** on the small panel. It belongs to the first group of hidden genes (`cap_39001`). All 1,221 eligible cells contribute to learning an order from the remaining training genes. MKI67 does not enter that step or the calculation of sequencing depth.
+
+We split those cells five ways. For each group, the other four groups train two regressions of log-normalized spliced MKI67 expression. One uses an intercept and log sequencing depth. The other adds the sine and cosine of the cell's position in the inferred circular order. Both predict expression for the same held-out cells. Each cell contributes exactly once to the prediction errors in `marker_errors.csv`.
+
+For cHunter, squared errors sum to 801.23 with depth alone and 172.60 with depth and order. The fractional reduction is `1 − 172.60 / 801.23`, or **78.5%**. MKI67 was the second highest gain among the 73 genes for this method. The median was **43.2%** (TMPO), and the lowest was **4.7%** (CTCF). The primary summary gives each gene equal weight.
+
+Run this example at the repository root with the published tables. It sums errors over cell folds before dividing and keeps negative gains.
+
+```python
+import pandas as pd
+
+errors = pd.read_csv("benchmarks/results/marker_errors.csv")
+totals = errors.groupby(["panel", "method", "gene"])[["depth_sse", "depth_phase_sse"]].sum()
+gain = 1 - totals.depth_phase_sse / totals.depth_sse
+print(totals.loc[("cap", "chunter", "MKI67")])
+print(gain.loc[("cap", "chunter", "MKI67")])
+print(gain.groupby(level=["panel", "method"]).median())
+```
+
+The cell folds assess prediction within this dataset. The gene folds ask whether the fitted order generalizes across markers. Neither split holds out a donor or measures absolute phase.
+
 ## Prostate
 
 - `prostate_design.json` traces cohort and feature selection. `prostate.csv` gives scores per refit and `prostate_summary.csv` aggregates them. Higher `triplets` indicates more stage triples in chronological order. One sign is chosen per fit, so the expected optimized null agreement exceeds one half. `contrast` is the angular distance of late castration from intact minus that of late regeneration from intact, in radians. Positive values indicate a return. Linear median-rank distances are in different units.

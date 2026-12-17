@@ -109,12 +109,35 @@ def check_coverage(records, tables):
     )
 
 
+def check_marker_errors(tables, ref):
+    """Rebuild each gene's primary spliced gain from out-of-fold errors alone."""
+    ids = ["panel", "task", "method", "gene"]
+    data = tables["markers"]
+    subset = data[(data.scale == "rank") & (data.adjustment == "depth")]
+    expected = subset.set_index(ids, verify_integrity=True).sort_index()
+    errors = tables["marker_errors"]
+    check_rows(errors, ids + ["cell_fold"], [(*key, i) for key in expected.index for i in range(5)], "cell folds")
+    sums = errors[["depth_sse", "depth_phase_sse"]].to_numpy()
+    require(np.isfinite(sums).all() and (sums >= 0).all(), "squared errors")
+    for key, block in errors.groupby("task"):
+        sizes = np.bincount(ref[key + "__folds"])
+        require(len(sizes) == 5 and np.all(sizes > 0), key + " populated cell folds")
+        require(np.array_equal(sizes[block.cell_fold], block.test_cells), key + " validation sizes")
+    baseline = errors.groupby(["task", "gene", "cell_fold"]).depth_sse
+    near(baseline.min(), baseline.max(), "common depth-only baseline")
+    totals = errors.groupby(ids).sum(numeric_only=True).loc[expected.index]
+    require((totals.depth_sse > 0).all(), "nonzero baseline error")
+    near(totals.test_cells, expected.cells, "validation cells")
+    near(1 - totals.depth_phase_sse / totals.depth_sse, expected.gain_s, "per-marker spliced gain")
+
+
 def check_scores(records, est, ref, losses, tables):
     pairs = {(x["task"], x["method"]) for x in records}
     designed = {(key, m) for group in GROUPS for key in tasks(group) for m in expected(key)}
     skipped = set(tables["skipped"].task) if "skipped" in tables else set()
     require(skipped <= set(tasks("switch")), "skip status")
     check_coverage(records, tables)
+    check_marker_errors(tables, ref)
     require(pairs == {v for v in designed if v[0] not in skipped} and len(pairs) == len(records), "campaign coverage")
     fits = tables["fits"].set_index(["task", "method"], verify_integrity=True)
     require(pairs == set(fits.index), "fit rows")

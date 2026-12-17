@@ -3,15 +3,42 @@
 from itertools import permutations
 
 import numpy as np
+import pandas as pd
 import pytest
 
 from .exact_test import exact
 from .fibroblasts import expand_aliases
-from .markers import anchor_direction
-from .phase_metrics import TAU
+from .markers import anchor_direction, marker_errors
+from .phase_metrics import TAU, harmonic_gain, rank_phase
 from .regeneration import overlap_agreement, stage_readout
 from .statistics import harmonic_fit, triplet_signs, wrap
 from .synthetic_scores import reference_peaks, residuals
+from .verify_release import check_marker_errors
+
+
+def test_marker_error_evidence():
+    rng = np.random.default_rng(276)
+    groups = np.arange(87) % 5
+    depth = rng.integers(500, 3000, size=len(groups))
+    angles = rng.uniform(-3, 3, size=len(groups))
+    genes = ["a", "b"]
+    counts = rng.poisson(4, size=(len(groups), len(genes)))
+    truth = {"validation_s": counts, "folds": groups}
+    evidence = []
+    summary = []
+    for method, phi in [("u", angles), ("v", rng.permutation(angles))]:
+        evidence.extend(marker_errors(genes, depth, truth, method, phi))
+        for name, y in zip(genes, counts.T, strict=True):
+            target = np.log1p(10000 * y / depth)
+            score = harmonic_gain(rank_phase(phi), target, groups, covariates=np.log(depth)[:, None])
+            summary.append({"gene": name, "cells": len(groups), "method": method, "gain_s": score})
+    errors = pd.DataFrame(evidence).assign(panel="cap", task="example")
+    markers = pd.DataFrame(summary).assign(panel="cap", task="example", scale="rank", adjustment="depth")
+    tables = {"marker_errors": errors, "markers": markers}
+    check_marker_errors(tables, {"example__folds": groups})
+    errors.loc[0, "depth_phase_sse"] += 1
+    with pytest.raises(ValueError, match="spliced gain"):
+        check_marker_errors(tables, {"example__folds": groups})
 
 
 def test_exhaustive_matches_unreduced_permutations():

@@ -41,6 +41,40 @@ def barcode_prefixes(ids):
     return np.array([tag.split(":", 1)[0] for tag in ids])
 
 
+def marker_errors(names, depth, truth, method, raw):
+    """Disclose the two held-out error sums behind each rank and depth spliced gain."""
+    y = expression(truth["validation_s"], depth)
+    cells = truth["folds"]
+    if y.shape != (len(cells), len(names)) or len(np.unique(cells)) != 5:
+        raise ValueError("Inconsistent validation folds")
+    phi = rank_phase(raw)
+    base = np.column_stack((np.ones(len(depth)), np.log(depth)))
+    full = np.column_stack((base, np.sin(phi), np.cos(phi)))
+    rows = []
+    for fold in np.unique(cells):
+        test = cells == fold
+        errors = []
+        # Refit all target regressions at once on the training cells only.
+        for x in (base, full):
+            beta, _, rank, _ = np.linalg.lstsq(x[~test], y[~test], rcond=None)
+            if rank != x.shape[1]:
+                raise ValueError("Unidentified prediction model")
+            prediction = np.einsum("ij,jk->ik", x[test], beta)
+            errors.append(np.sum((y[test] - prediction) ** 2, axis=0))
+        for gene, baseline, ordered in zip(names, *errors, strict=True):
+            rows.append(
+                {
+                    "method": method,
+                    "gene": gene,
+                    "cell_fold": fold,
+                    "test_cells": test.sum(),
+                    "depth_sse": baseline,
+                    "depth_phase_sse": ordered,
+                }
+            )
+    return rows
+
+
 def marker_readout(config, key, data, truth, method, raw):
     names = config["panels"][key]["validation"]
     anchor_table, markers = [], []

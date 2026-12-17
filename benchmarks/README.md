@@ -10,6 +10,8 @@ We compare cHunter, a PC1–PC2 angle, [VeloCycle](https://doi.org/10.1038/s4159
 
 The simulation measures accuracy against a known phase. The biological datasets supply indirect validation. They contain no ground-truth phase for individual sequenced cells. No comparison here estimates or validates RNA velocity.
 
+The [worked fibroblast example](TABLES.md#how-to-reproduce-a-fibroblast-score) follows one hidden gene from sequencing depth and cell order to a score. It also shows how to recover the 73-gene medians directly from the error sums.
+
 See [the protocol frozen before production fitting](PROTOCOL.md), [the follow-up checks](DIAGNOSTICS.md), [the methods and applicability notes](METHODS.md) and [the guide to tables and prediction archives](TABLES.md). Settings that change the PC count, RNA representation, estimator configuration or software environment are checks **within** these three benchmarks.
 
 ## Reproduction

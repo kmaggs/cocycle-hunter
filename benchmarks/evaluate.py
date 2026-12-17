@@ -11,7 +11,7 @@ import pandas as pd
 
 from . import full_ring
 from .audit import campaign, diagnostics, expected, identifier_hashes, load_npz, require
-from .markers import marker_readout, paired_adapter_check
+from .markers import marker_errors, marker_readout, paired_adapter_check
 from .phase_metrics import circular_agreement
 from .regeneration import overlap_agreement, stage_readout
 from .ring_nulls import CONTROLS, N, sources
@@ -123,6 +123,8 @@ class Compilation:
                 anchor, markers = marker_readout(self.config, key, data, truth, method, result["phase"])
                 self.add("anchors", shared, anchor)
                 self.add("markers", shared, markers)
+                names = self.config["panels"][key]["validation"]
+                self.add("marker_errors", shared, marker_errors(names, data["depth"], truth, method, result["phase"]))
             if group in MOUSE:
                 if "phase" in result:
                     self.prostate(shared, truth, method, result["phase"])
