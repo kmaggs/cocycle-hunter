@@ -9,6 +9,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from . import full_ring
 from .audit import campaign, diagnostics, expected, identifier_hashes, load_npz, require
 from .markers import marker_readout, paired_adapter_check
 from .phase_metrics import circular_agreement
@@ -183,6 +184,13 @@ class Compilation:
 
     def save(self, root):
         self.permute()
+        if not self.preview:
+            for num in range(19001, 19021):
+                for cond in full_ring.CONDITIONS:
+                    key = f"{cond}_{num}"
+                    row, null = full_ring.data(key)
+                    self.add("ring_tests", {"panel": cond, "task": key, "draw": num}, row)
+                    self.references[key + "__null"] = null
         root.mkdir(parents=True, exist_ok=True)
         tables = {}
         for name, rows in self.tables.items():

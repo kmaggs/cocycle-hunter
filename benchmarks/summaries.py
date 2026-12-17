@@ -66,6 +66,8 @@ def simulation_tables(table):
                 *combinations(CORE, 2),
                 ("velocycle", "velocycle200"),
                 ("scprisma300", "scprisma"),
+                ("scprisma_alpha", "scprisma"),
+                ("scprisma300", "scprisma_alpha"),
                 ("scprisma_numpy", "scprisma"),
                 ("chunter", "chunter2"),
                 ("chunter_su", "chunter"),

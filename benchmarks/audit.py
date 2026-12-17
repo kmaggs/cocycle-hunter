@@ -8,7 +8,7 @@ from functools import cache
 
 import numpy as np
 
-from . import prisma_numpy, sensitivity
+from . import prisma_numpy, prisma_spectrum, sensitivity
 from .phase_metrics import circular_agreement, order_to_phase
 from .run import GROUPS, HDF, LARGE, MOUSE, REDUCED, methods, tasks
 from .statistics import phase_diagnostics
@@ -20,11 +20,13 @@ def expected(key):
     runs = methods(group)
     if group in prisma_numpy.PANELS:
         runs.append(prisma_numpy.NAME)
-    return [*runs, *sensitivity.checks(key)]
+    return [*runs, prisma_spectrum.NAME, *sensitivity.checks(key)]
 
 
 @cache
 def source_set(method):
+    if method == prisma_spectrum.NAME:
+        return prisma_spectrum.source_hashes()
     if method == prisma_numpy.NAME:
         return prisma_numpy.source_hashes()
     if method in (sensitivity.GEOMETRY, sensitivity.PINNED):
