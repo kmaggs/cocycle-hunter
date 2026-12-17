@@ -21,8 +21,10 @@ ROOT = Path(__file__).resolve().parent
 def rank_angles(angles):
     """Circular ranks in radians. Preserve ties, origin convention and input order."""
     a = np.asarray(angles, dtype=float)
-    if a.ndim != 1 or not len(a) or not np.isfinite(a).all():
+    if a.ndim != 1 or len(a) < 3 or not np.isfinite(a).all():
         raise ValueError("Provide a finite angle for every cell")
+    if np.allclose(np.exp(1j * (a % TAU)), np.exp(1j * (a[0] % TAU)), rtol=0, atol=1e-12):
+        raise ValueError("Constant angles have no defined order")
     return TAU * (pd.Series(a % TAU).rank(method="average").to_numpy() - 1) / len(a)
 
 
@@ -49,6 +51,8 @@ class Study(ExitStack):
         self.directory = self.primary / subdir
         self.work = Path(work) / subdir
         self.info = pd.read_csv(self.directory / "fits.csv", float_precision="round_trip")
+        if self.info.duplicated(["task", "method"]).any():
+            raise ValueError("Duplicate entry for a task and method")
         self._tasks = self.info[self.info.status == "ok"].groupby("task").method.agg(tuple).to_dict()
         self._files = {}
         self._digests = None
@@ -120,7 +124,10 @@ class Study(ExitStack):
                 raw = self.estimate(task, method)
                 data[method + "_rad"] = raw
                 data[method + "_rank_rad"] = rank_angles(raw)
-        return pd.DataFrame(data)
+        frame = pd.DataFrame(data)
+        if frame.isna().any().any():
+            raise ValueError("Missing cell data for " + task)
+        return frame
 
     def inputs(self, task):
         """Return verified count and label arrays from the local data, including source IDs."""
@@ -152,9 +159,14 @@ def export_cells(destination, *, root=ROOT):
     """Write one joinable, compressed cell table per experiment. No source barcodes."""
     target = Path(destination)
     target.mkdir(parents=True, exist_ok=True)
+    experiments = ("prostate", "fibroblasts", "simulations")
+    for key in experiments:
+        previous = target / (key + ".csv.gz")
+        if previous.exists() or previous.is_symlink():
+            raise FileExistsError("Preserving an existing export at " + str(previous))
     counts = {}
     with Study(root=root) as primary, Study(root=root, pooled=True) as pooled:
-        for experiment in ("prostate", "fibroblasts", "simulations"):
+        for experiment in experiments:
             frames = []
             for study in (primary, pooled):
                 for task in study.tasks():

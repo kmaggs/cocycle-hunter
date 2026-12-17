@@ -24,6 +24,10 @@ Download and open the [rotatable single-draw comparison](output/single-example.h
 
 The [paired 3D plots](output/androgen.html) and [four-page PDF](output/pdf/androgen.pdf) show the same 1,100 cells in the first L1 draw. Switch between 94 and 29 androgen-response genes and select stages to follow their positions. The diffusion map here was computed after fitting the main benchmark. The original cHunter fits use PC1–3 directly. [Details and array names](DIAGNOSTICS.md#androgen-response-in-three-dimensions)
 
+## Reanalyze the saved estimates
+
+See the [notebook](reanalysis.ipynb) and [quick start](REANALYSIS.md) to recover cell-level angles, linear scores, labels, expression prediction errors and fit diagnostics. The reader only needs NumPy and pandas. After fitting and verifying the release, `python -m benchmarks.data_bundle` creates a local ZIP with the same examples, joinable cell tables and the input and checkpoint files. It includes source identifiers and stays outside Git.
+
 ## Reproduction
 
 Run shell commands from the repository root. The analysis uses CPU execution, Python 3.10.17, [uv](https://docs.astral.sh/uv/), Git and curl. The benchmark environment is separate from the project's default environment. Downloaded counts, individual fit checkpoints and partial outputs stay in the ignored `benchmarks/.run/` directory.
