@@ -97,7 +97,7 @@ def collect():
             if result is None:
                 continue
             prefix = f"{key}__{m}"
-            for field in ("phase", "linear", "initial", "order", "lifetimes"):
+            for field in ("phase", "linear", "initial", "order", "lifetimes", "harmonics", "harmonics_sd"):
                 if field in result:
                     est[prefix + "__" + field] = result[field]
             if "losses" in result:
@@ -265,6 +265,9 @@ def calculate(store=False):
             if method == "scprisma":
                 check(phase, order_to_phase(fit[tag + "__order"]), tag + " permutation")
             if method == "velocycle":
+                for suffix in ("harmonics", "harmonics_sd"):
+                    coeff = fit[tag + "__" + suffix]
+                    require(coeff.shape == (3, row.genes) and np.isfinite(coeff).all(), tag + " Fourier coefficients")
                 trace = losses[tag]
                 require(np.isfinite(trace).all() and len(trace) == row.steps == 5000, tag + " SVI updates")
                 check(np.median(trace[-500:]), row.loss_last_tenth, tag + " loss")

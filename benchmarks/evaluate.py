@@ -109,7 +109,7 @@ class Compilation:
             if result is None:
                 self.add("failures", shared, {"method": method, "error": obj["traceback"].strip().splitlines()[-1]})
                 continue
-            for field in ("phase", "linear", "initial", "order", "lifetimes"):
+            for field in ("phase", "linear", "initial", "order", "lifetimes", "harmonics", "harmonics_sd"):
                 if field in result:
                     self.phases[f"{key}__{method}__{field}"] = result[field]
             if "losses" in result:

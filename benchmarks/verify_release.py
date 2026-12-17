@@ -162,6 +162,9 @@ def check_scores(records, est, ref, losses, tables):
         if method.startswith("scprisma"):
             require(np.array_equal(v, order_to_phase(est[prefix + "__order"])), prefix + " permutation")
         if method.startswith("velocycle"):
+            for suffix in ("harmonics", "harmonics_sd"):
+                coef = est[prefix + "__" + suffix]
+                require(coef.shape == (3, row.genes) and np.isfinite(coef).all(), prefix + " Fourier coefficients")
             history = losses[prefix]
             require(len(history) == row.steps and np.isfinite(history).all(), prefix + " loss trace")
             near(np.median(history[-len(history) // 10 :]), row.loss_last_tenth, prefix + " loss summary")
@@ -293,6 +296,7 @@ def checksum_list(root):
         *HERE.glob("*.py"),
         *HERE.glob("*.md"),
         *HERE.glob("*.html"),
+        *HERE.glob("*.ipynb"),
         *HERE.glob("*.sh"),
         *(HERE / "panels").glob("*.tsv"),
         *HERE.glob("*.txt"),
