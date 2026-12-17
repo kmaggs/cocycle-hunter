@@ -1,37 +1,76 @@
-# Comparing cyclic orderings
+# Three tests of cyclic order in single-cell data
 
-This directory contains evaluation functions and a proposed protocol for the [synthetic](../examples/Synthetic) and [cycling fibroblast](../examples/Capolupo) examples. It does not fit models. Run the tests from the repository root with `uv run --locked --dev python -m pytest -q benchmarks`.
+We compare cHunter, a PC1–PC2 angle, [VeloCycle](https://doi.org/10.1038/s41592-024-02471-8) and [scPrisma](https://doi.org/10.1038/s41587-023-01663-5) on three questions. Each method fits the same cells and features within a panel. The available observations and the meaning of a good result differ by dataset.
 
-## What to compare
+| Benchmark | What the methods see | What we check independently |
+|---|---|---|
+| **Simulated processes** | Counts from a cycle alone, a cycle with an independent gradient and a second recurrent model | Recovery of the true phase and gene peaks, prediction of the unrelated gradient, and behavior on negative controls |
+| **Cultured fibroblasts** | Training genes from human cells undergoing the cell cycle | Whether inferred order predicts expression of 73 markers held out across five folds, and the direction of spliced versus unspliced RNA peak separation |
+| **Mouse prostate regeneration** | Androgen-response counts in shuffled L1 cells sampled from 22 libraries | Whether the inferred order recovers the sequence of 11 experimental stages, how tightly each stage clusters and whether late regeneration approaches intact samples |
 
-Use cHunter, the PC1–PC2 angle, [VeloCycle manifold learning](https://pmc.ncbi.nlm.nih.gov/articles/PMC11621032/) and [scPrisma cyclic reconstruction](https://pmc.ncbi.nlm.nih.gov/articles/PMC10635821/). All four give an ordering. A fitted ordering alone cannot establish that a cycle exists. Evaluate evidence for a cycle and estimates of RNA velocity separately.
+The simulation measures accuracy against a known phase. The biological datasets supply indirect validation. They contain no ground-truth phase for individual sequenced cells. No comparison here estimates or validates RNA velocity.
 
-1. **Recover an isolated cycle.** Generate 20 independent draws of 3,000 cells and 300 genes with the [Lederer simulator](../examples/Synthetic/lederer_utils.py). Score cyclic order against the simulated phase. Include a second generator using the recurrent transcription model and negative binomial observations. Define phase from complete post-transient cycles of the noiseless trajectory, independently of the inferred order.
-2. **Separate a cycle from an independent gradient.** Use 300 cyclic and 300 arc genes per draw. Randomly pair rows of the two blocks, shuffle the final rows and columns, and hide the process labels. Save both latent variables outside the fitting object. Run the full mixture and give every method the same cyclic-only panel as a positive control. Score both recovery of the cycle and residual prediction of the arc. Include an arc alone and independently shuffled genes as negative controls.
-3. **Recover held-out expression in cycling fibroblasts.** Use the [Capolupo counts distributed with VeloCycle](https://zenodo.org/records/12517650). Split distinct markers into five fixed folds balanced across S and G2/M. Infer order from four folds and score the remaining markers on their original, unenhanced expression. Repeat through all folds. Keep a separate set of orientation markers for any directional readout. Record cell and gene retention at each step.
+Read [the protocol frozen before production fitting](PROTOCOL.md), [the follow-up checks](DIAGNOSTICS.md) and [the methods and applicability notes](METHODS.md). Settings that change the PC count, RNA representation, estimator configuration or software environment are checks **within** these three benchmarks.
 
-## Common inputs and method-specific settings
+## Reproduction
 
-- Match cell IDs, gene IDs, random draws and validation folds. Use spliced counts alone for the main comparison where available. Give count models integers and expression methods their prescribed transformations. Keep concatenated spliced and unspliced features, smoothing, density selection and alternative gene panels in separate sensitivity analyses. Never supply identical copies of one layer as a measured pair.
-- Keep the existing 200-step VeloCycle fit as a replication check. Compare it with the paper's typical 5,000 manifold steps, recording loss and convergence. Its [preprocessing helper](https://github.com/lamanno-epfl/velocycle/blob/412716b0cb42bd22dd4e1e8b23b2cacde30a7d98/velocycle/preprocessing.py) accesses both layers. The standard [phase likelihood](https://github.com/lamanno-epfl/velocycle/blob/412716b0cb42bd22dd4e1e8b23b2cacde30a7d98/velocycle/phase_inference_model.py) uses spliced counts. Validate any single-matrix adaptation against the paired implementation and label it explicitly.
-- Start with de novo [scPrisma reconstruction](https://github.com/nitzanlab/scPrisma/blob/b7bc40b7277654b917f0dae45f65935fdd3328d4/scPrisma/algorithms.py). Also evaluate its ability to remove a recovered cycle while preserving an independent gradient. Measure the gradient in the residual matrix separately from leakage into the first ordering. Exclude validation genes from feature selection, reconstruction and enhancement.
-- Lock preprocessing and settings on separate pilot seeds. Run all methods on the same subsets if memory limits require downsampling. Save failures, coverage, runtime, peak memory, versions and seeds. Summarize paired differences across simulations. On real data, distinguish sensitivity to resampling from variation between biological replicates.
+Run shell commands from the repository root. The analysis uses CPU execution, Python 3.10.17, [uv](https://docs.astral.sh/uv/), Git and curl. The benchmark environment is separate from the project's default environment. Downloaded counts, individual fit checkpoints and partial outputs stay in the ignored `benchmarks/.run/` directory.
 
-## Scoring conventions
-
-Align by stable cell ID first. A cHunter coordinate in turns becomes radians by multiplication by `2 * np.pi`. Use VeloCycle's raw phase in radians. For scPrisma use the rounded permutation, where each row specifies the input cell at that position in the new ordering. The inverse permutation gives the position of each original cell.
-
-```python
-import numpy as np
-from benchmarks.phase_metrics import circular_agreement, harmonic_gain, order_to_phase, rank_phase
-
-# Example with a known permutation and a known, arbitrarily rotated reference.
-order = np.array([2, 0, 3, 1])
-phase = order_to_phase(order)
-reference = np.array([1, 3, 0, 2]) * np.pi / 2 + 0.3
-assert np.isclose(circular_agreement(phase, reference), 1)
+```bash
+bash benchmarks/setup.sh
+source benchmarks/env.sh
+python -m pytest -q benchmarks
 ```
 
-- `circular_agreement(phase, truth)` compares circular ranks up to rotation and reversal. It measures order without assuming equal time intervals between adjacent cells. Use `ranks=False` as a secondary measure of native angular spacing. Never use the evaluation alignment to set the direction for biological validation.
-- `harmonic_gain(rank_phase(phase), target, folds, covariates=X)` fits a sine and cosine in addition to a baseline of an intercept and optional covariates. The score is one minus the ratio of pooled test squared errors for the augmented and baseline models. Higher values indicate stronger prediction. For a held-out marker this is desirable. For an independent nuisance gradient a large positive value indicates leakage. Check nonlinear dependence separately. The folds cross-fit the regression only. Hold genes out before fitting phase.
-- Preserve negative gains. Record missing or degenerate fits as separate outcomes. No numerical score should be imputed for a method that lacks a corresponding output.
+The shared environment starts from the repository lock and adds the exact versions listed in [extra-requirements.txt](extra-requirements.txt). The [setup script](setup.sh) checks out the exact scPrisma commit and installs its source and the VeloCycle 0.1.0.5 wheel without replacing the shared dependencies. The wheel pins its entire historical notebook stack. For that reason, a package consistency check reports incompatible VeloCycle pins in the shared environment. A second environment below uses all of its original pins.
+
+### Prepare the data
+
+```bash
+python -m benchmarks.acquire
+python -m benchmarks.simulate
+python -m benchmarks.fibroblasts
+python -m benchmarks.prostate
+```
+
+[Capolupo fibroblasts](https://zenodo.org/records/12517650) and [Karthaus prostate](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE146811) come from their public deposits. The code verifies the inputs before fitting. The simulation uses the existing [Lederer generator](../examples/Synthetic/lederer_utils.py) and the [recurrent model](simulate.py). Model inputs contain counts, depths and a feature mask. Distinct truth files contain cell IDs, outcomes and annotation fields. Time labels are used to balance sampling and evaluate predictions only.
+
+### Fit the models
+
+```bash
+python -m benchmarks.run
+python -m benchmarks.prisma_numpy
+python -m benchmarks.prisma_spectrum
+python -m benchmarks.sensitivity chunter2_su
+python -m benchmarks.ring_nulls
+python -m benchmarks.full_ring
+```
+
+`benchmarks.run` runs the main comparison and most sensitivities. It fits the 100-step scPrisma ordering before the reduced mixture filter. The two additional scPrisma commands check the CPU tutorial and a matched change in alpha estimation. The ring tests operate on the cHunter geometry. Use [DIAGNOSTICS.md](DIAGNOSTICS.md) to distinguish the exploratory full-size topology analysis from the smaller prespecified controls.
+
+The VeloCycle dependency check needs a second Python executable. Keep the activated shell settings.
+
+```bash
+uv venv --python 3.10.17 benchmarks/.run/venv-pinned
+pinned=benchmarks/.run/venv-pinned/bin/python
+uv pip install --python "$pinned" velocycle==0.1.0.5
+uv pip check --python "$pinned"
+"$pinned" -m benchmarks.sensitivity velocycle_pinned
+```
+
+A complete run takes hours. For a small first run use `python -m benchmarks.run --groups circle_small --stop 1` after generating the simulations. The fitting commands support task subsets. Split work by group or non-overlapping index ranges. Never launch two processes for the same fit. Multiple `full_ring` processes coordinate through per-draw file locks. Stage test permutations are common to all draws and methods.
+
+A successful checkpoint is reused when its hashes match. Use `python -m benchmarks.audit --progress` to verify currently available fits. Retain failure records and inspect any discrepancy before a rerun. Use a different `CHUNTER_WORK` directory for a fresh campaign. Reruns across operating systems or BLAS libraries can differ numerically, especially for nearly uniform soft permutation matrices.
+
+### Score and audit
+
+```bash
+python -m benchmarks.audit
+python -m benchmarks.evaluate
+python -m benchmarks.exact_test
+```
+
+A full analysis checks the planned fits, input and truth fingerprints, source hashes, array shapes, rounded permutations and training histories. The exact stage test enumerates all 1,814,400 distinct assignments up to rotation and reversal. It checks the primary Monte Carlo calculation. Development previews are segregated under the work directory.
+
+Runtime is elapsed time per operation under concurrent CPU load, including any first-use package compilation. Memory is the worker's cumulative high-water mark. Neither is a controlled performance comparison. The records preserve numerical warnings even when the results pass finite-value and independent consistency checks.
+
