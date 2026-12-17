@@ -216,9 +216,34 @@ def check_tables(tables, root):
     near(holm(four.exact_p), four.exact_holm_4, "corrected exact tests")
 
 
+def check_provenance(tables, root):
+    manifest = json.loads((root / "provenance.json").read_text())
+    replay = manifest["input_replay"]
+    scripts = manifest["scripts"]
+    require(set(scripts) == {"simulate", "fibroblasts", "prostate", "geo_counts", "storage"}, "input script list")
+    for script, digest in scripts.items():
+        require(sha256(HERE / (script + ".py")) == digest, "input script " + script)
+    for tool, count in [("scPrisma", 12), ("velocycle", 11)]:
+        hashes = manifest["packages"][tool]["sha256"]
+        require(len(hashes) == count and all(len(digest) == 64 for digest in hashes.values()), "installed " + tool)
+    expected = {"cap.json", "prostate.json"}
+    for r in tables["inputs"].itertuples():
+        for file, digest in [(r.task + ".npz", r.feature_sha), (r.task + ".truth.npz", r.label_sha)]:
+            require(replay[file] == digest, file + " input reconstruction")
+            expected.add(file)
+        if r.panel == "switch":
+            expected.add(r.task + ".peaks.json")
+    for k in ("cap", "prostate"):
+        require(replay[k + ".json"] == sha256(root / (k + "_design.json")), k + " cohort specification")
+    if "skipped" in tables:
+        expected.update(key + ".skip.json" for key in tables["skipped"].task)
+    require(set(replay) == expected, "reconstructed input file coverage")
+
+
 def checksum_list(root):
     candidates = [
         *root.glob("*"),
+        *(root / "luminal").glob("*"),
         *HERE.glob("*.py"),
         *HERE.glob("*.md"),
         *HERE.glob("*.sh"),
@@ -252,6 +277,11 @@ def verify(root, record=False):
     ):
         check_scores(records, est, ref, losses, tables)
     check_tables(tables, root)
+    check_provenance(tables, root)
+    from .luminal_results import verify as verify_luminal
+
+    require(root == OUT, "Use CHUNTER_OUT to select another results directory")
+    verify_luminal()
     checks = checksum_list(root)
     path = root / "SHA256SUMS"
     if record:
