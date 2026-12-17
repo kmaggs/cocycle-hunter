@@ -70,6 +70,7 @@ details p {margin:6px 0 12px; font-size:14px}
 #triple {max-width:375px; display:block}
 #walk {margin-top:10px; font-size:14px}
 #walk th:first-child {width:25%}
+#walk td {overflow-wrap:anywhere}
 #walk td:last-child {font-weight:560}
 footer {font-size:13px; color:var(--note); margin:23px 0 0; border-top:1px solid var(--line); padding-top:15px}
 footer p+p {margin-top:6px}
@@ -172,6 +173,15 @@ footer p+p {margin-top:6px}
   options(get("triple"), data.triples.map((indices, i) => [i, indices.map(n => data.labels[n]).join(" → ")]));
   get("triple").selectedIndex = data.triples.findIndex(([a,b,c]) => a === 0 && b === 4 && c === 10);
   const numeric = (value, places=2) => value.toFixed(places);
+  function arcText(b, c, tied) {
+    // Never round distinct directions into a tie with one another or the starting point.
+    for (let digits = 3; digits <= 10; ++digits) {
+      const labels = [numeric(b,digits), numeric(c,digits)];
+      const boundary = [numeric(0,digits), numeric(2*Math.PI,digits)];
+      if (tied || (labels[0] !== labels[1] && !labels.some(x => boundary.includes(x)))) return labels;
+    }
+    return [String(b), String(c)];
+  }
   const pct = n => (100 * n / 165).toFixed(1) + "%";
   const signed = (n, k=2) => {
     if (Math.abs(n) < 1e-12) return numeric(0,k);
@@ -213,8 +223,10 @@ footer p+p {margin-top:6px}
       cols.forEach((text,k) => summary[j].cells[k+1].textContent = text);
     });
     const delta = (x,y) => signed(100 * (y - x) / 165, 2);
+    const magnitude = mean(seeds.map(k => Math.abs(all[k][1].correct - all[k][0].correct)));
     get("status").textContent = "Pooled minus L1 in percentage points · " + delta(avg[0],avg[1]) +
-       " across draws and " + delta(pair[0].correct,pair[1].correct) + " for this draw.";
+       " across draws and " + delta(pair[0].correct,pair[1].correct) + " for this draw. Mean absolute change across draws · " +
+       numeric(100 * magnitude / 165) + " points.";
     const [l2,l3] = data.draws[seed];
     const [g1,g2] = data.genes[panel+"_"+seed];
     const sum = v => v.reduce((x,y) => x+y,0);
@@ -237,8 +249,7 @@ footer p+p {margin-top:6px}
     const score = {"+":"Correct", "-":"Reversed", "=":"Tie"};
     const context = pair.map((r,j) => {
       const arc = i => (r.angle[i] - r.angle[a] + 2*Math.PI) % (2*Math.PI);
-      const digits = Math.abs(arc(b)-arc(c)) < 0.001 ? 5 : 3;
-      const out = [numeric(arc(b),digits),numeric(arc(c),digits),score[r.triples[t]]];
+      const out = [...arcText(arc(b),arc(c),r.triples[t] === "="),score[r.triples[t]]];
       out.forEach((val,k) => lines[j].cells[k+1].textContent = val);
       return [a,b,c].map(i => numeric(r.strength[i])).join(", ");
     });

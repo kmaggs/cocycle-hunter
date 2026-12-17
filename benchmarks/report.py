@@ -298,15 +298,15 @@ def composition_page(doc, e):
     y = doc.section(y + 12, "Changes on the main androgen-response panel")
     y = doc.table(
         y + 4,
-        ["Method", "L1", "All three", "Change", "Shared Δ", "Return Δ", "Order"],
+        ["Method", "L1", "All three", "Mean Δ", "Abs. Δ", "Shared Δ", "Return Δ", "Order"],
         e.composition(),
-        [0.178, 0.113, 0.14, 0.135, 0.145, 0.15, 0.139],
+        [0.158, 0.10, 0.125, 0.118, 0.108, 0.134, 0.136, 0.121],
         step=19,
         font=8.3,
     )
     y = doc.para(
         y + 7,
-        "All scores here use circular ranks. Change gives the average difference in triplet agreement in percentage points. Shared Δ repeats this comparison on shared L1 cells with the spacing of each full fit. Return Δ is the change in angular contrast in radians. Order gives median rank agreement on shared L1 cells.",
+        "Mean Δ and Abs. Δ are the signed and absolute changes in rank triplet agreement, averaged over pairs in percentage points. Shared Δ uses only shared L1 cells with each fit’s full spacing. Return Δ is the change in angular contrast in radians. Order gives median rank agreement on shared L1 cells.",
         8.4,
         MUTED,
     )

@@ -184,6 +184,8 @@ These cross-sectional samples capture a single withdrawal and recovery sequence.
 
 def composition(e):
     meta = e.exchanges()
+    main = e.pooled("chunter")
+    legacy = e.pooled("chunter", "prostate_legacy")
     shifts = four(lambda m: 100 * e.pooled(m).delta, lambda x: "$" + f"{x:+.2f}" + "$")
     stable = four(lambda m: e.pooled(m).shared_rank_agreement_median)
     native_shifts = four(lambda m: 100 * e.pooled(m).native_delta, lambda x: "$" + f"{x:+.2f}" + "$")
@@ -199,6 +201,8 @@ def composition(e):
     return rf"""In a post hoc check we included all three luminal subtypes while keeping the same libraries and sample sizes (Figure~\ref{{fig:bench-composition}}).
 Across the paired draws, L2 and L3 cells replaced {meta["low"]}--{meta["high"]} of the 1,100 L1 cells.
 The mean changes in stage agreement on the main panel, in percentage points, were {shifts} after rank spacing and {native_shifts} with the original angles.
+For cHunter, the mean absolute changes after refitting were {100 * main.delta_abs_mean:.2f} points on the main panel and {100 * legacy.delta_abs_mean:.2f} on the 29-gene panel (signed change on the latter, \({100 * legacy.delta:+.2f}\) points).
+When we kept pooled rank angles fixed and omitted L2 and L3 only during scoring, the corresponding mean absolute changes were {100 * main.omission_delta_abs_mean:.2f} and {100 * legacy.omission_delta_abs_mean:.2f} points.
 Median order agreement between fits on the L1 cells shared by each pair was {stable}.
 These comparisons describe sensitivity to subtype composition under the same sampling scheme."""
 

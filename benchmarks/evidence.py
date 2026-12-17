@@ -153,6 +153,7 @@ class Evidence:
                     percent(row.l1),
                     percent(row.pooled),
                     f"{100 * row.delta:+.2f}",
+                    f"{100 * row.delta_abs_mean:.2f}",
                     f"{100 * row.shared_delta:+.2f}",
                     f"{row.return_delta:+.2f}",
                     f"{row.shared_rank_agreement_median:.3f}",
