@@ -126,6 +126,23 @@ class Evidence:
     def pooled(self, method, panel="prostate"):
         return self.one("luminal_summary", panel=panel, method=method)
 
+    def backend(self):
+        path = self.root / "backend/comparison.csv"
+        if not path.exists():
+            return None
+        frame = pd.read_csv(path)
+        geometric = frame[frame.method == "chunter"]
+        if len(frame) != 460 or len(geometric) != 230 or frame.duplicated(["cohort", "task", "method"]).any():
+            raise ValueError("Incomplete numerical replay")
+        return {
+            "n": len(geometric),
+            "identical": int(geometric.h1_identical.sum()),
+            "maximum": float(geometric.max_error_rad.max()),
+            "minimum": float(geometric.rank_agreement.min()),
+            "warnings": int(geometric.matmul_original.sum()),
+            "alternative": int(geometric.matmul_openblas.sum()),
+        }
+
     def composition(self):
         rows = []
         for m in CORE:

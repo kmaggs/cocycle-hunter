@@ -458,9 +458,13 @@ def sensitivity_page(doc, e):
         9.1,
     )
     y = doc.section(y + 13, "Software check")
+    replay = e.backend()
+    numerical = ""
+    if replay:
+        numerical = f" Repeating three-PC cHunter on OpenBLAS reduced the number of fits with matrix warnings from {replay['warnings']} to {replay['alternative']} of {replay['n']}. The maximum aligned angle difference was {replay['maximum']:.3g} rad."
     doc.para(
         y,
-        f"The earliest draw of eight panels was repeated with the original VeloCycle dependency pins. The smallest agreement between installations was {meta['min_stack']:.6f}. This measures reproducibility of a model against itself, independently of the biological comparisons.",
+        f"The first draw of eight panels was repeated with the original VeloCycle dependency pins. The minimum rank agreement between installations was {meta['min_stack']:.6f}. This is a check of software reproducibility.{numerical}",
         9.1,
     )
 

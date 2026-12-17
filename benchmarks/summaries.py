@@ -185,6 +185,38 @@ def marker_tables(frame, anchors):
     return {"marker_summary": pd.DataFrame(summaries), "marker_contrasts": pd.DataFrame(differences)}
 
 
+def prostate_contrasts(frame):
+    """Compare methods on the same cells without treating refits as biological replicates."""
+    pairs = [
+        *combinations(CORE, 2),
+        ("chunter", "scprisma_alpha"),
+        ("scprisma_alpha", "scprisma"),
+        ("chunter", "pc1"),
+        ("chunter", "dpt"),
+    ]
+    rows = []
+    for (panel, scale), part in frame.groupby(["panel", "scale"]):
+        for field in ("triplets", "contrast"):
+            wide = part.pivot(index="draw", columns="method", values=field)
+            for a, b in pairs:
+                if a not in wide or b not in wide:
+                    continue
+                diffs = (wide[a] - wide[b]).dropna().to_numpy()
+                if len(diffs):
+                    rows.append(
+                        {
+                            "panel": panel,
+                            "scale": scale,
+                            "metric": field,
+                            "first": a,
+                            "minus": b,
+                            **distribution(diffs),
+                            **directions(diffs),
+                        }
+                    )
+    return pd.DataFrame(rows)
+
+
 def prostate_tables(frame, overlaps, stages):
     summaries = []
     for (panel, method, scale), block in frame[frame.method != PINNED].groupby(["panel", "method", "scale"]):
@@ -235,7 +267,11 @@ def prostate_tables(frame, overlaps, stages):
                 "median_angular_error_p95": block.bootstrap_error_p95.median(),
             }
         )
-    return {"prostate_summary": pd.DataFrame(summaries), "stage_strength": pd.DataFrame(by_stage)}
+    return {
+        "prostate_summary": pd.DataFrame(summaries),
+        "stage_strength": pd.DataFrame(by_stage),
+        "prostate_contrasts": prostate_contrasts(frame),
+    }
 
 
 def fit_tables(table):

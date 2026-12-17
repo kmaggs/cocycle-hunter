@@ -1,6 +1,7 @@
 from itertools import permutations
 
 import numpy as np
+import pandas as pd
 import pytest
 from scipy.spatial.distance import cdist
 from sklearn.linear_model import Ridge
@@ -22,7 +23,25 @@ from .statistics import (
     triplet_signs,
     wrap,
 )
-from .summaries import directions
+from .summaries import directions, prostate_contrasts
+
+
+def test_prostate_differences_require_matching_draw_and_scale():
+    values = pd.DataFrame(
+        [
+            ("prostate", "rank", 1, "pca", 0.8, 0.1),
+            ("prostate", "rank", 1, "chunter", 0.6, 0.5),
+            ("prostate", "rank", 1, "dpt", 0.5, np.nan),
+            ("prostate", "rank", 2, "chunter", 0.9, 0.2),
+            ("prostate", "native", 2, "pca", 0.9, 0.1),
+        ],
+        columns=["panel", "scale", "draw", "method", "triplets", "contrast"],
+    )
+    result = prostate_contrasts(values).set_index(["minus", "metric"], verify_integrity=True)
+    assert len(result) == 3 and (result.n == 1).all()
+    assert result.at[("pca", "triplets"), "mean"] == pytest.approx(-0.2)
+    assert result.at[("pca", "contrast"), "mean"] == pytest.approx(0.4)
+    assert result.at[("dpt", "triplets"), "mean"] == pytest.approx(0.1)
 
 
 def test_sign_count_ignores_roundoff():

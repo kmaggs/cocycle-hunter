@@ -164,9 +164,16 @@ def prostate(e):
     native = four(lambda m: e.stage(m, scale="native").agreement, pct)
     high = int(e.fit("chunter", "prostate").high_concentration)
     native_return = e.prostate("chunter", scale="native").contrast
+    comparisons = e.select(
+        "prostate_contrasts", panel="prostate", scale="rank", metric="triplets", first="chunter"
+    ).set_index("minus")
+    paired = join(
+        [f"{100 * comparisons.at[m, 'mean']:+.2f} versus {DISPLAY[m]}" for m in ("pca", "velocycle", "scprisma")]
+    )
     return rf"""\par\noindent\textbf{{Recovery of the intervention sequence in luminal cells.}}
 We withheld the collection times of L1 cells during fitting, then tested whether the inferred order recovered the chronology of androgen withdrawal and add-back~\cite{{karthaus_regenerative_2020}} (Table~\ref{{tab:matched-orders}}, Figure~\ref{{fig:bench-prostate}}).
 {sentence} Exhaustive stage relabeling yielded the same decisions.
+The mean paired differences in triplet agreement for cHunter in percentage points were {paired}. These differences are descriptive. The adjusted tests assess agreement with the stage sequence separately for each method.
 Linear orderings based on PC1 and diffusion pseudotime gave {pct(e.stage("pc1").agreement)} and {pct(e.stage("dpt").agreement)} triplet agreement, respectively.
 For the historical 29-gene panel, agreement was {old}.
 On the main panel, the mean decrease in angular distance from intact samples between late castration and late regeneration was {ret} radians after rank spacing. Positive values indicate a return toward the intact mean.
@@ -209,6 +216,11 @@ def methods(e):
     exceed = e.solver_errors("scprisma")
     exceed_alpha = e.solver_errors("scprisma_alpha")
     n1, n2 = (int(e.fit("chunter", p).high_concentration) for p in ("circle", "mixed"))
+    backend = e.backend()
+    replay = ""
+    if backend:
+        mantissa, exponent = f"{backend['maximum']:.2e}".split("e")
+        replay = rf"""Matrix multiplication warnings prompted a separate numerical check. We repeated all {backend["n"]} three-component cHunter and corresponding PCA fits with the same versions of NumPy and SciPy using OpenBLAS in place of Accelerate. For cHunter, the sorted persistence lifetimes were identical in {backend["identical"]}/{backend["n"]} pairs. After allowing rotation and reversal, the maximum angular discrepancy across cells was \({mantissa} \times 10^{{{int(exponent)}}}\) radians. We retained the original fits."""
     return rf"""\subsubsection*{{Matched comparisons of cell ordering}}
 \par\noindent\textbf{{Inputs and estimators.}}
 We compared the four estimators using the same shuffled cell order and shared gene panel for each comparison.
@@ -228,6 +240,7 @@ The paired workflow receives both RNA layers. Its phase likelihood uses spliced 
 On data without separate layers, an adapter supplied the available count matrix to this likelihood. With identical spliced data in the five small-panel fibroblast folds it {agree}.
 Using the sum of the two layers instead gave rank agreement of {checks["min_proxy"]:.3f}--{checks["max_proxy"]:.3f} with the paired fit.
 The recurrent model and prostate analyses therefore represent exploratory uses of a single matrix. We did not infer velocities or periods. The recurrent, small fibroblast and prostate panels have fewer than 100 genes, a setting flagged in the VeloCycle development code.
+{replay}
 
 \par\noindent\textbf{{Simulations and agreement.}}
 For each draw we paired 3,000 cells from the 300-gene VeloCycle model with an independent 300-gene block. We used the lower half of the phases of a second 6,000-cell draw, randomly reassigned to the first block, to generate an open expression gradient.
@@ -258,6 +271,7 @@ For each withheld gene, we calculated one minus the ratio of prediction errors (
 Adjusting also for barcode prefix gave small-panel median gains of {sensitivity}.
 We chose the direction in which the G2/M anchor peak followed the S anchor peak over the shorter arc and took the signed principal angle of the spliced peak minus the unspliced peak.
 Marker distributions describe the measured gene panel and do not represent independent experimental replicates.
+We did not use perturbation identity or a score computed from training genes as a reference phase.
 
 \par\noindent\textbf{{Prostate chronology.}}
 We matched raw UMIs and annotations from GSE146811 by cell identifier.
@@ -269,6 +283,7 @@ For each fit, we computed each stage's circular mean after ranking the cells tog
 We averaged over fits, then compared the statistic with 19,999 random assignments of whole-stage labels shared across fits, repeating the reversal choice. Upper-tail $P$ values included the observed assignment. We applied Holm correction across the four primary tests and checked all $10!/2$ distinct circular assignments.
 We examined each library series separately, used 1,000 within-library bootstrap samples conditional on fitted phases, and assessed refitting stability in overlapping cells.
 We mapped PC1 and diffusion pseudotime ranks to a circle solely for the triplet comparison.
+For diffusion pseudotime, we used ten principal components, a 30-neighbor graph and ten diffusion components. We chose the cell farthest from the mean along the first nontrivial diffusion component as the root.
 For circular estimators we subtracted the intact-to-regeneration day 28 angular distance from the intact-to-castration day 28 distance, repeating both chronology and distance contrasts at the original spacing.
 Repeated subsamples of the same libraries measure stability. They do not provide biological replication.
 
