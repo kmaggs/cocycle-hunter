@@ -11,6 +11,7 @@ import warnings
 from datetime import datetime, timezone
 from importlib import metadata
 
+import numba
 import numpy as np
 
 from .fitters import expression
@@ -22,10 +23,26 @@ PANELS = REDUCED + HDF + MOUSE
 NAME = "scprisma_numpy"
 
 
+@numba.njit
+def seed_numba(seed):
+    np.random.seed(seed)
+
+
+@numba.njit(parallel=True)
+def seed_workers(seed):
+    for i in numba.prange(numba.get_num_threads()):
+        np.random.seed(seed + i)
+
+
 def fit_numpy(S, depth, seed):
     from scPrisma.algorithms import reconstruction_cyclic
 
+    # The upstream solver draws minibatches inside a parallel njit function.
+    # Numba's worker and host RNG states are separate from NumPy's.
+    numba.set_num_threads(1)
     np.random.seed(seed)
+    seed_numba(seed)
+    seed_workers(seed)
     soft, hard = reconstruction_cyclic(expression(S, depth), iterNum=100, optimize_alpha=True, verbose=False)
     if soft.shape != (len(S), len(S)) or not np.isfinite(soft).all() or soft.shape != hard.shape:
         raise ValueError("Bad soft assignment matrix")
