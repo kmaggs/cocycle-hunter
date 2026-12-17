@@ -20,6 +20,10 @@ The [polar angle viewer](output/projection.html) compares cHunter and the projec
 
 Download and open the [rotatable single-draw comparison](output/single-example.html) locally or see its [PDF](output/pdf/single-example.pdf). It opens with cHunter on three PC scores and on a diffusion map built from those same scores. Drag a panel to rotate all views. Use **Axes 1–2** to look along the third axis. Selecting a cell highlights it across the six panels. The [150- and 300-gene viewer](output/gene-count.html) holds the 3,000 cells fixed. A [static view](output/pdf/pc-diffusion-150.pdf) shows the smaller panel. The [multi-example viewer](output/synthetic-3d.html) and [four-page PDF](output/pdf/synthetic-3d.pdf) compare resistance and PCA for the isolated cycle, mixture and switch. These [illustrations](DIAGNOSTICS.md#reading-the-3d-examples) are separate from the across-draw comparisons.
 
+## Inspect the prostate cells
+
+The [paired 3D plots](output/androgen.html) and [four-page PDF](output/pdf/androgen.pdf) show the same 1,100 cells in the first L1 draw. Switch between 94 and 29 androgen-response genes and select stages to follow their positions. The diffusion map here was computed after fitting the main benchmark. The original cHunter fits use PC1–3 directly. [Details and array names](DIAGNOSTICS.md#androgen-response-in-three-dimensions)
+
 ## Reproduction
 
 Run shell commands from the repository root. The analysis uses CPU execution, Python 3.10.17, [uv](https://docs.astral.sh/uv/), Git and curl. The benchmark environment is separate from the project's default environment. Downloaded counts, individual fit checkpoints and partial outputs stay in the ignored `benchmarks/.run/` directory.
@@ -135,17 +139,19 @@ python -m benchmarks.verify_release --record
 python -m benchmarks.verify_release
 ```
 
-To regenerate the optional 3D figures, run the commands below after the simulation fits. To render directly from the saved arrays, only the four publishing commands are needed. The fitting commands replace the stored example arrays.
+To regenerate the optional 3D figures, run the commands below after the simulation and prostate fits. To render directly from the saved arrays, use only the five publishing commands. The fitting commands replace the stored example arrays. Regenerate the checksums after changing the displays.
 
 ```bash
 python -m benchmarks.embedding
 python -m benchmarks.one_example
 python -m benchmarks.half_panel
 python -m benchmarks.mixed_projection
+python -m benchmarks.androgen
 "$publisher" -m benchmarks.embedding_views
 "$publisher" -m benchmarks.example_views
 "$publisher" -m benchmarks.projection
 "$publisher" -m benchmarks.projection_views
+"$publisher" -m benchmarks.androgen_views
 ```
 
 The replay regenerates all primary and pooled inputs from the source data and checks every file against the fitting inputs. It uses the active environment unless `--python` specifies another interpreter. To reproduce the fresh-environment check in the original run, use the commands below after generating inputs. This step creates the provenance file, so it precedes the final checksum step.

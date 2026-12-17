@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Androgen response · PC and diffusion coordinates</title>
+<style>
+:root{color-scheme:light dark;--bg:#f9fbfa;--fg:#122f46;--sub:#415e71;--line:#d1dfe3;--page:#fff;--accent:#006f68;--wash:#e2f3ef}
+@media(prefers-color-scheme:dark){:root{--bg:#101d24;--page:#15272f;--fg:#eef6fd;--line:#39525f;--sub:#b4cad2;--accent:#88ded3;--wash:#203f42}}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.42 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0}
+main{max-width:1240px;margin:auto;padding:22px 26px 28px}
+h1,h2,p{margin:0}
+h1{font:normal clamp(23px,3vw,34px)/1.2 Georgia,serif;letter-spacing:-.02em}
+h2{font-size:17px;font-weight:620}
+.eyebrow{font-weight:650;font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);margin-bottom:6px}
+nav,.row,.stages,label,.phead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+nav{justify-content:space-between;margin:17px 0 10px}
+button,select{background:var(--page);color:var(--fg);font:inherit;font-size:14px;padding:7px 11px;cursor:pointer;border:1px solid var(--line);border-radius:7px;min-height:36px}
+button:hover,button[aria-pressed=true]{background:var(--wash);border-color:var(--accent)}
+button[aria-pressed=true]{box-shadow:inset 0 -2px var(--accent);font-weight:600}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#meta,.help,.phead p,#probe{font-size:13px;color:var(--sub)}
+.row,.stages{gap:5px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 12px}
+section{background:var(--page);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.phead{padding:13px 16px 0;justify-content:space-between;gap:5px}
+canvas{width:100%;height:clamp(310px,44vw,510px);display:block;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+.stages{margin:12px 0 9px}
+.stages button{display:flex;align-items:center;gap:6px}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%}
+#probe{padding:10px 0;border-bottom:1px solid var(--line);margin-bottom:9px;font-variant-numeric:tabular-nums}
+#meta{font-variant-numeric:tabular-nums}
+#scale{width:48px;font-variant-numeric:tabular-nums;text-align:center;font-size:13px}
+@media(max-width:760px){main{padding:16px 12px}.pair{grid-template-columns:1fr;gap:8px}canvas{height:clamp(265px,75vw,395px)}button,select{min-height:40px;font-size:13px;padding:6px 9px}.phead{padding:9px 12px 0}h2{font-size:16px}}
+@media(pointer:coarse){button,select{min-height:44px}}
+</style>
+<main>
+<p class="eyebrow">Mouse prostate regeneration · Exploratory view</p>
+<h1>Androgen response in three dimensions</h1>
+<nav aria-label="Geometry and perspective">
+<label>Input <select id="example"></select></label>
+<div class="row" id="views" role="group" aria-label="Look along an axis or return to the initial view">
+<button type="button" data-angle="-23,31">3D view</button>
+<button type="button" data-angle="0,90">Axes 1–2</button>
+<button type="button" data-angle="0,0">Axes 1–3</button>
+<button type="button" data-angle="90,0">Axes 2–3</button>
+</div>
+<div class="row"><button id="minus" aria-label="Zoom out">−</button><span id="scale">100%</span><button id="plus" aria-label="Zoom in">+</button></div>
+</nav>
+<p id="meta"></p>
+<div class="pair">
+<section><div class="phead"><h2>Principal components</h2><p id="pcaHint"></p></div>
+<canvas id="pca" tabindex="0" aria-label="PC1, PC2 and PC3. Drag or use arrow keys to rotate both panels."></canvas></section>
+<section><div class="phead"><h2>Diffusion coordinates</h2><p>10 neighbors in PC1–3 · One step</p></div>
+<canvas id="diffusion" tabindex="0" aria-label="D1, D2 and D3. Drag or use arrow keys to rotate both panels."></canvas></section>
+</div>
+<div class="stages" id="legend" role="group" aria-label="Highlight a collection stage"></div>
+<p class="help">C denotes days after castration. R denotes days after androgen add-back. Select a stage to highlight its cells.</p>
+<p id="probe" aria-live="polite"></p>
+<p class="help">Drag either plot or use the arrow keys to rotate both. Select a point to follow it across views. Each panel preserves equal distances along its axes. Coordinates can change sign between inputs. Stage labels determine only the colors and highlights.</p>
+</main>
+<script type="application/json" id="data">__ANDROGEN_DATA__</script>
+<script>
+(()=>{
+"use strict";
+const el=id=>document.getElementById(id), data=JSON.parse(el("data").textContent);
+const dark=matchMedia("(prefers-color-scheme: dark)"), labels=data.labels;
+let k=0, stage=-1, row=-1, az=-23, elv=31, zoom=1, pending=false;
+const plots=["pca","diffusion"].map((name,i)=>({name,canvas:el(name),prefix:i?"D":"PC",points:[]}));
+const model=()=>data.examples[k];
+const colors=()=>dark.matches?data.dark:data.colors;
+const schedule=()=>{if(!pending){pending=true;requestAnimationFrame(render)}};
+const select=el("example");
+data.examples.forEach((d,i)=>select.add(new Option(d.title,String(i))));
+select.disabled=data.examples.length===1;
+select.onchange=()=>{
+ const prev=model();k=Number(select.value);
+ if(model().cohort!==prev.cohort)row=-1;
+ schedule();
+};
+for(let i=-1;i<labels.length;i++){
+ const b=document.createElement("button"); b.type="button";
+ if(i!==-1){const dot=document.createElement("span");dot.className="dot";b.append(dot)}
+ b.append(i<0?"All stages":labels[i]);
+ b.onclick=()=>{stage=stage===i?-1:i;row=-1;schedule()};
+ el("legend").append(b);
+}
+const buttons=Array.from(el("legend").children), presets=Array.from(el("views").children);
+for(const b of presets)b.onclick=()=>{[az,elv]=b.dataset.angle.split(",").map(Number);zoom=1;schedule()};
+function scale(f){zoom=Math.max(.6,Math.min(5,zoom*f));schedule()}
+el("minus").onclick=()=>scale(1/1.2);el("plus").onclick=()=>scale(1.2);
+for(const panel of plots){
+ const c=panel.canvas;let drag=null;
+ c.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0)return;
+  c.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,az,elv,move:false};
+ };
+ c.onpointermove=e=>{
+  if(!drag||!e.isPrimary)return;
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(Math.hypot(dx,dy)>3)drag.move=true;
+  if(drag.move){az=drag.az+dx*.52;elv=drag.elv+dy*.52;schedule()}
+ };
+ c.onpointerup=e=>{
+  if(!drag||!e.isPrimary)return;
+  if(!drag.move){
+   const box=c.getBoundingClientRect();let dist=12,best=-1;
+   for(const [x,y,,i] of panel.points){
+    if(stage!==-1&&model().stage[i]!==stage)continue;
+    const r=Math.hypot(e.clientX-box.left-x,e.clientY-box.top-y);
+    if(r<=dist){dist=r;best=i}
+   }
+   row=row===best?-1:best;schedule();
+  }
+  drag=null;
+ };
+ c.onlostpointercapture=()=>{drag=null};
+ c.onkeydown=e=>{
+  if(e.key==="ArrowLeft")az-=6;else if(e.key==="ArrowRight")az+=6;
+  else if(e.key==="ArrowUp")elv-=6;else if(e.key==="ArrowDown")elv+=6;
+  else if(e.key==="Escape"){row=stage=-1}
+  else if(e.key==="+"||e.key==="=")scale(1.2);else if(e.key==="-")scale(1/1.2);
+  else return;
+  e.preventDefault();schedule();
+ };
+}
+function render(){
+ pending=false;
+ const d=model(),palette=colors(),style=getComputedStyle(document.body);
+ const ink=style.getPropertyValue("--fg"), muted=style.getPropertyValue("--sub"), paper=style.getPropertyValue("--page");
+ el("scale").textContent=Math.round(zoom*100)+"%";
+ el("minus").disabled=zoom<=.60;el("plus").disabled=zoom>=5;
+ el("meta").textContent=d.subtitle;el("pcaHint").textContent=d.pc;
+ const a=az*Math.PI/180,b=elv*Math.PI/180,ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b);
+ const rot=([x,y,z])=>[ca*x+sa*y,sb*(sa*x-ca*y)-cb*z,cb*(sa*x-ca*y)+sb*z];
+ const axes=[[1,0,0],[0,1,0],[0,0,1]].map(rot);
+ for(const btn of presets)btn.setAttribute("aria-pressed",String(btn.dataset.angle===[az,elv].join(",")));
+ buttons.forEach((btn,j)=>{
+  btn.setAttribute("aria-pressed",String(stage===j-1));
+  if(j>0)btn.firstChild.style.backgroundColor=palette[j-1];
+ });
+ for(const panel of plots){
+  const c=panel.canvas,w=c.clientWidth,h=c.clientHeight,ratio=Math.min(2.5,devicePixelRatio||1);
+  if(w<1||h<1)continue;
+  c.width=Math.round(w*ratio);c.height=Math.round(h*ratio);
+  const ctx=c.getContext("2d");ctx.setTransform(ratio,0,0,ratio,0,0);
+  const pts=d[panel.name].map((v,i)=>[...rot(v),i]);
+  const lo=[0,1].map(j=>Math.min(...pts.map(p=>p[j]))),hi=[0,1].map(j=>Math.max(...pts.map(p=>p[j])));
+  const size=zoom*Math.min((w-44)/(hi[0]-lo[0]),(h-54)/(hi[1]-lo[1]));
+  for(const p of pts){
+   p[0]=w/2+(p[0]-(lo[0]+hi[0])/2)*size;
+   p[1]=h/2+(p[1]-(lo[1]+hi[1])/2)*size;
+  }
+  const selected=pts[row], active=i=>stage<0||d.stage[i]===stage;
+  panel.points=pts.sort((p,q)=>Number(active(p[3]))-Number(active(q[3]))||p[2]-q[2]);
+  for(const [x,y,,i] of pts){
+   const on=active(i);
+   ctx.fillStyle=on?palette[d.stage[i]]:muted;
+   ctx.globalAlpha=on?(row<0?.80:.42):.115;
+   ctx.beginPath();ctx.arc(x,y,(stage>=0&&on?3.5:2.1)*Math.sqrt(zoom),0,2*Math.PI);ctx.fill();
+  }
+  ctx.globalAlpha=1;
+  if(selected){
+   ctx.lineWidth=3.6;ctx.strokeStyle=paper;ctx.fillStyle=palette[d.stage[row]];
+   ctx.beginPath();ctx.arc(selected[0],selected[1],6.5,0,2*Math.PI);ctx.fill();ctx.stroke();
+   ctx.lineWidth=1.9;ctx.strokeStyle=ink;ctx.stroke();
+  }
+  const ox=45,oy=44;
+  ctx.fillStyle=paper;ctx.globalAlpha=.85;ctx.beginPath();ctx.arc(ox,oy,39,0,2*Math.PI);ctx.fill();ctx.globalAlpha=1;
+  ctx.textAlign="center";ctx.textBaseline="middle";ctx.font="11px system-ui";ctx.lineWidth=1.25;
+  for(const [j,[x,y]] of axes.entries()){
+   const l=Math.hypot(x,y);if(l<.18)continue;
+   ctx.strokeStyle=muted;ctx.fillStyle=muted;
+   ctx.beginPath();ctx.moveTo(ox,oy);ctx.lineTo(ox+x*21,oy+y*21);ctx.stroke();
+   ctx.fillText(panel.prefix+(j+1),ox+x*31/l,oy+y*31/l);
+  }
+ }
+ const n=d.stage.reduce((s,t)=>s+(stage<0||t===stage),0);
+ const readout=row<0?(stage<0?"All stages":labels[stage])+" · "+n.toLocaleString("en")+" cells":
+ "Row "+row+" · "+labels[d.stage[row]]+(d.library?" · Library "+d.library[row]:"")+" · "+
+ plots.map(p=>p.prefix+" ("+d[p.name][row].map(x=>x.toPrecision(3)).join(", ")+")").join(" · ");
+ if(el("probe").textContent!==readout)el("probe").textContent=readout;
+}
+window.addEventListener("resize",schedule);dark.addEventListener("change",schedule);schedule();
+})();
+</script>
+</html>
