@@ -111,7 +111,7 @@ footer p+p {margin-top:6px}
 <header>
 <div class="eyebrow">Mouse prostate · GSE146811</div>
 <h1>Does including L2 and L3 change the order?</h1>
-<p>Each fit uses 100 cells per stage from two libraries. Time labels enter only after fitting. The pooled sample replaces some L1 cells with L2 and L3 cells from the same libraries.</p>
+<p>We sample 50 cells from each of two libraries per stage and hide the collection times during fitting. The pooled sample replaces some L1 cells with L2 and L3 cells from the same libraries.</p>
 </header>
 <form>
 <label>Method<select id="method"><option value="chunter">cHunter</option><option value="pca">PCA angle</option><option value="velocycle">VeloCycle</option><option value="scprisma">scPrisma</option></select></label>
@@ -159,7 +159,7 @@ footer p+p {margin-top:6px}
 <p>The L1 rank analysis with the Hallmark panel is primary. Pooling includes all three luminal subtypes and was added after fitting began. A change in eligible genes can accompany sampling. Both panels use raw UMI counts, without imputation or density filtering. The historical panel uses the original 29 candidate genes with this common preprocessing.</p>
 <p>VeloCycle uses total counts as an exploratory proxy. The comparison concerns the chronology of one intervention and recovery. It cannot establish repeated cycling, velocity or elapsed time.</p>
 </details>
-<footer><p>Each draw contains 1,100 cells. All displayed distances are in radians. Differences use unrounded values. The paired data come from the released cell orders and gene panels for the same draw.</p></footer>
+<footer><p>Each draw contains 1,100 cells. All displayed distances are in radians. Differences use unrounded values. The comparison pairs the two fitted cell orders for each draw and gene panel.</p></footer>
 <noscript>Turn on JavaScript for the paired comparison. The numerical results are also in the luminal paired and summary tables.</noscript>
 <script type="application/json" id="measured">REPLACE_WITH_MEASURED_DATA</script>
 <script>
