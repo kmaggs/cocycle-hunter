@@ -86,6 +86,7 @@ def simulation(e):
     a = e.compare("chunter", "pca")
     isolated = e.compare("chunter", "velocycle", panel="circle")
     leakage = four(lambda m: e.sim(m, metric="arc_gain")["mean"])
+    association = four(lambda m: e.sim(m, metric="arc_dcor")["mean"])
     native = four(lambda m: e.sim(m, metric="native")["mean"])
     switch = four(lambda m: e.sim(m, "switch", "gene_agreement")["mean"])
     chance = four(lambda m: e.sim(m, "shuffle", "accidental_agreement")["mean"])
@@ -111,7 +112,7 @@ For an isolated cycle, the mean difference in rank agreement for cHunter minus V
 After adding an independent expression gradient, the differences for cHunter relative to VeloCycle, scPrisma and PCA were {ci(v)}, {ci(s)} and {ci(a)}, respectively.
 In a post hoc comparison with the same scPrisma implementation and a data-derived spectral parameter $\alpha$, the corresponding difference for cHunter was {ci(e.compare("chunter", "scprisma_alpha"))}.
 Mean agreement using the original angles in the mixture was {native}. With this spacing, the cHunter minus VeloCycle difference was {ci(e.compare("chunter", "velocycle", "native"))}.
-Mean predictive gain for the unrelated gradient was {leakage}. Low gradient predictability is informative only when cycle recovery is high.
+Mean predictive gain for the unrelated gradient was {leakage}, with a paired difference of {ci(e.compare("chunter", "velocycle", "arc_gain"))} for cHunter minus VeloCycle. Mean distance correlations with the gradient were {association}. Low gradient predictability is informative only when cycle recovery is high.
 
 We separately varied settings used in the original simulations.
 When spliced and unspliced features were concatenated, cHunter agreement for isolated and mixed cycles, respectively, was {setting("chunter2_su")} with two principal components and {setting("chunter_su")} with three.
@@ -253,6 +254,7 @@ We applied the same rank transformation to the known phase for the primary agree
 For cHunter, the resultant length of the original angles exceeded 0.90 in {n1}/20 isolated cycles and {n2}/20 mixtures, indicating strong concentration.
 We used 10,000 paired bootstrap resamples of independent draws for 95\% percentile intervals.
 To measure leakage we predicted the unrelated gradient with a first harmonic of the inferred order in five held-out cell folds.
+We also calculated distance correlation between the two-dimensional unit vectors of the inferred rank angles and the gradient using double-centered Euclidean distance matrices.
 A separate set of 20 recurrent 40-gene simulations used complete periods between successive peaks of the first noiseless transcript after time 4. We compared cell ranks and fitted gene peak ranks with their respective references.
 
 Reduced panels used 600 cells and 150 genes per block. We included the open gradient alone and independently shuffled genes as controls.
