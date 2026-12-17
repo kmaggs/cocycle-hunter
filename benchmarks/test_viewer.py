@@ -14,8 +14,11 @@ def test_display_rotation_and_reflection():
     expected = describe(phase, labels)
     assert expected["correct"] == 165 and expected["triples"] == "+" * 165
     assert expected["return"] > 0
-    assert expected == describe(0.71 - phase, labels)
-    assert expected == describe(phase + 0.35, labels)
+    for alternative in (0.71 - phase, phase + 0.35):
+        compared = describe(alternative, labels)
+        assert compared["triples"] == expected["triples"]
+        for key in ("angle", "strength", "return", "correct"):
+            np.testing.assert_allclose(compared[key], expected[key], atol=1e-12)
     assert INSERT not in render({"unit_test": 0})
 
 

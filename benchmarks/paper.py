@@ -129,6 +129,9 @@ This readout favors preservation of the gradient and removal of the cycle. It as
 
 def fibroblasts(e):
     large = four(lambda m: e.markers(m, "cap_large")["median"], pct)
+    larger_diff = e.one(
+        "marker_contrasts", panel="cap_large", scale="rank", adjustment="depth", first="chunter", minus="velocycle"
+    )
     direction = join([f"{DISPLAY[m]} {int(e.markers(m).offset_positive)}/{int(e.markers(m).offset_n)}" for m in CORE])
     small = e.select("marker_contrasts", panel="cap", scale="rank", adjustment="depth", first="chunter").set_index(
         "minus"
@@ -139,6 +142,7 @@ We asked whether the inferred order predicts spliced expression of genes exclude
 With the small training panel, median paired differences in predictive gain for cHunter in percentage points were {diff} (Table~\ref{{tab:matched-orders}}, Figure~\ref{{fig:bench-cap}}).
 We calculated each paired difference for the same gene before taking the median. For example, cHunter gave a larger gain than VeloCycle for {int(small.loc["velocycle", "positive"])} of 73 markers. The median gain over all markers was {pct(e.markers("chunter")["median"])} for cHunter and {pct(e.markers("velocycle")["median"])} for VeloCycle. Taking the median separately for each method can give a different ordering.
 With the larger training panel, median gains were {large}.
+On this panel the median paired difference for cHunter minus VeloCycle was {100 * larger_diff["median"]:+.2f} percentage points. VeloCycle gave greater gains for {int(larger_diff["negative"])} of 73 markers.
 Under an orientation defined by eight separate markers, the numbers of held-out genes whose fitted spliced peak followed the unspliced peak were {direction}.
 These readouts assess expression coherence and relative peak positions in the sampled cells. The experiment supplies no independent phase or velocity labels for individual sequenced cells."""
 

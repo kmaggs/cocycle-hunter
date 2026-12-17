@@ -173,7 +173,12 @@ footer p+p {margin-top:6px}
   get("triple").selectedIndex = data.triples.findIndex(([a,b,c]) => a === 0 && b === 4 && c === 10);
   const numeric = (value, places=2) => value.toFixed(places);
   const pct = n => (100 * n / 165).toFixed(1) + "%";
-  const signed = (n, k=2) => (n < 0 ? "−" : n > 0 ? "+" : "") + numeric(Math.abs(n), k);
+  const signed = (n, k=2) => {
+    if (Math.abs(n) < 1e-12) return numeric(0,k);
+    const digits = Math.min(4,Math.max(k,-Math.floor(Math.log10(Math.abs(n)))));
+    const magnitude = Math.abs(n) < 0.00005 ? Math.abs(n).toExponential(1) : numeric(Math.abs(n),digits);
+    return (n < 0 ? "−" : "+") + magnitude;
+  };
   const point = (tag, cls, parent, value) => {
     const el = document.createElement(tag);
     if (cls) el.className = cls;

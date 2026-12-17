@@ -35,14 +35,13 @@ def describe(phase, stages):
     signed = orientation * np.angle(z / z[0])
     signed[0] = 0.0
     distance = abs(signed[4]) - abs(signed[10])
-    compact = np.round(signed, 10)
-    require(np.array_equal(triplet_signs(compact), orientation * signs), "display precision changed a triplet")
+    require(np.array_equal(triplet_signs(signed), orientation * signs), "display orientation changed a triplet")
     return {
-        "angle": compact.tolist(),
-        "strength": np.round(np.abs(z), 6).tolist(),
+        "angle": signed.tolist(),
+        "strength": np.abs(z).tolist(),
         "triples": code,
         "correct": score,
-        "return": round(float(distance), 7),
+        "return": float(distance),
     }
 
 
@@ -77,12 +76,10 @@ def build_data(root=OUT):
                         a, b = [describe(rank_phase(v) if mode == "rank" else v, stages) for v in (left, right)]
                         for side, result in (("l1", a), ("pooled", b)):
                             check(result["correct"] / 165, prior[prefix + side], key + " " + side)
-                            check(
-                                result["return"], round(float(prior[prefix + "return_" + side]), 7), key + " distance"
-                            )
+                            check(result["return"], prior[prefix + "return_" + side], key + " distance")
                         observed = scores.loc[(task, method, mode)]
                         check(a["correct"] / 165, observed.triplets, key + " L1 chronology")
-                        check(a["return"], round(float(observed.contrast), 7), key + " L1 return")
+                        check(a["return"], observed.contrast, key + " L1 return")
                         payload["panels"].setdefault(key, {})[seed] = [a, b]
     require(
         all(seed in payload["panels"][f"{p}/{m}/{scale}"] for p, seed, m, scale in expected),
@@ -99,7 +96,21 @@ def render(payload):
 
 
 def verify_viewer(root=OUT):
-    require(VIEW.read_text() == render(build_data(root)), "viewer data and template")
+    prefix, suffix = TEMPLATE.read_text().split(INSERT)
+    output = VIEW.read_text()
+    require(output.startswith(prefix) and output.endswith(suffix), "viewer template")
+    stored = json.loads(output[len(prefix) : -len(suffix)])
+    expected = json.loads(json.dumps(build_data(root)))
+    displays = expected.pop("panels")
+    actual = stored.pop("panels")
+    require(stored == expected and set(actual) == set(displays), "viewer controls and labels")
+    for name, group in displays.items():
+        require(set(actual[name]) == set(group), "viewer draws")
+        for seed, pair in group.items():
+            for left, right in zip(pair, actual[name][seed], strict=True):
+                require(set(left) == set(right) and left["triples"] == right["triples"], "viewer triple outcomes")
+                for k in ["angle", "strength", "correct", "return"]:
+                    np.testing.assert_allclose(left[k], right[k], rtol=0, atol=1e-11)
     print("Verified 320 paired displays and 105,600 individual triplet outcomes")
 
 
