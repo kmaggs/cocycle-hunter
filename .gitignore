@@ -25,3 +25,5 @@ examples/Synthetic/Transcriptomic-switch-model.ipynb
 
 # Data files that are too large to be stored in the repository
 /examples/Capolupo/data/capolupo_fibroblasts_cycling.h5ad
+benchmarks/.run/
+benchmarks/.venv/
