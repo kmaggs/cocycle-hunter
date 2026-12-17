@@ -90,6 +90,9 @@ def simulation(e):
     switch = four(lambda m: e.sim(m, "switch", "gene_agreement")["mean"])
     chance = four(lambda m: e.sim(m, "shuffle", "accidental_agreement")["mean"])
 
+    def setting(m):
+        return f"{e.sim(m, 'circle')['mean']:.3f} and {e.sim(m)['mean']:.3f}"
+
     def recovery(representation):
         estimates = []
         for metric in ("arc_gain", "cycle_gain"):
@@ -109,6 +112,10 @@ After adding an independent expression gradient, the differences for cHunter rel
 In a post hoc comparison with the same scPrisma implementation and a data-derived spectral parameter $\alpha$, the corresponding difference for cHunter was {ci(e.compare("chunter", "scprisma_alpha"))}.
 Mean agreement using the original angles in the mixture was {native}. With this spacing, the cHunter minus VeloCycle difference was {ci(e.compare("chunter", "velocycle", "native"))}.
 Mean predictive gain for the unrelated gradient was {leakage}. Low gradient predictability is informative only when cycle recovery is high.
+
+We separately varied settings used in the original simulations.
+When spliced and unspliced features were concatenated, cHunter agreement for isolated and mixed cycles, respectively, was {setting("chunter2_su")} with two principal components and {setting("chunter_su")} with three.
+For VeloCycle with 200 updates, the corresponding agreements were {setting("velocycle200")}.
 
 In the separate recurrent transcription model, mean agreement with the noiseless ordering of gene peaks was {switch}.
 After independently shuffling each gene of the reduced cycle, mean agreement with the original cell labels was {chance}.
@@ -130,6 +137,7 @@ def fibroblasts(e):
     return rf"""\par\noindent\textbf{{Prediction of withheld cell-cycle markers.}}
 We asked whether the inferred order predicts spliced expression of genes excluded from phase estimation in cycling human dermal fibroblasts~\cite{{capolupo_sphingolipids_2022,lederer_statistical_2024-1}}.
 With the small training panel, median paired differences in predictive gain for cHunter in percentage points were {diff} (Table~\ref{{tab:matched-orders}}, Figure~\ref{{fig:bench-cap}}).
+We calculated each paired difference for the same gene before taking the median. For example, cHunter gave a larger gain than VeloCycle for {int(small.loc["velocycle", "positive"])} of 73 markers. The median gain over all markers was {pct(e.markers("chunter")["median"])} for cHunter and {pct(e.markers("velocycle")["median"])} for VeloCycle. Taking the median separately for each method can give a different ordering.
 With the larger training panel, median gains were {large}.
 Under an orientation defined by eight separate markers, the numbers of held-out genes whose fitted spliced peak followed the unspliced peak were {direction}.
 These readouts assess expression coherence and relative peak positions in the sampled cells. The experiment supplies no independent phase or velocity labels for individual sequenced cells."""
@@ -185,6 +193,7 @@ These comparisons describe sensitivity to subtype composition under the same sam
 
 def methods(e):
     meta = json.loads((e.root / "prostate_design.json").read_text())
+    cap = json.loads((e.root / "cap_design.json").read_text())
     small, large, mouse = [e.select("inputs", panel=p) for p in ("cap", "cap_large", "prostate")]
     checks = e.summary()
     agree = (
@@ -235,9 +244,11 @@ After inspecting these reduced tests, we repeated this diagnostic at full size.
 In reduced mixtures we also measured how well ridge regression could predict the true gradient and phase components after scPrisma filtering or after subtracting a harmonic fit along each inferred order.
 
 \par\noindent\textbf{{Cultured fibroblasts.}}
-We used the cycling fibroblast data (GSE167209) distributed with VeloCycle, with {observed_range(small.cells)} cells and {observed_range(small.genes)} training genes in the small panel and {observed_range(large.cells)} cells and {observed_range(large.genes)} genes in the large panel.
+We used the {cap["cells"]:,} untreated dermal fibroblasts distributed with VeloCycle (GSE167209). The source analysis already excluded noncycling cells using the original annotations~\cite{{capolupo_sphingolipids_2022,lederer_statistical_2024-1}}. The test concerns order within that population.
+We required spliced detection in at least {int(cap["cells"] * 0.10)} cells and mean spliced and unspliced counts above 0.3 and 0.1, respectively. This retained {cap["large_eligible"]} genes from the large VeloCycle panel before exclusions for prediction and orientation.
 We partitioned 73 eligible markers into five folds stratified by S and G2/M phase.
 In each fold, held-out genes and eight separate orientation genes were excluded from phase fitting, depth estimation and priors.
+The small panel used the remaining eligible markers, with {observed_range(small.cells)} cells and {observed_range(small.genes)} training genes. The large panel used {observed_range(large.cells)} cells and {observed_range(large.genes)} genes.
 We initialized VeloCycle's PCA phase prior with the remaining training markers present in the corresponding panel.
 For each withheld gene, we calculated one minus the ratio of prediction errors (sums of squared residuals) with and without a first harmonic of phase added to an intercept and log-depth model. Five cell folds cross-validated only the readout regression.
 Adjusting also for barcode prefix gave small-panel median gains of {sensitivity}.

@@ -185,7 +185,7 @@ def overview(doc, e):
     delta = e.one("marker_contrasts", panel="cap", scale="rank", adjustment="depth", first="chunter", minus="velocycle")
     y = doc.para(
         y,
-        f"The median paired difference in error reduction between cHunter and VeloCycle was {100 * delta['median']:+.2f} percentage points across 73 withheld markers. The comparison measures expression prediction in the same cells. No sequenced cell had its phase measured independently.",
+        f"cHunter had greater error reduction than VeloCycle for {int(delta['positive'])} of 73 markers. Taking the median of within-gene differences gives {100 * delta['median']:+.2f} percentage points. The table instead takes each method’s median over genes. No sequenced cell had its phase measured independently.",
     )
     y = doc.section(y + 18, "3    Can the order recover a known intervention sequence?")
     y = doc.para(
