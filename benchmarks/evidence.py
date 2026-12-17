@@ -89,28 +89,28 @@ class Evidence:
     def validation(self):
         return [
             [
-                DISPLAY[m],
+                DISPLAY.get(m, "scPrisma*"),
                 percent(self.markers(m)["median"]),
                 percent(self.markers(m, "cap_large")["median"]),
                 f"{int(self.markers(m).offset_positive)}/{int(self.markers(m).offset_n)}",
                 f"{self.markers(m).offset_median:.2f}",
                 f"{self.markers(m).abs_offset_median:.2f}",
             ]
-            for m in CORE
+            for m in (*CORE, "scprisma_alpha")
         ]
 
     def chronology(self):
         return [
             [
-                DISPLAY[m],
+                DISPLAY.get(m, "scPrisma*"),
                 percent(self.stage(m).agreement),
                 percent(self.prostate(m).series_1_mean),
                 percent(self.prostate(m).series_2_mean),
-                probability(self.stage(m).holm_4),
+                probability(self.stage(m).holm_4) if m in CORE else "—",
                 f"{self.prostate(m).contrast:+.2f}",
                 f"{self.prostate(m).median_overlap_rank_agreement:.2f}",
             ]
-            for m in CORE
+            for m in (*CORE, "scprisma_alpha")
         ]
 
     def summary(self):

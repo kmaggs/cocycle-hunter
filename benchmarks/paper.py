@@ -147,6 +147,7 @@ With the small training panel, median paired differences in predictive gain for 
 We calculated each paired difference for the same gene before taking the median. For example, cHunter gave a larger gain than VeloCycle for {int(small.loc["velocycle", "positive"])} of 73 markers. The median gain over all markers was {pct(e.markers("chunter")["median"])} for cHunter and {pct(e.markers("velocycle")["median"])} for VeloCycle. Taking the median separately for each method can give a different ordering.
 With the larger training panel, median gains were {large}.
 On this panel the median paired difference for cHunter minus VeloCycle was {100 * larger_diff["median"]:+.2f} percentage points. VeloCycle gave greater gains for {int(larger_diff["negative"])} of 73 markers.
+The choice of spectral parameter mattered for scPrisma. In the post hoc analysis with fitted \(\alpha\), the median gains were {pct(e.markers("scprisma_alpha")["median"])} on the small panel and {pct(e.markers("scprisma_alpha", "cap_large")["median"])} on the large panel. The NumPy implementation gave {pct(e.markers("scprisma_numpy")["median"])} and {pct(e.markers("scprisma_numpy", "cap_large")["median"])}, respectively.
 Under an orientation defined by eight separate markers, the numbers of held-out genes whose fitted spliced peak followed the unspliced peak were {direction}.
 These readouts assess expression coherence and relative peak positions in the sampled cells. The experiment supplies no independent phase or velocity labels for individual sequenced cells."""
 
@@ -180,6 +181,7 @@ We withheld the collection times of L1 cells during fitting, then tested whether
 The mean paired differences in triplet agreement for cHunter in percentage points were {paired}. These differences are descriptive. The adjusted tests assess agreement with the stage sequence separately for each method.
 Linear orderings based on PC1 and diffusion pseudotime gave {pct(e.stage("pc1").agreement)} and {pct(e.stage("dpt").agreement)} triplet agreement, respectively.
 For the historical 29-gene panel, agreement was {old}.
+In the post hoc scPrisma analysis with fitted \(\alpha\), agreement was {pct(e.stage("scprisma_alpha").agreement)} on the main panel and {pct(e.stage("scprisma_alpha", "prostate_legacy").agreement)} on the 29-gene panel.
 On the main panel, the mean decrease in angular distance from intact samples between late castration and late regeneration was {ret} radians after rank spacing. Positive values indicate a return toward the intact mean.
 Keeping the original angular spacing gave triplet agreement of {native}. The original cHunter angles had a resultant length above 0.90 in {high}/20 fits and gave a mean distance contrast of \({native_return:+.2f}\) radians. Rank spacing can expand a narrow arc and move the stage means.
 These cross-sectional samples capture a single withdrawal and recovery sequence. They cannot establish periodic recurrence or the trajectory of any individual cell."""

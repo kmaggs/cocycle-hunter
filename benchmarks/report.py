@@ -246,7 +246,7 @@ def cap_page(doc, e):
     )
     doc.para(
         y + 9,
-        "Both gains are median reductions in held-out squared error. The last three columns refer to the small panel and show the positive count, median signed offset and median absolute offset in radians. The direction depends on the S-to-G2/M convention. These offsets are neither elapsed time nor estimates of RNA velocity.",
+        "Gains are median reductions in held-out squared error. The last three columns give the count of later spliced peaks and the median signed and absolute offsets for the small panel. Offsets are in radians under the S-to-G2/M convention, without a time calibration. The star marks the post hoc fit of α.",
         8.5,
         MUTED,
     )
@@ -258,7 +258,7 @@ def prostate_page(doc, e):
         "Reconstructing withdrawal and recovery",
         "Each draw samples 50 luminal L1 cells from each of 22 libraries before shared panel exclusions. The 11 stages cover intact tissue, four collections after castration and six after androgen add-back.",
     )
-    y = doc.figure("regeneration", y + 6, 441)
+    y = doc.figure("regeneration", y + 6, 426)
     y = doc.para(
         y + 6,
         "A. The first draw, with intact centered at zero and one display reversal allowed. Curves show phase density (von Mises kernel, concentration 8) and dots mark stage means. C and R labels give days since castration and add-back. B, C. Points are 20 refits. Lines span their range, filled symbols show means and diamonds show mean chance agreement. A positive distance contrast means day 28 of regeneration lies closer to intact than day 28 after castration. D. Mean concentration across refits with interquartile ranges. A low resultant R makes a stage direction unstable.",
@@ -275,7 +275,7 @@ def prostate_page(doc, e):
     )
     doc.para(
         y + 7,
-        "All panels use rank angles. Return is the mean contrast in rank radians. Refit is median agreement on overlapping cells. The two series are descriptive checks. Twenty draws reuse cells and do not provide biological replication.",
+        "Return uses rank radians. Refit gives median agreement on overlapping cells. The two series are descriptive checks. Draws reuse cells and cannot replace biological replicates. The star marks fitted α, outside the four primary tests.",
         8.2,
         MUTED,
     )
