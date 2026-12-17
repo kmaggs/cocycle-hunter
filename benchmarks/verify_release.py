@@ -307,6 +307,7 @@ def checksum_list(root):
         ROOT / "src/chunter/chunter.py",
         ROOT / "src/chunter/data_utils.py",
         *(HERE / "figures").glob("*"),
+        *(HERE / "figures/embedding").glob("*"),
         *(HERE / "output/pdf").glob("*.pdf"),
         *(HERE / "output").glob("*.html"),
         *(HERE / "paper").glob("*.tex"),

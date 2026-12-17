@@ -1,0 +1,191 @@
+{
+  "examples": {
+    "cycle": {
+      "cells": 3000,
+      "edges": 26609,
+      "ef": {
+        "native": 0.006341001134894753,
+        "rank": 0.6682224795292803,
+        "resultant": 0.9970421258592479,
+        "shift": -1.6584372165987784,
+        "sign": 1
+      },
+      "eigenvalues": [
+        -5.496102911223087e-17,
+        0.37368177532053853,
+        0.4142915362711372,
+        0.5288526213764604,
+        0.536379241159853
+      ],
+      "features": 300,
+      "gap_after_three": 0.007526619783392641,
+      "genes": 300,
+      "input_sha256": "1db14b7867efeea428891fe871f233d7e1581c0ad8eb363ad28a28e4e553d7ba",
+      "key": "circle_19001",
+      "labels_sha256": "3ef61b06b57335a8aa465df08fd9b25c84d98a3fa3b7b74efdc7a13715d7ab5a",
+      "layer": "S",
+      "max_embedding_difference": 2.914335439641036e-16,
+      "method": "chunter",
+      "neighbors": 10,
+      "pca": {
+        "native": 0.8312582519667001,
+        "rank": 0.8294501785015703,
+        "resultant": 0.026959795503294946,
+        "shift": -1.8578736575812738,
+        "sign": 1
+      },
+      "pca_sha256": "5fb80a3a1938c97b7e1c6339225dbb15d095ac0f1794cbbba68c463ac6967e91",
+      "sha256": "1522b158ee2216625256b757c2fb6f38fe022d4a3924a53cf5e51265dcff5bca"
+    },
+    "cycle_su": {
+      "cells": 3000,
+      "edges": 27618,
+      "ef": {
+        "native": 0.017990700731423562,
+        "rank": 0.715265268621201,
+        "resultant": 0.9939831434635187,
+        "shift": 0.043005483312854934,
+        "sign": 1
+      },
+      "eigenvalues": [
+        -1.8120839680791515e-16,
+        0.3632918312610246,
+        0.41910178044716884,
+        0.5557054709333655,
+        0.55726256558362
+      ],
+      "features": 600,
+      "gap_after_three": 0.0015570946502544425,
+      "genes": 300,
+      "input_sha256": "1db14b7867efeea428891fe871f233d7e1581c0ad8eb363ad28a28e4e553d7ba",
+      "key": "circle_19001",
+      "labels_sha256": "3ef61b06b57335a8aa465df08fd9b25c84d98a3fa3b7b74efdc7a13715d7ab5a",
+      "layer": "SU",
+      "max_embedding_difference": 1.4883927423881005e-15,
+      "method": "chunter_su",
+      "neighbors": 10,
+      "pca": {
+        "native": 0.9014068090787667,
+        "rank": 0.9035132106842272,
+        "resultant": 0.06332253795669145,
+        "shift": -1.3508807216824235,
+        "sign": -1
+      },
+      "pca_sha256": "398443c98b0abe9f5aa4b500ad829f1c3fbcb1b8e986d9cbd82d6f56c37d5d1b",
+      "sha256": "e8fda4494d808f2970df04bd51ec46444385d5e30602c290f49234eebf72fca9"
+    },
+    "mixture": {
+      "cells": 3000,
+      "edges": 27103,
+      "ef": {
+        "native": 0.005086007026765785,
+        "rank": 0.5812608537899954,
+        "resultant": 0.9993496219126878,
+        "shift": -0.8315711868939925,
+        "sign": 1
+      },
+      "eigenvalues": [
+        -1.8747550328376865e-16,
+        0.4574869644519272,
+        0.47769498044066144,
+        0.5049775698240477,
+        0.5547527219765702
+      ],
+      "features": 600,
+      "gap_after_three": 0.049775152152522484,
+      "genes": 600,
+      "input_sha256": "5b896431fb56dac2581c0e8c090fe5fa6b05555869372ab0ef2834b70515a95b",
+      "key": "mixed_19001",
+      "labels_sha256": "0262b06a6ff82603422017216b28803cd5e5fa38785618a2c3e3f1abe1aed7d2",
+      "layer": "S",
+      "max_embedding_difference": 1.0668549377257364e-16,
+      "method": "chunter",
+      "neighbors": 10,
+      "pca": {
+        "native": 0.8284142314638943,
+        "rank": 0.8374053923882153,
+        "resultant": 0.17631229647111116,
+        "shift": -2.2165172313576975,
+        "sign": -1
+      },
+      "pca_sha256": "e38fd4f8a1b9c5e98ebe5f9b6b167ec3aec5654c405e03e8480a2a863b49321f",
+      "sha256": "ba24cbd444bc60028247f45a2d38aaf0c4634dcc3058ef620307c0dc41783330"
+    },
+    "mixture_su": {
+      "cells": 3000,
+      "edges": 27990,
+      "ef": {
+        "native": 0.008749773350905782,
+        "rank": 0.5604292255663249,
+        "resultant": 0.9933623069874279,
+        "shift": -0.23552845832211394,
+        "sign": -1
+      },
+      "eigenvalues": [
+        -8.03197773663204e-17,
+        0.45244503517641216,
+        0.48893359748582227,
+        0.49858730597601514,
+        0.5755513791371013
+      ],
+      "features": 1200,
+      "gap_after_three": 0.07696407316108617,
+      "genes": 600,
+      "input_sha256": "5b896431fb56dac2581c0e8c090fe5fa6b05555869372ab0ef2834b70515a95b",
+      "key": "mixed_19001",
+      "labels_sha256": "0262b06a6ff82603422017216b28803cd5e5fa38785618a2c3e3f1abe1aed7d2",
+      "layer": "SU",
+      "max_embedding_difference": 1.5872719805187785e-16,
+      "method": "chunter_su",
+      "neighbors": 10,
+      "pca": {
+        "native": 0.8991345017310902,
+        "rank": 0.9055402563428411,
+        "resultant": 0.10926614732304524,
+        "shift": 0.4615935559443396,
+        "sign": -1
+      },
+      "pca_sha256": "723d25b1a23d45651190c18da13b7fab953b474cc4301309ea77807dce74a489",
+      "sha256": "fe2ea7e414edec90edbd02d73bd49659c00a5a7714092e9997a2bf95d49e1767"
+    },
+    "switch": {
+      "cells": 552,
+      "edges": 4281,
+      "ef": {
+        "native": 0.9431168620482875,
+        "rank": 0.968163486754716,
+        "resultant": 0.08508432008847788,
+        "shift": -1.2519831503541616,
+        "sign": -1
+      },
+      "eigenvalues": [
+        2.4978545338826684e-16,
+        0.08068868321559187,
+        0.09428883244130641,
+        0.2644165110166145,
+        0.2848927600494007
+      ],
+      "features": 40,
+      "gap_after_three": 0.020476249032786165,
+      "genes": 40,
+      "input_sha256": "27723003e3e5ee676734c93ebf35e78fba07bdb49ce486c46be51e3ccd319ddc",
+      "key": "switch_29001",
+      "labels_sha256": "3db503b76aec325fd72f94eb67f144f625cd6c66da8eac16c85e660ad1f6091d",
+      "layer": "S",
+      "max_embedding_difference": 4.579669976578771e-16,
+      "method": "chunter",
+      "neighbors": 10,
+      "pca": {
+        "native": 0.9746367109871188,
+        "rank": 0.9782547387160317,
+        "resultant": 0.05526177876527069,
+        "shift": -1.0587355038779651,
+        "sign": -1
+      },
+      "pca_sha256": "e07981025c285275263b51165377c41caae458ab29563c0aa69ff3e6af400cfe",
+      "sha256": "1a52062c157b52da7e3dd3fd7b729a099be3e1a5d0a475c00feae6884e864d6f"
+    }
+  },
+  "fitters_sha256": "4bddc239079f4a44d455555f986e4672945a826abe43ce97a43c36809112d1b7",
+  "package_sha256": "7a8dcb2f3b4783c55ac0cd27aff8cfbde9fb7b93f6495daab2784ba46b25c09a"
+}

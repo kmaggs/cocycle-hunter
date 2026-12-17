@@ -1,0 +1,38 @@
+{
+  "cells": 3000,
+  "genes": 150,
+  "graph": {
+    "edges": 18157,
+    "eigenvalues": [
+      -1.075683305304375e-18,
+      0.010177716064481795,
+      0.01107133627499448,
+      0.013930956096170403,
+      0.02720757423391253
+    ],
+    "gap_after_three": 0.013276618137742127,
+    "max_embedding_difference": 1.5942108744226857e-14,
+    "neighbors": 10
+  },
+  "input_sha256": "1db14b7867efeea428891fe871f233d7e1581c0ad8eb363ad28a28e4e553d7ba",
+  "labels_sha256": "3ef61b06b57335a8aa465df08fd9b25c84d98a3fa3b7b74efdc7a13715d7ab5a",
+  "output_sha256": "4c507d05fefa7fca9a163aeb90af26bd3f91572ca61c5d1f1393b83c91dc0a76",
+  "results": {
+    "pca": {
+      "arc90_deg": 8.468604973164146,
+      "native": 0.019770769043143958,
+      "rank": 0.486754225035345,
+      "resultant": 0.9933768144849677,
+      "top_over_diameter": 0.04048095366851707,
+      "top_over_second": 1.1034420534683882
+    },
+    "pcmap": {
+      "arc90_deg": 221.2291799969459,
+      "native": 0.42484300913563705,
+      "rank": 0.5098189831782248,
+      "resultant": 0.5227479324722568,
+      "top_over_diameter": 0.12211700548446902,
+      "top_over_second": 1.1632349295867617
+    }
+  }
+}

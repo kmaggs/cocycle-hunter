@@ -73,10 +73,45 @@ On 17 December, after viewing the separate averages and paired phase comparisons
 
 For each pair among the four primary methods and the fitted-alpha scPrisma sensitivity, count draws in which one method recovers the cycle better and carries less gradient information on the **same** simulated cells. Give both directions, both types of trade-off, and any ties. Use the existing absolute tolerance of 10⁻¹² for either difference. Evaluate circular rank agreement with gradient prediction gain, original angle agreement with original angle gain, and rank agreement with distance correlation. Include both sizes of mixture. Keep the effect sizes, draws and primary tests unchanged. The counts are post hoc, give each draw equal weight, and do not distinguish small from large differences.
 
-## Panel size and the leading cohomology class
+## Reading the 3D examples
 
-On 17 December, after inspecting the reduced and full simulations, we added a plot to separate the change in cell count from the change in gene count. The original contrast changed both. This is exploratory and limited to the spliced isolated cycle. Keep all 20 draws and the same random ordering of cells and cyclic genes in each draw. Cross the first 600 or all 3,000 cells with the first 150 or all 300 genes. In each subset require variation and nonzero counts in at least three cells, then recompute panel depth. The smaller set of cells in draw 19015 retains 299 of 300 genes under this rule. Retain all cells. Reuse both original fits and compute the two missing combinations with the identical three-PC cHunter settings. Save the phase, H1 lifetimes and sample identity for each combination. No tuning or alternative choice of cocycle is involved.
+The four pages pair the two geometries for each input. The isolated and mixed simulations share cells, phase and 300 cyclic genes. The mixture adds another 300 independent gradient genes. A second RNA layer supplies another observation of each gene. The 40-gene switch follows a different generative model. The original 600-cell and 3,000-cell comparisons also change the gene count and observed depth. None of these comparisons identifies a minimum gene count. A crossed panel analysis across 20 draws was proposed, then set aside before fitting. The one-draw comparison below holds cell number fixed.
 
-Report both original and rank agreement with known phase, concentration and the shortest arc covering 90% of the angles, the longest to second-longest H1 lifetime ratio and the PC1–PC2 angle as a reference. Summarize paired changes across draws, using the existing bootstrap. A large ratio identifies a relatively long bar. It alone cannot tell us which class tracks the simulated cycle. Changing the panel also changes the number of observed counts and normalization. This comparison cannot isolate the effect of gene count at fixed read depth or set a universal minimum number of genes.
+On 17 December we added an exploratory comparison confined to the first isolated cycle (draw 19001, 3,000 cells, 300 spliced genes). We looked at the resistance results before choosing to try smoothing and trimming, and then at diffusion map coordinates. We considered the expression graph before trying a graph on the first three PC scores. We retained every version. These plots are separate from the benchmark. No method or setting in the original comparison changes.
 
-Separately, illustrate the first draws (19001 and 29001) in the original PCA and three-dimensional corrected-resistance spaces. The latter is a visualization outside the benchmark, with no choice of neighbor count, scale or embedding dimension based on fitted agreement. The original and mixed examples share cells, phase and 300 cyclic genes. The mixture contains another 300 gradient genes. A second RNA layer supplies another observation of each gene. The 40-gene switch follows a different generative model. The four pages pair the two geometries for each input. Their rows are not a sweep over gene count.
+### Coordinates, colors and smoothing
+
+For the graph embeddings, connect each observation to its ten nearest neighbors and symmetrize by the union of those edges. All edge weights are one. Write $D$ for the degree matrix and $A$ for the adjacency matrix. For each of the first three nonconstant eigenpairs $(\mu,u)$ of $I-D^{-1/2} A D^{-1/2}$, use one of the following coordinates.
+
+- **Diffusion map at time one** uses $(1-\mu)D^{-1/2}u$. The random walk is $D^{-1} A$. The RNA graph starts from the log-normalized expression matrix. The PC graph starts from its first three unscaled PC scores. Both yield three new coordinates.
+- **Corrected resistance** uses $(1-\mu)D^{-1/2}u/\sqrt{\mu}$ on the RNA graph. The squared Euclidean distances approximate corrected resistance with three retained modes. See [Damrich et al., Proposition 6.1](https://arxiv.org/pdf/2311.03087#page=5). cHunter uses Euclidean distances in these coordinates.
+
+In a separate smoothing illustration, move each resistance point halfway to its row-normalized Gaussian-weighted mean over ten other points in the resistance embedding. Use the distance to neighbor ten as the Gaussian standard deviation. The density filter separately retains the 90% of original points with the smallest such radius. The other methods keep their full-data fits. When comparing with the density filter in the viewer, restrict both predictions and truth to the retained 2,700 rows before aligning and scoring.
+
+Each fit selects the longest H¹ bar with coefficients modulo three and uses its midpoint for the cHunter calculation. Calling the package with three coordinates uses its fixed parameter of 0.2. Its heat kernel uses squared distance in the exponent and a bandwidth proportional to mean nonzero edge distance. Rescaling all coordinates can therefore alter the weights and fitted angles. The results reflect this implementation, including scale.
+
+For display and scoring, choose a single rotation and possible reversal using simulated phase after fitting. Native and rank displays align independently. The 90% width is the shortest arc containing at least 90% of fitted angles before ranking. The longest to next-longest lifetime ratio measures relative separation of two features. A hole visible in projection or a high ratio does not identify the simulated process.
+
+| First isolated draw | Fitted cells | Original agreement | Rank agreement | 90% width | Longest / next H¹ lifetime |
+|---|---:|---:|---:|---:|---:|
+| cHunter on three PCs | 3,000 | 0.831 | 0.829 | 298.52° | 1.23 |
+| Diffusion map from those PCs | 3,000 | 0.887 | 0.893 | 303.41° | 1.87 |
+| Resistance from RNA | 3,000 | 0.006 | 0.668 | 0.43° | 1.04 |
+| Diffusion map from RNA | 3,000 | 0.012 | 0.604 | 1.37° | 1.04 |
+| Smoothed resistance | 3,000 | 0.014 | 0.650 | 2.08° | 1.14 |
+| Filtered resistance | 2,700 | 0.014 | 0.587 | 2.93° | 1.04 |
+
+On the retained cells, the original resistance fit gave 0.007 native and 0.666 rank agreement. The PC-based diffusion map performed best among these six cHunter fits on this one example. No inference across draws or datasets follows from this comparison. The illustration uses the same macOS numerical environment described above. A direct check of the PC diffusion graph yielded 18,364 undirected edges and random-walk eigenfunction residual below $10^{-12}$. The graph is reconstructed from the archived PC scores independently of the color labels.
+
+The [individual arrays](figures/embedding) preserve each 3D position, raw fitted angle in radians, retained row or row index, and simulated phase. The original PCA fit lifetimes are also in the main prediction archive. Small differences in eigensolver direction or angles can occur on a new machine. Figure generation uses the stored values at full precision. Only the offline display payload rounds positions and angles.
+
+### Reducing the number of cyclic genes
+
+After viewing the diffusion results at 300 genes we used the same 3,000 cells and the first 150 genes of their existing random column order. These are the genes from the original 600-cell control. We recomputed total counts per cell, log normalization, three PCs and the ten-neighbor graph in that PC space. The median depth fell from 1,017 to 562.5 counts.
+
+| Draw 19001, 150 genes | Original agreement | Rank agreement | 90% width | Longest / next H¹ lifetime |
+|---|---:|---:|---:|---:|
+| cHunter on three PCs | 0.020 | 0.487 | 8.47° | 1.10 |
+| Diffusion map from those PCs | 0.425 | 0.510 | 221.23° | 1.16 |
+
+Diffusion widened the occupied arc. Agreement in ordering changed by only 0.023, and remained well below 0.893 for diffusion on the full panel. The result applies to this draw and nested subset. Panel composition and total depth changed together. The [array archive](figures/embedding/half_panel.npz) includes the selected genes, source rows, depths, original and diffusion coordinates, phases and ordered lifetimes.

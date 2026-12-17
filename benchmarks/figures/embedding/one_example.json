@@ -1,0 +1,48 @@
+{
+  "input_sha256": "1522b158ee2216625256b757c2fb6f38fe022d4a3924a53cf5e51265dcff5bca",
+  "output_sha256": "8219422432d4e657e97e04c1bec0a8cc4d23700868dc3322ea712c07d0b3ff0b",
+  "results": {
+    "density": {
+      "arc90_deg": 2.933852312494928,
+      "cells": 2700,
+      "diameter": 0.02006244440991587,
+      "matched_original_native": 0.006978213901324648,
+      "matched_original_rank": 0.6664997253726335,
+      "native": 0.01376883185423179,
+      "original_arc90_deg": 0.3806987839742501,
+      "rank": 0.5867404631504156,
+      "second": 0.0009162211790680885,
+      "top": 0.0009534334531053901,
+      "top_over_diameter": 0.04752329445130601,
+      "top_over_second": 1.0406149463551488
+    },
+    "diffusion": {
+      "arc90_deg": 2.0816101484244545,
+      "cells": 3000,
+      "diameter": 0.0231991837616317,
+      "matched_original_native": 0.006341001134894753,
+      "matched_original_rank": 0.6682224795292803,
+      "native": 0.014234063400280586,
+      "original_arc90_deg": 0.42552338079275487,
+      "rank": 0.6496935222523325,
+      "second": 0.0013229536125436425,
+      "top": 0.0015106775099411607,
+      "top_over_diameter": 0.06511770092703072,
+      "top_over_second": 1.1418975658840989
+    },
+    "original": {
+      "arc90_deg": 0.42552338079275487,
+      "cells": 3000,
+      "diameter": 0.026157376206613302,
+      "matched_original_native": 0.006341001134894753,
+      "matched_original_rank": 0.6682224795292803,
+      "native": 0.006341001134894753,
+      "original_arc90_deg": 0.42552338079275487,
+      "rank": 0.6682224795292803,
+      "second": 0.0010375388665124774,
+      "top": 0.001074295723810792,
+      "top_over_diameter": 0.041070469580935284,
+      "top_over_second": 1.0354269690367042
+    }
+  }
+}

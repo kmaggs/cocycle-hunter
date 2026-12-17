@@ -14,6 +14,10 @@ The [worked fibroblast example](TABLES.md#how-to-reproduce-a-fibroblast-score) f
 
 See [the protocol frozen before production fitting](PROTOCOL.md), [the follow-up checks](DIAGNOSTICS.md), [the methods and applicability notes](METHODS.md) and [the guide to tables and prediction archives](TABLES.md). Settings that change the PC count, RNA representation, estimator configuration or software environment are checks **within** these three benchmarks.
 
+## Inspect the simulated cycles
+
+Download and open the [rotatable single-draw comparison](output/single-example.html) locally or see its [PDF](output/pdf/single-example.pdf). It opens with cHunter on three PC scores and on a diffusion map built from those same scores. Drag a panel to rotate all views. Use **Axes 1–2** to look along the third axis. Selecting a cell highlights it across the six panels. The [150- and 300-gene viewer](output/gene-count.html) holds the 3,000 cells fixed. A [static view](output/pdf/pc-diffusion-150.pdf) shows the smaller panel. The [multi-example viewer](output/synthetic-3d.html) and [four-page PDF](output/pdf/synthetic-3d.pdf) compare resistance and PCA for the isolated cycle, mixture and switch. These [illustrations](DIAGNOSTICS.md#reading-the-3d-examples) are separate from the across-draw comparisons.
+
 ## Reproduction
 
 Run shell commands from the repository root. The analysis uses CPU execution, Python 3.10.17, [uv](https://docs.astral.sh/uv/), Git and curl. The benchmark environment is separate from the project's default environment. Downloaded counts, individual fit checkpoints and partial outputs stay in the ignored `benchmarks/.run/` directory.
@@ -127,6 +131,16 @@ uv pip install --python "$publisher" -r benchmarks/publication-requirements.txt
 python -m benchmarks.paper
 python -m benchmarks.verify_release --record
 python -m benchmarks.verify_release
+```
+
+To regenerate the optional 3D figures, run the commands below after the simulation fits. To render directly from the saved arrays, only the two publishing commands are needed. The first three commands replace the stored example arrays.
+
+```bash
+python -m benchmarks.embedding
+python -m benchmarks.one_example
+python -m benchmarks.half_panel
+"$publisher" -m benchmarks.embedding_views
+"$publisher" -m benchmarks.example_views
 ```
 
 The replay regenerates all primary and pooled inputs from the source data and checks every file against the fitting inputs. It uses the active environment unless `--python` specifies another interpreter. To reproduce the fresh-environment check in the original run, use the commands below after generating inputs. This step creates the provenance file, so it precedes the final checksum step.
