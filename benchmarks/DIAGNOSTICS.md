@@ -56,3 +56,9 @@ On 17 December we saw concentrated cHunter angles and a difference between rank 
 ## Numerical ties in descriptive counts
 
 In a partial-table replay on 17 December, rounding intermediate values to 12 significant figures changed a sign count for simulated gene-peak agreement. The two paired differences were about −1.1 × 10⁻¹⁶ and +2.2 × 10⁻¹⁶. We now preserve round-trip precision and count paired differences of absolute size at most 10⁻¹² as numerical ties when reporting directions across simulation draws or marker genes. This convention has no effect on the estimates, intervals, stage tests or returned orders.
+
+## Check of matrix multiplication warnings
+
+On 17 December, after seeing the early simulation, fibroblast and prostate results, we specified a separate numerical replay because many successful cHunter and VeloCycle jobs emitted NumPy matrix multiplication warnings. The saved model outputs were finite. Finite outputs alone do not resolve a warning about an intermediate computation.
+
+Repeat the three-PC cHunter and PCA fits for all 190 original inputs and the 40 pooled luminal inputs. Use the same feature matrices, row order, source, seeds, two-thread limit, CPython, NumPy 2.2.5 and SciPy 1.15.2. Switch from the macOS Accelerate builds to the macOS OpenBLAS builds in the same lock file. Store the alternative outputs separately. Check warning counts, agreement on ranks and original angles, angular discrepancies after one rotation and optional reversal, concentration, leading H1 lifetimes and separation of the leading two classes. Retain the full range and investigate any material change in primary readouts. This check does not replace a primary estimate, increase the number of draws or encompass other configurations. The separate VeloCycle check repeats the full phase model for the first draw of eight panels using the original dependency versions.
