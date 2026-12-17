@@ -183,7 +183,7 @@ def prostate_tables(frame, overlaps, stages):
             "median_bootstrap_lower": block.bootstrap_p025.median(),
             "median_bootstrap_upper": block.bootstrap_p975.median(),
             "median_overlap": over.overlap.median(),
-            "median_overlap_agreement": over.agreement.median(),
+            "median_overlap_rank_agreement": over.agreement.median(),
         }
         for col in (
             "circular_variance",
@@ -197,7 +197,7 @@ def prostate_tables(frame, overlaps, stages):
             "linear_contrast",
         ):
             if col in block and block[col].notna().any():
-                result[col] = block[col].mean()
+                result["mean_minimum_resultant" if col == "minimum_resultant" else col] = block[col].mean()
                 if col in ("contrast", "linear_contrast"):
                     result["draws_positive"] = int((block[col] > 0).sum())
                     result["contrast_median"] = block[col].median()
