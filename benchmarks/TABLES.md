@@ -42,6 +42,8 @@ The tables in `results/` separate three questions. The units differ, so averagin
 
 ## Audit trail
 
+The optional `backend/` directory records numerical reproducibility of the three-PC cHunter and PCA orders on each input. `builds.json` identifies numerical libraries. `comparison.csv` gives agreement on ranks and original angles, maximum and root-mean-square residual angular error after one rotation and possible reversal, overall concentration, warning flags and H1 persistence diagnostics. The gap is the difference in lifetime between the two longest-lived classes. `estimates.npz` adds the cohort name before each prediction key. These replays use the same observations and contribute no new accuracy estimates.
+
 `inputs.csv` records dimensions and two hashes for every task. `fits.csv` and `fit_summary.csv` describe solver outputs, timing and numerical diagnostics. `dependency_check.csv` compares the same VeloCycle model between installations. `fit_records.json.gz` preserves source digests, version strings, warning records and checkpoint hashes. `provenance.json` records the software check and a fresh regeneration of the primary and pooled inputs. `SHA256SUMS` covers the release. The original count matrices remain in the source repositories.
 
 For example, recompute the primary mixture score on draw 19001 from the checkout after installing the benchmark environment.

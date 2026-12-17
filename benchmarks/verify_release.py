@@ -258,6 +258,7 @@ def checksum_list(root):
     candidates = [
         *root.glob("*"),
         *(root / "luminal").glob("*"),
+        *(root / "backend").glob("*"),
         *HERE.glob("*.py"),
         *HERE.glob("*.md"),
         *HERE.glob("*.html"),
@@ -300,6 +301,10 @@ def verify(root, record=False):
     require(root == OUT, "Use CHUNTER_OUT to select another results directory")
     verify_luminal()
     verify_viewer(root)
+    if (root / "backend").exists():
+        from .backend import verify as verify_backend
+
+        verify_backend()
     checks = checksum_list(root)
     path = root / "SHA256SUMS"
     if record:

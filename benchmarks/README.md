@@ -84,6 +84,21 @@ The pooled luminal check has a distinct working directory and adds 200 fits to t
 
 Open `benchmarks/output/prostate.html` locally to compare stage means before and after pooling. Choose a method, panel, angle spacing and draw. The first table gives mean agreement across draws and the selected pair's scores. The connected dots show each stage's shortest angular distance from intact, which is invariant to direction. The individual triplet comparison below it uses forward angles and the single global direction of each fit. The page works offline and uses only aggregate stage measurements.
 
+### Repeat the numerical check on Apple silicon
+
+The original macOS runs included matrix multiplication warnings. We used the two alternative arm64 wheels already in `uv.lock` for a separate comparison. This check applies to the macOS 14+ arm64 CPython 3.10 environment with Accelerate in both NumPy and SciPy. It is independent of the main analysis. The archived comparisons can be checked on other platforms without installing the alternative wheels. Run the score step after both primary and pooled results have been computed.
+
+```bash
+source benchmarks/env.sh
+uv pip install --python "$PWD/benchmarks/.venv/bin/python" --no-deps --require-hashes \
+  --target benchmarks/.run/openblas -r benchmarks/openblas-mac-requirements.txt
+python -m benchmarks.backend fit
+python -m benchmarks.backend score
+python -m benchmarks.backend verify
+```
+
+The alternative numerical libraries are confined to the child process. Each run records the loaded build and thread counts and reads the same blinded feature files. This check refits three-PC cHunter and PCA. It adds no independent biological samples or new simulation draws.
+
 ### Check the release
 
 From a checkout containing the results, the following command verifies recorded predictions, denominators, source hashes and tables without downloading expression data or retraining the models.
