@@ -1,0 +1,20 @@
+{
+  "design": "9d9d82d525980b7b720b8646c76f0ea99f6f9b6e667adce62db73323d0f04121",
+  "draws": [
+    49001,
+    49002,
+    49003
+  ],
+  "genes": 93,
+  "log": "3f99ec3736c632898e9628f9c53eb92e9a6585776b34892674a376a8b8780725",
+  "log_geometry": "cba7ddfee2c9c5d688318bc9121ee5e635ba986189f7bf126ddb5d0e1713667f",
+  "matched_controls": 0,
+  "omitted": "C14",
+  "original_counts": [
+    1100,
+    2200,
+    4400
+  ],
+  "single": "b40d62584e6e65f339b2806afe6e368992b7db5a62a0b1e0bc83459105db3d76",
+  "single_geometry": "c46a0b655b31a39c4d1d9530264be14b2a7c88900feb914f4c3ee622096238ed"
+}
