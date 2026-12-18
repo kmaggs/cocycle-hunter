@@ -6,7 +6,7 @@ The 48- and 71-gene panels show a prominent loop after local PCA smoothing. The 
 
 ![Before and after smoothing, with paired persistence diagrams](full.png)
 
-[Matched gene-set test on the early window](matched/README.md) · [All-stage planning note](matched/ALL_STAGES_PLAN.md)
+[Regeneration day and the cell-cycle coordinate](phase/README.md) · [Matched gene-set test on the early window](matched/README.md) · [All-stage planning note](matched/ALL_STAGES_PLAN.md)
 
 ## Reading the results
 

@@ -61,9 +61,9 @@ def diagram(points):
     return h, float(d.max())
 
 
-def top_class(points):
+def top_class(points, *, max_cells=3000):
     d = squareform(pdist(points))
-    h, c = intervals(d, representative=True)
+    h, c = intervals(d, representative=True, max_cells=max_cells)
     if not len(h):
         raise ValueError("No H1 class")
     life = h[:, 1] - h[:, 0]
