@@ -1,0 +1,36 @@
+{
+  "checks": [
+    {
+      "eligible": false,
+      "max_negative_p90_increase": 0.07386773751492776,
+      "minimum_auc_change": 0.04296875,
+      "trim": "post02",
+      "worst_phase_change": -0.010738432366462825
+    },
+    {
+      "eligible": false,
+      "max_negative_p90_increase": 0.10147653811233354,
+      "minimum_auc_change": 0.0,
+      "trim": "post05",
+      "worst_phase_change": -0.011759049170455116
+    },
+    {
+      "eligible": false,
+      "max_negative_p90_increase": -0.00558774102141929,
+      "minimum_auc_change": -0.03515625,
+      "trim": "pre02",
+      "worst_phase_change": -0.017275114318586637
+    },
+    {
+      "eligible": false,
+      "max_negative_p90_increase": 0.022288579829795596,
+      "minimum_auc_change": 0.015625,
+      "trim": "pre05",
+      "worst_phase_change": 0.0023711970548834227
+    }
+  ],
+  "draw_table": "c646d5fb96c287936f7b924936abb98cc63aec553aac98fc520068f83c2a2b0b",
+  "pcs": 3,
+  "plan": "2df9bdc1ac20488ccc26d70b285811e1b48a870d0668b3701be2e730523196e0",
+  "trim": "none"
+}
