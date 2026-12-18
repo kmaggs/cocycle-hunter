@@ -1,0 +1,16 @@
+{
+  "annotation_hash": "ae397d0bd9d3b75efbebb52416f609b79e999eafe6a1fd8451e3168638440a53",
+  "archived_lum_raw": "58150eae8fa1d0d94d686d2903cefb021a1b761bc6af03224ba980f93361974e",
+  "archived_starting_matrix": "c3f13013f4a3b66e57ed06e7f6e43d88138642d07a36112b22a82f3c1bcba7c2",
+  "cells": 87187,
+  "columns": 27998,
+  "luminal_cells": 17444,
+  "luminal_max_abs_error_log1p_reuse": 4.3920528902674505e-07,
+  "luminal_retained_genes": 19287,
+  "max_abs_error_log2_10k": 9.742263635814652e-07,
+  "nonzero": 220684560,
+  "raw_geo": "53538f3601e86531032f0cab09606453e45f3161aa4bc8d31289d1aa5a827d1c",
+  "renamed_duplicates": 65,
+  "sampled_rows": 13200,
+  "unique_cells": 9355
+}

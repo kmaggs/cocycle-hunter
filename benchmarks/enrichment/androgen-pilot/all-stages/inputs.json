@@ -1,0 +1,36 @@
+{
+  "average_weight_on_extra_631": 0.002497915995816365,
+  "design": "9d9d82d525980b7b720b8646c76f0ea99f6f9b6e667adce62db73323d0f04121",
+  "graph_cells": 17444,
+  "graph_features": 2359,
+  "graph_hash": "e6bab9f121084ca8a17e3307a2c31e057c172f06f891a6f6e6a7f94fd9872339",
+  "inputs": {
+    "GSE146811_mmProstate10x_full_sample_final.tsv.gz": "ae397d0bd9d3b75efbebb52416f609b79e999eafe6a1fd8451e3168638440a53",
+    "lum.h5ad": "b99acc0e2541801da8408ab2cabc0bd9e083e31abb401419cd11ac7039220f02",
+    "lum_raw.h5ad": "58150eae8fa1d0d94d686d2903cefb021a1b761bc6af03224ba980f93361974e"
+  },
+  "log_hash": "3f99ec3736c632898e9628f9c53eb92e9a6585776b34892674a376a8b8780725",
+  "magic_hash": "cafabfd39b7ec32880b927b40a50e7a928169c8eaf2c32cde5c69309feecea91",
+  "max_abs_vs_archive": 0.09603601966624609,
+  "max_error_vs_magic_api": 0.0,
+  "mean_abs_vs_archive": 4.096502313516972e-05,
+  "nnz": 381248,
+  "relative_l2_vs_archive": 0.0011207134192144715,
+  "settings": {
+    "decay": 1,
+    "knn": 4,
+    "n_jobs": 4,
+    "n_pca": 100,
+    "random_state": 240308,
+    "solver": "exact",
+    "t": 1,
+    "verbose": false
+  },
+  "versions": {
+    "graphtools": "1.5.3",
+    "magic-impute": "3.0.0",
+    "numpy": "2.2.5",
+    "scikit-learn": "1.5.2",
+    "scipy": "1.15.2"
+  }
+}

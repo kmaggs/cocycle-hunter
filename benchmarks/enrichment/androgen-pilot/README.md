@@ -1,6 +1,8 @@
 # Androgen Response in three matched cell samples
 
-**Local PCA smoothing increased the ring score, but comparable gene sets improved just as much.** This exploratory check covers one known pathway. It does not change the original enrichment analysis or provide a 50-pathway screen.
+See the [all-stage comparison of log expression, global MAGIC and local PCA](all-stages/README.md). The archived expression layer uses two successive normalization and log steps. It gives a different result on the same cells.
+
+**With the count residuals tested here, local PCA smoothing increased the ring score, but comparable gene sets improved just as much.** This exploratory check covers one known pathway. It does not change the original enrichment analysis or provide a 50-pathway screen.
 
 ## Measured scores
 
