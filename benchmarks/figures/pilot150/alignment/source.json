@@ -1,0 +1,827 @@
+{
+  "angles_sha256": "e72a0b11ba9e0942c70cf2c2872a9956ce11da4c4e7ead54eaaf1f4f1e362deb",
+  "panels": {
+    "circle_small_19001": {
+      "cells": 600,
+      "genes": 150,
+      "inputs": "38fadc2eddb9af75ca226802cb86064020880d65fefb90bb3eed16a19a4ee584",
+      "outputs": {
+        "chunter": "c95a83c0b316a933fd35ad81d5dc8a591935c4674a376289a67f314ef1423b1c",
+        "chunter2": "6e00910a7564a42988196de19d7be3b3481a5b65248f8227ec695a4656885fa7",
+        "gene_robustnb": "f332d96e9aed133122217572d3858f092825ddc4bd2de681d6df7a35c6d3c2db",
+        "gene_robustnb_diff_binary_20_8_24": "a713db56cc8ca1c02fb61a75e66f120c98fc2ba5e973063c0d486053f6e18903",
+        "gene_robustnb_mean_60_6": "53a7151d2d69f0eba7cd7c527007c1ea6f616ac1145ec4f8566d0644f89c078f",
+        "gene_robustnb_normal_30_3": "23942e6f742e8f7a7d3323a712d413804a4570f55a0828093c960abdaa63e188",
+        "gene_robustnb_normal_60_6": "ef03a2c8e00598821b78e553705183c1865f827e0b52d44921abfa3b01974aa3",
+        "pca": "41d27e0ecb0ce3cc80a868ccccf67da7a6f47b5b1a70b0f45ea1644fdb8337eb",
+        "scprisma": "fe920369a083ff732926490d32ab5dd8d953833506c926ac4c599c7ab315c85d",
+        "scprisma300": "1ce88650120769a84ac8f01be4222c3ba19b6e14dca371e506287290acc6a9d2",
+        "scprisma_alpha": "48f9d95facc61dd463478bedad7df34069064e37ebe5399db11f8529c322557c",
+        "scprisma_numpy": "06277be65d45237c33a385b39344b41b31998d190903a01334c87f2641302d0a",
+        "velocycle": "80bb18c741a891db9f68db397075f998920f89c13f439d97656711830a699287"
+      },
+      "truth_sha": "aa93684af36e1d8402fa310e0e47de0452c6858fc5a3e2ec3d214de3187e0736"
+    },
+    "circle_small_19002": {
+      "cells": 600,
+      "genes": 150,
+      "inputs": "14eb264f68b83c3626295d2f7318e038d1c87076d6547199c71424c806311860",
+      "outputs": {
+        "chunter": "077813ee267556a615b0964ebb5fa18ddf3665f1ec21a288f337f384f4cd0b33",
+        "chunter2": "ff7c47dda1ad0ed2833c44b4cf1c465814a6c4318cde1a6703e6a1db46e3882f",
+        "gene_robustnb": "6294dd9a4e02810834a6632ebde5f5180928426aaa53901aa3041b73af77931f",
+        "gene_robustnb_diff_binary_20_8_24": "165b7dac942cf3bfd300abd90a22f3bbcf225d3ecd643a36f53249cf22a799ea",
+        "gene_robustnb_mean_60_6": "0c4fb58386e96cf2d026031fb85cd40565a7d938a7ee3a77c159270e65d243a8",
+        "gene_robustnb_normal_30_3": "fe3f8dfe4596d6a328ac9bdd6ea0ab5698e1a3ffc833894550d710ab56ab2167",
+        "gene_robustnb_normal_60_6": "2e6c2962381a2eb5d812a81664bd41d61a9c42343f65d4eb22616e155b400e83",
+        "pca": "c948d356d3fb6dd0e704e0989192be028fba3c8f461933c782dbcbbec6e53b7d",
+        "scprisma": "e5b6dc41a2ecf1bb9c612a73090c09a79f0f3fa4726e57476c026c696934306b",
+        "scprisma300": "229624d663aca481e12ac58b4a4a6ad5be49b6f478a1ff8faba03af5ac600d77",
+        "scprisma_alpha": "c4dee24dfd08736ae48d60ff5ca9605987801aff4b4f807af99173ab685114fd",
+        "scprisma_numpy": "932e4171eb8c9c0913cf882d5e9dfc1796006775353ff749621f3dd174dfcab0",
+        "velocycle": "e0a7d8502e871fbdda2230551e139ec05b8ba37cc5a46641a4b50b799d1a4fc5"
+      },
+      "truth_sha": "d805cc524b14206a79d75ea0016afb1524bd6e92a8f7399fb30d033222ab950a"
+    },
+    "circle_small_19003": {
+      "cells": 600,
+      "genes": 150,
+      "inputs": "4fc5df246b2040c1d0e992d50a064a6537c65255f30c6e21f976ffdd8cce3923",
+      "outputs": {
+        "chunter": "0d82124a0a691c227f513e742aaad0886c12d55d80c83938126ac94aa6bfb469",
+        "chunter2": "50626a73386a5243e4f430a8d71ea87a6d07e40d1b4fdc4b77fb6702f27be5d6",
+        "gene_robustnb": "93e5a39e271f32a5baec9ffbad58cebd0c19f3aaea48fcfb2679cdf18403a4c6",
+        "gene_robustnb_diff_binary_20_8_24": "cb32e46bde8a6de03cc68169fc44f928c68bdfa5d4670d511cea6390748eb3c1",
+        "gene_robustnb_mean_60_6": "d67fc452ea59553f0addbd652b5ac8ba807726e70819821bbdd9da845d88439b",
+        "gene_robustnb_normal_30_3": "6d42b058b1f676aed9db0cde62f402f8a85348028ab9e7a4b80aa6e71663561f",
+        "gene_robustnb_normal_60_6": "c794d131165284b9dfa154ef88d33648bd86ee9a74bd0c90181a52e7920f0291",
+        "pca": "af529937988e35af5d5405e441ad9d3c274ad2544556ff32a8ae9f56fc5bebe6",
+        "scprisma": "ab1be789b73c583bed56478f9586d8df54168b59474c4af7f1d203937c7ab6d7",
+        "scprisma300": "e2d222d0c1f807082f450bedf2a8e90120e763f5ada57c89ff5c7e4e1cf343cd",
+        "scprisma_alpha": "99efd4126e2e4b06ef0d47b239884ceca1a9dd55634083ab577a2d5619e383fc",
+        "scprisma_numpy": "3f79040062890a7ef0a84b631d1bd21c749db37813b7eb5459564c018c9dc8a7",
+        "velocycle": "59a0c41d238c6f67fb3d4386eb2c1c628cf94e61728f24581c152a5b5ce80045"
+      },
+      "truth_sha": "65029881608b6c220c8335a8dd4feb89e7941b9bc38c526c2b1a0ae53297fa0e"
+    },
+    "circle_small_19004": {
+      "cells": 600,
+      "genes": 150,
+      "inputs": "51c74a7aa141550d3c1254bbb7c08f8212c40650856c82e237e2515496dcb4a3",
+      "outputs": {
+        "chunter": "bd293bc3895e460f49fe959e8c124bc787aa96c5b9af30d4ae8f0a4c1690eca7",
+        "chunter2": "d2dd0bcc585d2d7d63fb1d71782dfe3c8cd31b5b27233fb2fb99e5b6a13803c1",
+        "gene_robustnb": "ba8890b1b89a16883d6f4dc4d410efca360b702a7d4c1e2000e873f3fcf80922",
+        "gene_robustnb_diff_binary_20_8_24": "e5ad860231bb9d344ab4a4cdfa37d009fb1c590cb08026670dd51d594ed441d4",
+        "gene_robustnb_mean_60_6": "a5a4161b68942cdcc3b9fe2f536d8b85d7998eec274c90162134c569e35874a4",
+        "gene_robustnb_normal_30_3": "366ed4980b143209b2fdb2c21a1270e75eb1b9f80a06bf981c97f0f3432ebe8a",
+        "gene_robustnb_normal_60_6": "efcd90bbc807f504ae767b9f1d22b3780606704019f9d70dc7c08bce59d22147",
+        "pca": "0c0846dab25efef2f79f2098796ee03daecb46142a86ebcb71e90e39c431ab5e",
+        "scprisma": "ab0a8d3c2f59aa64d143a12104e1bb3226807f10f5ba6d614da9ada0c1378934",
+        "scprisma300": "6c80c8f2f31bf135c3a8925e6174710f4b3bfae25b0e2ace7a841aaae9f8fff8",
+        "scprisma_alpha": "857b37a97e53df9f136e7a27ac08c28225deedfa4981aa58bb1dc86e64135224",
+        "scprisma_numpy": "80d44f75a6b81d2b8126743c45c18e3f586990946ba434be080d671b1e516b6b",
+        "velocycle": "24d51e6246a4e0c9f8aa6c829e99bad738c03f9f8365a736aa9f5d42fbbb6694"
+      },
+      "truth_sha": "e6343c762a5eb5c0ad1f0a594a2073e73d79afca48580ae9b3012eb9e3be14ad"
+    },
+    "circle_small_19005": {
+      "cells": 600,
+      "genes": 150,
+      "inputs": "6fbbc8887e7331f3e13ab5df7e0020f68f393d7b46407151b5c956aeb7c0eff7",
+      "outputs": {
+        "chunter": "ad37f591d4c8da0ae98f8e2e8d7c18cad5babec3ecbcb1c0734e9b378705d1f3",
+        "chunter2": "4bfbc0277889538dd1f18e8a819fd84c33298188499cb6c2b0f1449471f18a4c",
+        "gene_robustnb": "5ccd83dd7ef9e3a405a9c5f95c969bff43c0bec83cf1588c83e248c03759c9a9",
+        "gene_robustnb_diff_binary_20_8_24": "bd01d3fcfd05da09bcc24b854a57b61c432be20655b22bc66761e8ef3e161c0f",
+        "gene_robustnb_mean_60_6": "4b44a4bf5062f4e2dcbb0cd5aba16c36596b727b5d0e23e67a6bbee17f8ae3fd",
+        "gene_robustnb_normal_30_3": "1f4cd24f300337b200dfc01a36a0e96a19838c646919700b340b6df64bf9400f",
+        "gene_robustnb_normal_60_6": "0b53eddecf58dae7526776b7f2ff784245481700887266ed14d6dc08e2178a57",
+        "pca": "744f81ab9e30b8aa2e33f9b146e0e3f47f18ded3d892bb9573084b63ea121f80",
+        "scprisma": "c3f146c4d6b4078489cb718a894399574da3a8dabc94d7871c09b3cf3d5a4e59",
+        "scprisma300": "38179c2d614e0a777ff4694647499911c4527a408e584b6b2be8fe6c5ec08b01",
+        "scprisma_alpha": "5cf40e61e7612f38837c1ec2d71bbf7ec9a87fc660ed2df41f971686e2dbbc2a",
+        "scprisma_numpy": "70ce9ff0bfc9bb4a54c01cd45717016b1f0c83de187eeb42f28140a5dc7a47ae",
+        "velocycle": "308d5ea18e9b7fbe829a8c07d6b85f44fa64506cae02c22d575507211bc1231c"
+      },
+      "truth_sha": "3d85d3f3271d05cf56739d94e693619698b5094d9a5d5aca8e5453e0b54b8fba"
+    },
+    "circle_small_19006": {
+      "cells": 600,
+      "genes": 150,
+      "inputs": "b9bc87413d85b80817915a1abd111f521c634496bbcc936d5bfd549aa464de7b",
+      "outputs": {
+        "chunter": "71ec23de8ba84d9997112e474fc3319e8623e5f95039747d65d516c4c4047a0c",
+        "chunter2": "a52fadaf550e8aa2a69587c2f95a77bbba23ead51f19209795bfd8da8da80cdf",
+        "gene_robustnb": "69f60129f038c1e7c696ce249fdd8fbff9c9f26fe5fbcba62e24fc329b274a8d",
+        "gene_robustnb_diff_binary_20_8_24": "2132da6e3d9895bb6eb00f051ecea82a4c353cc406a1165e53208879e57e16fc",
+        "gene_robustnb_mean_60_6": "70357b0b1c0cf7a0fe7cd3f7dc3a53115cd4c1be8434d6e0cc4e5f316ebc0d22",
+        "gene_robustnb_normal_30_3": "bee1d2eccd9ed44e02e4d5e6af3b03f0cb61723c8d7d21bcc1b3fed874e5db93",
+        "gene_robustnb_normal_60_6": "9966b0a71d6d9f183496d4716d21ef7892e44789180d748da155c74793b9fec1",
+        "pca": "7264ba3a3f4e1eff77313bd4f565405c45e7341099b94f8ddc0c1d69385cf33c",
+        "scprisma": "850af7158c4b2b67d16eeda145422a1bd5296cee35ecd70b0dac59b2bf6dad33",
+        "scprisma300": "037c9f0d57d1966c62eb745d5a48792c60dfe4128c8ea9e6ba9cb1a9bf316819",
+        "scprisma_alpha": "a88571e3a87d2f4b51bec9318d45f9d9b3bcb7e567a14146bc947a406afc5d82",
+        "scprisma_numpy": "4281fc02dbb5039093b3437778c575126f2437a4d359707d37e6cd47375d1a6a",
+        "velocycle": "6f8750611ab71a1235d3d526c0a277df384e4e0f5875441d3a530f6852679793"
+      },
+      "truth_sha": "e069ebbfde4d857b7a72a97611791559b48ed7c04fd4f8c821b03acc36fedf5f"
+    },
+    "circle_small_19007": {
+      "cells": 600,
+      "genes": 150,
+      "inputs": "03fa6c6df0cdfbf24c98099b6716a88b6d26de6c945baceb17b2f84e3ac84745",
+      "outputs": {
+        "chunter": "4f802d900a9824a180cc4d5a30a16801026e1f80da87f1cee76ee904e00e95df",
+        "chunter2": "582fba8dd9cb7c040e50962c01c67a3b3617ca9a75678d796b186f8c3476d6b4",
+        "gene_robustnb": "45a0907105a725a968a775238c49ee614711e1061c6e65226805f27ba69f45fa",
+        "gene_robustnb_diff_binary_20_8_24": "ac629b137abc04a993cf9e35f584cd94b887e286a01a9eac8dc11d0e60c90497",
+        "gene_robustnb_mean_60_6": "7221681041fad98ecf08c38709cc1ea11747b7135d94bb4af0e8a224475d66f3",
+        "gene_robustnb_normal_30_3": "8199f1e6e206b2aa4c93e51b238c648ef7ee0b2a5fb5cbda8c2f3e34975a6b42",
+        "gene_robustnb_normal_60_6": "ee0a480d00c5497556833f4f1d3b64973848667d16627aba684dc232a901619d",
+        "pca": "7b4bcb18bff43ace442ee331a8b98e0142aa15b53c24e1c270c7f38d32a891bd",
+        "scprisma": "9b4b2349efa9293038750c4dc66a4f9c4448c7c15f50e5a89358a9c34fbaefa9",
+        "scprisma300": "8a402d452ebb116432ff164b765b3e65cbefc93a6d79180d72dce33bfb506253",
+        "scprisma_alpha": "1207a470b37eb62639d37ef7e200b7457dfd89743c3d9c4c821c5edcd2aa2864",
+        "scprisma_numpy": "c422fb145aaeccc380b0b2b2bb6b58b2282fae70c1f8a2b802e4c1239f23ae9e",
+        "velocycle": "6264e000035707dabce1b99695baa66dfdcf2fd923bfb10ed0178cd5b642d00d"
+      },
+      "truth_sha": "2d977d79b2702b8d05eea9105bb206cc362136231db9448bc61eaaa52214f2e1"
+    },
+    "circle_small_19008": {
+      "cells": 600,
+      "genes": 150,
+      "inputs": "63c0a2229e47d52d1ecafae9608052f94cece0bcc0c7779684dc0ceebcd53e0a",
+      "outputs": {
+        "chunter": "9a87a973f305d240a2fe24959f3b7b1f9c90b855776ac72e711c71e30f8846b1",
+        "chunter2": "eaf61327cd72d0961e614e37892033f721f8ab21ca9e2032debcb79b68db3312",
+        "gene_robustnb": "36437da5deafbf81fa232b7725d406ab259d7e5fb3c1ad4a399825a744b611f3",
+        "gene_robustnb_diff_binary_20_8_24": "14843c07c4f1ad4342dca935dff37b141f8e3647e2dc53026289f7f2b79196d4",
+        "gene_robustnb_mean_60_6": "1c141d36995ddf22ffaf8da8f3d8a4e22db13349084da44f36432dd0d9458533",
+        "gene_robustnb_normal_30_3": "315f1883c20bef2b4db82544cb78e8d3304601a1c7b551cdba890f080cacdf5b",
+        "gene_robustnb_normal_60_6": "e1d3ce1bec5cc3196aec90327cd54083039175591c5292e112eed81fcf92c362",
+        "pca": "c52e968388101f52bd89835b3f96f3382c8600aecba18391939d512f9154a049",
+        "scprisma": "413b630b881407307a35266aadc21ea017ee36bcde29acc3d2165e1ae73c6c8c",
+        "scprisma300": "f1118c8a59ebf09c668ab2f7ac885cb92d212c15536f9acf1683168a3357ce19",
+        "scprisma_alpha": "c28f7386fa6484e04ceb379c9bfdde88b9cc3d132232568fd98398864b30534a",
+        "scprisma_numpy": "4a7cba6161886eda078154bb35cd8768754127f0e8fe76e15b4ca08f8ca3857b",
+        "velocycle": "9fa7cefa04adbce95093df40a89e500281b352b426b03ca7331512a163650b0a"
+      },
+      "truth_sha": "29c59c1385c607b65d37836192e57ea62bb7ace92a117860f31bf90f9039c526"
+    },
+    "circle_small_19009": {
+      "cells": 600,
+      "genes": 150,
+      "inputs": "40a78d56fe3dca0660e40f4d1d03edfda5cf6d455b9cf8a6569144c78f72b46f",
+      "outputs": {
+        "chunter": "f4d58494b43564824a595d4811d17ebd225bb3332f8f9ef8f12e8adb7105b4dc",
+        "chunter2": "11e9beb26fca3f97d9ca11d85b64d1bc88fb117ffc97deb324d7cb90de4e0468",
+        "gene_robustnb": "604a9ab1485c83f86a534e6e9d65702e27be13df5f2c78e53cdf35d6c5af3aa9",
+        "gene_robustnb_diff_binary_20_8_24": "df87837440de88aa1ab3471868eda4016f7ca0afc0bd74df6d8d34833dea70cc",
+        "gene_robustnb_mean_60_6": "a9bb7e57d99911ec30892b529186953124887dd219e43a279c62fedbaf06b772",
+        "gene_robustnb_normal_30_3": "84e6ca88b2de34e4918c97b6cbbadab2a986081c51e6043edc28d07e7a6deeb7",
+        "gene_robustnb_normal_60_6": "00e22a9965323cb758ebe01b3d17173bc05cc8bf76c241cc0a1da41469d3b367",
+        "pca": "9250bb381494ed3c33ec90ac2124a68cb3e2120ee153741b39c60b919e4956c1",
+        "scprisma": "40754fc8a2160a4dfdefb087a7babe790e3293a8d6513a881443abbee28a6999",
+        "scprisma300": "0318f7f214ff9bc1e8c16774f326c608af3abcb9cb78252ee875b68e84f8758b",
+        "scprisma_alpha": "a4861480320256416b548ac15b5c4aba4c7eb6143e7bf348bda7fba38584e1b4",
+        "scprisma_numpy": "9c12f6a4a7656eaa75571cc81d82a6ad1bc675286fe1ddda5163d2c07576eb47",
+        "velocycle": "387e9ccb0e50ebcbe884a2aa6ee9450326830f419c7e7e04607786293d77d80e"
+      },
+      "truth_sha": "39383d9af345509a2e29c024cc2a9930e877803bde2da274c7a95c2de4933614"
+    },
+    "circle_small_19010": {
+      "cells": 600,
+      "genes": 150,
+      "inputs": "a2f14724bc742e4e4d112bd9ec55841d1292b55fe172f54a1a79bfab70555db5",
+      "outputs": {
+        "chunter": "163f56d2b327ae65109f5b152b9b0eaf2d0e0aac7a5cfa0e665f09aaca291878",
+        "chunter2": "5b2e9d06210ee7ad85c195b8267650e714e39e121ac843a6820e4de4708f43cf",
+        "gene_robustnb": "ba7d35e7472cc07659008ebd5fadbec89fee00b4141e2f2acbbf2be81e6a3801",
+        "gene_robustnb_diff_binary_20_8_24": "6679627c685be5fb1d1b5fe69c7d5ec24318efabad451b747b10f1752ff74cdb",
+        "gene_robustnb_mean_60_6": "4b58fc97870305b7306099b777431d2f61fc1d620176ad89f1d6b22fc63cf965",
+        "gene_robustnb_normal_30_3": "1638f107c12a2788ba12419dd6e09df030165faebb70e13a484aec400cee0b82",
+        "gene_robustnb_normal_60_6": "c90b25de20619f7c50b22b8be7000cc074c25693e331f09c14ca8bef59e43ecb",
+        "pca": "8ced971f58ed1a57f5eddba25ed5daf9d63a8dce3e4ff9555b5afd660bb11727",
+        "scprisma": "3a4ae3dba7ed7a3ff761ba6d7aebb003bc37d9e3cee278f1bff3573e7ccfab3a",
+        "scprisma300": "e743e483289204b6595235fb098431d9e496c0d70a9cdf5e5d0274071962f055",
+        "scprisma_alpha": "a32745460877c69f9febd14bbc007374ee6aaddb97b9245bb76026ca23d9540b",
+        "scprisma_numpy": "646935fb7c67841a55f5b151710c8f446cac2f783438a88d78a33cb49a9d9188",
+        "velocycle": "6ae8bcc1af701acf550a801838940234640c57fb2664a555ddf881187f977a54"
+      },
+      "truth_sha": "949ac5aabe5ffb32725530bf311ac47b7c0c0b8e6461b9c69867fb8c5c4ca0a2"
+    },
+    "circle_small_19011": {
+      "cells": 600,
+      "genes": 150,
+      "inputs": "3c63a1280eba3af0975b01b7faeb17827dc224b61f99ecd361e34a5766dfb749",
+      "outputs": {
+        "chunter": "bcd207d840c16b4bf0e8135477bf0773cb78d4da22a27d54f5880f175852f53c",
+        "chunter2": "f32966d05b13183f49e6124e6c91a23e4321827254d2ef9e0169657e1e7faca0",
+        "gene_robustnb": "1c0a3e799999bed5f547c69a3fe15760aadeb20755b9f6e721da8f652316cf06",
+        "gene_robustnb_diff_binary_20_8_24": "c45a4201fecd9dfd2fb38673334e7e8a0048059f6fcef58fba146b1c139617ff",
+        "gene_robustnb_mean_60_6": "3932d5225f2f66fbde9929d093855cabf469790ce231873670f0854d5fb9ab89",
+        "gene_robustnb_normal_30_3": "487d6826b6d382bd67e09b0c616d4669710af37943deee9a93d350a2a1994ce3",
+        "gene_robustnb_normal_60_6": "2070195352ee8636bcf6a060c36bc153c85e5c4bb76f23ead8580e7e70d034ad",
+        "pca": "ab4203acdd59dccd2aba75aca147766fbeead4244fa27c8131ba32f8270ee6bc",
+        "scprisma": "673133c51fc6f1618a07a9bcf3f48b5808cd508bc92eb748c0ce13b8eb9db02b",
+        "scprisma300": "eb645e81875a843f3ad59aff893126cddabba6bfb163b8934407d11b133bc43d",
+        "scprisma_alpha": "b58d00e5eba700632be56bb641f2ea480746fbe60ab4e44bf0e382f41e0fd813",
+        "scprisma_numpy": "cf7074cad7a22705e2741f235b67ecfecab74531f45314280ca4393ad6c00513",
+        "velocycle": "73bc56074483e788fc546c68619993194a4f3acddc12e646036518ea42553bf4"
+      },
+      "truth_sha": "b2b5846153643960e0d76cab24ea1a2aeadc6ef2622180670dc0b6bcd5298d9a"
+    },
+    "circle_small_19012": {
+      "cells": 600,
+      "genes": 150,
+      "inputs": "6b15050a37ac7cafbe535cca8cfe9c41c396b6802aceaddb412677ee49dcfcdf",
+      "outputs": {
+        "chunter": "470fa72130e64bceb783d1b888b9e53177898dad2ff93e9800d9cee740797337",
+        "chunter2": "2b11581f1fbdde993c29de9a68930f26054b1ae920ac5320b726922cdc79de97",
+        "gene_robustnb": "ce77e226f58b98161de96755ec7aff02ffe2a8ae0fbf3eeb4c11518d2bde783a",
+        "gene_robustnb_diff_binary_20_8_24": "27d689a3781150df194bd1baa3e3f76e26a326750e9b9b88ff67eda955ca173a",
+        "gene_robustnb_mean_60_6": "db21f16674e5cfa9b7bfbe46a8ae8b7653aa8938b0c9aaeebd5e9675719970e3",
+        "gene_robustnb_normal_30_3": "0eb7e54456d4428a75e5cba40a2278ed7af79a81c464d3693454ad1ed942c504",
+        "gene_robustnb_normal_60_6": "b0c7fabde21bce1427cb224bda8ce0374147e43b045ec5536b3111ea3b53cd41",
+        "pca": "3bab10696c46fcfd412e055c64e1d2ed92d9f74c384da235a8e22a4ac4097476",
+        "scprisma": "e2e202b13bc6cda06533efb3eaba7223fc60f2075fb8feae94acd21774dc3296",
+        "scprisma300": "e5ba04a63918208de4f0d8604a66fc1fc97500618e23c7a2fec2872f97de65dd",
+        "scprisma_alpha": "50772404dddf41d0b026e1f90bf371c8801e72509ecef2e08df7f577573c7345",
+        "scprisma_numpy": "70f8bb41a5b75b24cd8878917867e9e7ac990f56c489c8c7cccd23508d1a8e1e",
+        "velocycle": "0776119291f637714f8341299d738a966d4d32beb9f827bf7bdec0de6de675e3"
+      },
+      "truth_sha": "2d9ddbd4d06b362aca567b6fd4406ace40d338d8fe5ea90488151b9ce4ff66cb"
+    },
+    "circle_small_19013": {
+      "cells": 600,
+      "genes": 150,
+      "inputs": "7f5f53ea2d1331e31bf4d38f221b27c5c25914ad323c7e38731d3677c7b9becc",
+      "outputs": {
+        "chunter": "6397c5cf4e2369d5a1ab4fb9204b84aa270b34e2e0cdc253f46f15544638b475",
+        "chunter2": "38bf9e38d04e848ddbbf47361db670d5b1d02f8f1d2fa2412d6e8967f062bf6e",
+        "gene_robustnb": "79b5dca9aa5f3fdfcbb777420604c5226e62d3ef54696669d5fc2d7fe4783676",
+        "gene_robustnb_diff_binary_20_8_24": "21d07be8d19ae95f2def242cdb42f5e2a59933c914718337862634bce2dcc59a",
+        "gene_robustnb_mean_60_6": "f7f25a12b91224e5eb8524efd41bd7e0333656a26f9745469432fc858de05dcf",
+        "gene_robustnb_normal_30_3": "0ef815d71c41359bab1857433953e1a0f583bbf5117456b2d4d37aa347c458d5",
+        "gene_robustnb_normal_60_6": "15cf96b175af5a4a324bef079e26a9a87f94afa381081f098f1019354dd30187",
+        "pca": "a41d0f1909123e72e1d3201f51700532953cf1f707eb061ff6ad3df6e173091a",
+        "scprisma": "458632d0aabab8c3f8151e5adb476444ab5f5bd55b3d648936c0f03683267ebc",
+        "scprisma300": "c3e08840a3079b36db96986b742b33eaedf341b3e296160b154c1695da980ad2",
+        "scprisma_numpy": "a531a12d6544b0069c893fd2c1dcc2367c43f7635d7a92101217fab6aa23607a",
+        "velocycle": "bcb964ab97cbadd83985bc283fcb3b74fcae4d65692b294659df8f0b123389e1"
+      },
+      "truth_sha": "793c210a6cbeb311d1fd5df2355ca50e23195514e9f9a665db7c7dd4ca6144fd"
+    },
+    "circle_small_19014": {
+      "cells": 600,
+      "genes": 150,
+      "inputs": "04a38400fbe506887b8471e2753f4fbc5488f4b32154b100d6fa5f8dd1c98ef2",
+      "outputs": {
+        "chunter": "ce176edb6add2db6073dce837269a939236c73bd8548e441d6a8d549ac0af5e4",
+        "chunter2": "996792dfcfee413383a5467704b83f45bde2c0db383291ad317d7bad7aca26d0",
+        "gene_robustnb": "dfe4a60b464c2ed6c38b4ac340dc9a184bfe89b758512b56854ffb8e91ca2815",
+        "gene_robustnb_diff_binary_20_8_24": "85fda8e66282ce8c693aa30e70975eb4d3712b211e21a40db3f9062f2ac80939",
+        "gene_robustnb_mean_60_6": "cc694bd0f693cf6595d7f2aad76552fdab0e14b71146db8a5ef8c65766b36898",
+        "gene_robustnb_normal_30_3": "a2aa34d732d9ad3db34a82aed0fd320a6f8f979d94801a81ab6063ae5732fb44",
+        "gene_robustnb_normal_60_6": "35441a72e707d9b43545872d6e207468b7fce5c675df38aca9e1eadcd11ef5af",
+        "pca": "41f2718a18686179fd13a9a54c83f3eeb1a4c685773647463ff04cba8212d342",
+        "scprisma": "d9068c334b818722b51212b0790ff6cce8b29ad46db997076548697b71eca491",
+        "scprisma300": "18c11bd2cc87fc8e0a595e14e8b39848358bd5f97a9f330230ffe0809c2a6cc7",
+        "scprisma_numpy": "49adeda1a8490f3accda471fd302105400adeb37a29866a59b01f5a72ff2d1ae",
+        "velocycle": "f04d27121ed4f011d5a66ea6143a6050a7ae521ed48190a5cb6a225e2bc5bc4d"
+      },
+      "truth_sha": "de6e55e74573e06c621f0521d34863133683706fd03608226ba1d0d3c220e606"
+    },
+    "circle_small_19015": {
+      "cells": 600,
+      "genes": 150,
+      "inputs": "3f39301725e7ac95aa8fb582913169bd9652eca6d91c32d93649236ea8edc0b3",
+      "outputs": {
+        "chunter": "f6090fd2ef0c143763153fcaeb3858421f26e4666ff12abf30805db1ba74374a",
+        "chunter2": "e648e6f6b0b779e9a8af759f8509f8ffdd98aee242c723b600238ed3d9beb0a6",
+        "gene_robustnb": "0fb4afaae1672948fd535e0e61a84f9e7db8f67f711e0c5f5ddcc6c7af0a3b81",
+        "gene_robustnb_diff_binary_20_8_24": "d00a0a4f43bf3f8d3541d6950fa0ebfaaf9c50ea60afccec62085eb6baf69c1c",
+        "gene_robustnb_mean_60_6": "a25859a6ba5fe56948f5d197752abd5e8363087ab0d3d0f532f81fe12452ad85",
+        "gene_robustnb_normal_30_3": "749963b947c66cabe60e43a04e6581951adec17ef2f2812393e66c74d8f3764c",
+        "gene_robustnb_normal_60_6": "f3fbc055cb5c98d3d41e64b4cf0e82d58de5f12d869c29a3a4b22e0fd07dcc46",
+        "pca": "0609905ebdcbf30a6ae16c80aa21cffcdba1b42946938348ceaeb8f9c1e9cde8",
+        "scprisma": "3eae1cb78805f9edade357e7e1d64fab3e64455465a07b9ba9a4ef6c058db9a8",
+        "scprisma300": "4d095d87541289386420955092c14e8ed0d9423d587cd19ae10a91b7e58d4b10",
+        "scprisma_numpy": "78b512b6552302ae87ebcd2b85cfcf277cd23408303cee183cfd34cd28a6fe85",
+        "velocycle": "676da84f1d6a357b4edd9b584073608915c55c0bcc4e217dd55d62cee1e1ad8c"
+      },
+      "truth_sha": "9de9f81d24465f384f22addf945fed91f7cd453344e08d470982cd374235c193"
+    },
+    "circle_small_19016": {
+      "cells": 600,
+      "genes": 150,
+      "inputs": "f45539866a6338ab9e111d498ae0a599b42713730bd9c7db5a0c2810f7e5dafa",
+      "outputs": {
+        "chunter": "e01b22a88c439b76dc53de5ec11e9d4abd7da28d480731eb1314e1c9e06597eb",
+        "chunter2": "118d91d66e7766099edf4c57913e6de58e72897e5897d09bd65ff4a3420f04a7",
+        "gene_robustnb": "f4eed3cd3ded13ac63d399bd94d51f6fe0816b658ea39e47744edbad4229b1a0",
+        "gene_robustnb_diff_binary_20_8_24": "8de5a4d7e4d02ffbf7147659e2611a077f3495a98b8f44fdb2a14d747a60d40d",
+        "gene_robustnb_mean_60_6": "0803bdca9ff4f4ec8d6bf6fe353b69923d4bf042b8da707fe58008844c892eed",
+        "gene_robustnb_normal_30_3": "f77b875fc087627136c0617f654ce1aeb335ae3721b5616efc69bad3e1ec057b",
+        "gene_robustnb_normal_60_6": "345d3cf736d5a432804958f75d667bb36dac5b7f5780fa3b2ca544d162b69b54",
+        "pca": "74cabc2d65f53d81b5426bd0fab1eb5daa34a4156f44ff492d6bef805285163d",
+        "scprisma": "07d31032a6b77f2eabf162a517a4ff290cdec198c9fa0470834854f52f0d329f",
+        "scprisma300": "b7bd44bdb930e7dc24f8e7c97f623108ab778517bf54fcbe1fe72e7e594286f3",
+        "scprisma_numpy": "393c6550b4a42dae715f9d8d2478d293a98f0489fa1603ba09f76e7599be30a1",
+        "velocycle": "c9da063320b04681f81d9ae5e6c336eb6bd4c4afd39ee0dec0df55e1d3f96180"
+      },
+      "truth_sha": "82e640449ae8fad247607b4c68c5b2f98db4c980edf853c354b973732546269e"
+    },
+    "circle_small_19017": {
+      "cells": 600,
+      "genes": 150,
+      "inputs": "c1c2dfdcb698ba6119ccd622d56f6c7bbb834ad7f23cb8f7d92350db17b5cef4",
+      "outputs": {
+        "chunter": "c22f22d7c576317abbebd751e4710a1190e01b4fe484681cb955be2f55185996",
+        "chunter2": "563f8f38b462e07df66a15f492ab0b4bbb45f446530d4f4db78869857b5eeeda",
+        "gene_robustnb": "b0f56d2169fb37724df7ec9f4bfd35acc312cae61f38b82e7ac4e249ec5a7479",
+        "gene_robustnb_diff_binary_20_8_24": "bb3d1c253257e43984c19c42b6b2108a956f20f7a2ce55dda33ac1703d4c3a8e",
+        "gene_robustnb_mean_60_6": "87f3a36a03bfb53c227bef0a63778b238d3bc88eaeaab1ffe60aec5b74a442f9",
+        "gene_robustnb_normal_30_3": "4170e32abdfc76eee01e50fb3398adf5e74d3cd5fd9a91f0e39f468e3e699b22",
+        "gene_robustnb_normal_60_6": "502a514dc9b5accab086791c2ce79a3f304cae8c724bb449e0f252e120d3325d",
+        "pca": "778878522a85a9647715f59e7a97a383e126e1fbc85fd3dcfb2053ee920eb450",
+        "scprisma": "81796849fef7ad46b4e265100910e5336aa136653ed9fc76dd2f8239561c73c9",
+        "scprisma300": "b0c4b8a6d4bcde4bc4ac10ef5e48652efa7685734f8ba83c0c2d404ec7213c3c",
+        "scprisma_numpy": "33809cdefe86672ebb8f76995cd6a4fc6335655ef831fd5a7b273aaa2cc84e25",
+        "velocycle": "7fe588ac6d13b142f2de50d0b57cb6a85fb44aa626b756e6cd627d45829c4e63"
+      },
+      "truth_sha": "e50ce8465a6aee5bef035ef8e2edd2ae22263a262b15574393b8294f82b2bcca"
+    },
+    "circle_small_19018": {
+      "cells": 600,
+      "genes": 150,
+      "inputs": "8f37752a15762c300678eb7e3fbb7152dce1ed0a331c679f8af12955e408f8d9",
+      "outputs": {
+        "chunter": "9d2e62df7dc5410cc7553e6b59f41367576d4900d751278e80a8f7e58f8e94a2",
+        "chunter2": "40407ab21aa55ceae48aa08c4bf81b04e98eff2b6b28809190f51c47daa24359",
+        "gene_robustnb": "4edf7b002e054e97a680a1aaddb53667b63beaf48e1c3e41a332f4c1735edbc7",
+        "gene_robustnb_diff_binary_20_8_24": "6251771ad8b766bc1d65a25634e55913b4b89961afab16350596ffaf9f3912b9",
+        "gene_robustnb_mean_60_6": "ccf595c6da5dd087b25e40245b18816a0853ca3d57ee3c77ab1e857b2cee7a59",
+        "gene_robustnb_normal_30_3": "3fc6b696c8052f4bc28750f2e926bb077bf478013ebfe0cc9d4d592277845246",
+        "gene_robustnb_normal_60_6": "50d743b6797178f0cc12e89a955c58730989c45de7708920abdd9442e6c8b0c9",
+        "pca": "5dbd80c6081cbb3c20473ad92caf8825528eff844c4dbbccbd12d68fdb9a097a",
+        "scprisma": "366575bf904fd5613203b16ddd1422124ed5db1e75854e823953db6810479a05",
+        "scprisma300": "9d479711353e2482cea2a9c2b1bfe591023af496e938f30e124a662e81af2f69",
+        "scprisma_alpha": "cc365979121df556c4e2b14ea9140910d4cc6c3e1899c4079c8a527ed1bdabbc",
+        "scprisma_numpy": "e6a11d79ec64be38d150c1d32182084bb07a833441acff55679095ed25acaf2f",
+        "velocycle": "e1a460a25265c252b371132e9d77918cf654abc5155c584a2ccefa4ac974e48d"
+      },
+      "truth_sha": "a1f1fa6e5c0aabd747dd7634fa80999249544faa0fa17c53e7c034d88942810b"
+    },
+    "circle_small_19019": {
+      "cells": 600,
+      "genes": 150,
+      "inputs": "4295e1bbe3910af005f1b550138db73208953010bdc1664cfa8d150f4bf8b334",
+      "outputs": {
+        "chunter": "8378f191986f92d933e56def1721db317c175d6565f997656320eb85c55adbb4",
+        "chunter2": "ded3dd9e12b58cdc3a554c5096713c206a6f22ff12d37a361da6c23891551b29",
+        "gene_robustnb": "1a0fae0d7eb35431a331b9402ad7f67c096b7cdbebaf4ee1d0681113e1c866c2",
+        "gene_robustnb_diff_binary_20_8_24": "bacb51c86e88c803c08059d38422f897d25304ed3ce81cf680aaa65aa5e2b99a",
+        "gene_robustnb_mean_60_6": "ea8d91d20f46212ed8ee652675b86c5e855cbdabb00f63993fca22296915b63f",
+        "gene_robustnb_normal_30_3": "f163d4f09d2320fac5449663ab04eaa2044c272250209b6a801cbdda287a0dd0",
+        "gene_robustnb_normal_60_6": "6a2d17f626a478d4590bc58cf5e59c20ddb0ee2ea7df1027183b78c271d5a99a",
+        "pca": "66a9ad6edb2d0d8e8426be96b6314dff03e5733e0f351f4cd6b65c38a3536548",
+        "scprisma": "230a437ae968321cef39e6fb8bcc34cd479032e434947165e2f4916b5c6cd336",
+        "scprisma300": "f58732f73bba22663800203a11d942a38db3a506b4a17768e374a7a991d45d00",
+        "scprisma_numpy": "4694081f14a135aa75a5ba6dd2652c646231174e35881495dfbe4123fc856815",
+        "velocycle": "4e709fc1a7a0a02922107e8ef5287150988f9494e6babba62f2a8ef71817d262"
+      },
+      "truth_sha": "9430f219fb0e47fdfbf20b8346c2bdf36df74aa84174a2a8fe8097063d930861"
+    },
+    "circle_small_19020": {
+      "cells": 600,
+      "genes": 150,
+      "inputs": "b4ca812b7cbc3a593272644a6a773c646fb0ca35f356518a926b87f8289d3c9c",
+      "outputs": {
+        "chunter": "ce2a1d16323ba719f900e4abf2984f3fd123ab8a3acc689095d2177f0ba2c2ce",
+        "chunter2": "e1031dbf9d9d3e89e35a22743f21fefeaf2f4b7cafe49ef288b3fc91bb4752b9",
+        "gene_robustnb": "b5c179c1b4f732345780de3176b531fbb86fbad9c21aa85b2e170f8c6673af2a",
+        "gene_robustnb_diff_binary_20_8_24": "f8238946d63e0f1eba7177f64196a7e52c689b8d6b6b3e48131518c013a203d6",
+        "gene_robustnb_mean_60_6": "6702d3ec3db8b48c4a3621f2893840b414ce0e6ec1857638408738a3035ea13a",
+        "gene_robustnb_normal_30_3": "4838cceea102703ad342d385d5131fd9899e29b475fa6bf1b298e1adf6f04dfb",
+        "gene_robustnb_normal_60_6": "8c05636b2aa8b402782b84ed4db1e127a5e4878efcbeb4b719821317de86a21a",
+        "pca": "14ef4ddf3189692ce0dd4d2a9a869954bd828bfb2908c9b53a44bce39daab93b",
+        "scprisma_numpy": "7f16ec9518cb33a12bed5c9dfc43cc0e59e792baf36d599381624aae1a18d0bb",
+        "velocycle": "8bdf3631dee9c04c98826fb7de59496a49f2c82a6788546be4b40d050aafa7bb"
+      },
+      "truth_sha": "4c506e3b8325f9c61974d0a6c41930aeaba6bc904c32dc4c97f4f0f05d6841f9"
+    },
+    "mixed_small_19001": {
+      "cells": 600,
+      "genes": 300,
+      "inputs": "e16547c96f6e408fcd4b4feb134dceeb0717aca5d782c874bd488c458950d792",
+      "outputs": {
+        "chunter": "a15aec955193c1b4057e380ec71d1dc4e72dfaa992cb9b601431d9e0aa4aa705",
+        "chunter2": "d113b1382891b80676cf8304a3cbec5b75b83241fa1e720d984f0065625406a0",
+        "gene_robustnb": "085bdc25a03702ac38ec0ba3eeffb8ca3a7612bce28d46afc6d5a46ac739928f",
+        "gene_robustnb_diff_binary_20_8_24": "57700cbf9f41ca65a437f616f840ec378be53b3a95038f2b82b81b3af32f0d8a",
+        "gene_robustnb_mean_60_6": "00cd5794c402510ea4404d50129bb44913e3ea6a3b159ac73de723e4123006b6",
+        "gene_robustnb_normal_30_3": "1f8cca7261428b96b77d0c45c0b4f5bd5409121f07edba0d4d8ddf565bf12692",
+        "gene_robustnb_normal_60_6": "80618b40385bece206e66588b45ff7760ed07f299278070632db5fa6d3d27ad2",
+        "pca": "530b9531c91b4161976ab1889423f8ccc37c10ef4a80c00c2fa3513b07573bb0",
+        "scprisma": "c31890083d5d3e905ab6a9ef4a38f17f61ad4125f0c1938693bf6ea3fe6640b4",
+        "scprisma300": "08e933e61286d80596fc4578cd6a6d83be39c36347477578700e0d2d00b8fc4d",
+        "scprisma_alpha": "f68b30fd910d328c9d0a5c973586055f19b77ed728e9a212e2229edbecc5f9bc",
+        "scprisma_numpy": "5b1859ad61d4ddebfdd94fdf594edd5fa2e0ac591a77cbdcfefbcd2d919fca08",
+        "velocycle": "aedc41e1681fcb70477a882b80071131b05afc1026c5feb51393372239d999d0"
+      },
+      "truth_sha": "33bca1c0faedfd9d88417dc991b7998260a74901dd1c140060b5168c3cb6371c"
+    },
+    "mixed_small_19002": {
+      "cells": 600,
+      "genes": 300,
+      "inputs": "89c4a50bf0cc0d1dbfd8df2f64db3902e8f7b15913f8fec91aacb529230372b7",
+      "outputs": {
+        "chunter": "405181966eda3d2aa776579741b7163c38eb81b5c6bf75f474b8cfac91437f5c",
+        "chunter2": "f4b36e5d5725aaccd68f9f8718f3880afcd034abad7223cb4a9997cec2edd153",
+        "gene_robustnb": "bb00c38c1e0983ffbaff12b7483d811d1d0a9977e8545c4d77cc51fee836ad19",
+        "gene_robustnb_diff_binary_20_8_24": "9fa16eced7c320dd5971d82287a8193da89223de130bdbd1d2c83c18c06bf81a",
+        "gene_robustnb_mean_60_6": "9f5748a18319095fdfbb44091177f83cf0ca1b15033d41b85c2f7636a8d9c785",
+        "gene_robustnb_normal_30_3": "db493d44964ede41f71c5d621f6d0ac40e1c4033c84205de896e0f4c47ee107d",
+        "gene_robustnb_normal_60_6": "cf9aefe55e388c8394231e0484ed6f2d3ba3649b92f9348ce328ba525079e67a",
+        "pca": "06ffa0d18b98aa0a68a9846d9eb52d7162c5c17783b21a2abc5834699c95476e",
+        "scprisma": "5a6a21efcb96c7090c330a2423d31def700f409246b1a4203565f176c40d90e0",
+        "scprisma300": "f8d4c4f81bbd2772b6c4a4f69c7638173d603551ae4ba6214cefcdcbd81bf739",
+        "scprisma_alpha": "c887f2ded33f3b823949913d24b048f769f7b12570efb124ee20606c0e024941",
+        "scprisma_numpy": "fe586a7f40c6c421407dfee24697a5c1036b828a0a83e12195d0c37ab7fe4a31",
+        "velocycle": "9a39497c6b480c46768644b4e7e127c8c8acb9f606a421b159aa1c4686eb9a24"
+      },
+      "truth_sha": "e46d63c7a0c3bc1398e5cc0a0848734cb675cb25cdee8edcb9765b16dee282c3"
+    },
+    "mixed_small_19003": {
+      "cells": 600,
+      "genes": 300,
+      "inputs": "46587c87b8c44bf107601b6dfdb38bb10e21c95899a2994868ed562c2442689d",
+      "outputs": {
+        "chunter": "8d67f3c2343b8542e43d5d56deea91804a7daec376c22d0bf70adadb3febf482",
+        "chunter2": "9d545910e7ddd0fdda6d881f9fce2ca330cf6b8b352088a4253105aafa6b1519",
+        "gene_robustnb": "f7d5e837392e7dec53d1fb334ab4f8dff66b5573e958e7f47ca3ee6cac3641be",
+        "gene_robustnb_diff_binary_20_8_24": "673965aa41a05c308f4dd8ff0815e11052d1a825a0986d998135805110db69d9",
+        "gene_robustnb_mean_60_6": "8570fda2f3686ff763e5097e94061597e0c92a04f86b669c80b7d029906e0fc8",
+        "gene_robustnb_normal_30_3": "2f9e466c6113fe31239e742f6aa53ff25cff0df5ae97c249bcd378ab3a872914",
+        "gene_robustnb_normal_60_6": "d3b7ea2ea717e714cfbf24f8e0d15c77209b5c9ea717998880c1304d83284b90",
+        "pca": "837a7dea17a6fd26c33539d8fd09e6443db33be198d18e597833f82993b13d48",
+        "scprisma": "178751af7112118d6a466435c37c7afaf3d86977976c2febe2601cdb2298c8ee",
+        "scprisma300": "b329185ebb33121172b6b9090bc673e82ee764b6ee92c47c6d4bae4804519139",
+        "scprisma_alpha": "697435c04def106094848849d77ef9f26be2d9942674e37e69d9132c723cab41",
+        "scprisma_numpy": "1ad412b6b66971ac567bd0870af0ac973b0a4d2b4c2ea87022ca01a4d6c81a35",
+        "velocycle": "42bc48f4366772ebc8b213a0bf522977c62b8b017e8e9ebdbab8003cd44e1362"
+      },
+      "truth_sha": "0e4cba45802cd1a01c693eb3609a304c06482779a86244e9650f98a12c9f2371"
+    },
+    "mixed_small_19004": {
+      "cells": 600,
+      "genes": 300,
+      "inputs": "1ee8f4a21d5cd00ad8b76f760c1e0efe49e58acf458b96e65f3e4424ae1e10b9",
+      "outputs": {
+        "chunter": "bd0c8eff5bf493ce5bef6ef20682815992bcba022c7a3401723ebb73c87ea437",
+        "chunter2": "422009c15feb12a09514dbbd6104f0c1c27f9c8cb00f7c1e205d386b9b7b7af0",
+        "gene_robustnb": "1b792283f420de5dfc906db70b4204a601abb4362fcc203b27db396d0a481952",
+        "gene_robustnb_diff_binary_20_8_24": "0b9c4dc9efecd906f21014c78c51d03ecd0135f5c276d36aed24492fa421014d",
+        "gene_robustnb_mean_60_6": "3787c2238ecb75e5b23e5b833f47c8ea376771d9535a5c21f0262aa4c03bd7e4",
+        "gene_robustnb_normal_30_3": "c4f02f069a189c9f4ced48b167b7ba367954c2ec1495fd7a29fe8391efda2a45",
+        "gene_robustnb_normal_60_6": "dfdd53dc45b9f83e74558ed3424c0b2358f746bf7126ae599ad215e29ac8d5c7",
+        "pca": "f71f2f57252b40bad56955f878b99a07a50e1503cc14a42ebfdc39f674f4d5e6",
+        "scprisma": "40329338cd2ae5d97208816107bd4f6b11604c405925f8113ec73666418301fc",
+        "scprisma300": "35ab53962358d52b5f587aad0cc0b221a43b8ef9e3609ff51b06060bb90ad153",
+        "scprisma_alpha": "f2e97303235b56e482f944328964b71ad1f83d50932dfbd25720e4d86497fbfd",
+        "scprisma_numpy": "f2ec3d455045a9f3ea2ab0645cbae470bc8bd5c7f1339016036b693a11acac64",
+        "velocycle": "09b3d1adad83be62376e0efe2495d32d036d4ca8c97fd949a8f871d5545e7d01"
+      },
+      "truth_sha": "6525a9a77cfe66f567abd0bde03bd1a9494b816ff2ec4bcee12ffa08fd70d9a3"
+    },
+    "mixed_small_19005": {
+      "cells": 600,
+      "genes": 300,
+      "inputs": "6b172ad95f7b314f7f5ef31b8f1fdc3e65d3ed8ab0d649f88a02795eeaa95f21",
+      "outputs": {
+        "chunter": "cc37ea23f0df40c23d3aca36de786b89c77131b8593a263d2b24495c84c311ea",
+        "chunter2": "ccbabb670b18a88d83369529630a6c1e124343c9069c6cca356c94312198f6a7",
+        "gene_robustnb": "e59ea8b90b532b38f6b098277a7be5550e3d64ed503f4efc613259793002f6ed",
+        "gene_robustnb_diff_binary_20_8_24": "11b5ef08c4b8cf661e1e38ae92c8e7af1b98e72dd1b0cf4d95bc6bb66bd1fb81",
+        "gene_robustnb_mean_60_6": "80eaa4e170f49007323cbacaf3d31c0d89d2bd93b65b2c66471b547e8effd333",
+        "gene_robustnb_normal_30_3": "7fd72ea45b4e6093adde7ae1cc1cbb377e3d4b8c28d07cb9f7b42078a6bdf686",
+        "gene_robustnb_normal_60_6": "3c84e79e8121f56b0ee0b7bdc6a1e5cdbfdb68a532f6228cb76afd26711c5f78",
+        "pca": "e0540024af27b92a183c14ba4c6d25e835fd48efe06241b7a3c465e353287763",
+        "scprisma": "f50df71528f67559ecf8ca14a2469437b72f271e35c197b4127d366fea416f31",
+        "scprisma300": "c8ced3b3c1643b4620adad8f8255650046edcadf295352a102455e1fc33bf735",
+        "scprisma_alpha": "3e178be19075b9a2ffe964a897950faae7b9b49228ce5fe9b1b37e5dafe5a3b9",
+        "scprisma_numpy": "7981acd3ef1b5f8f88ef741b2c62381d3b0af1e2ebd9615f73a23c47b2b79f61",
+        "velocycle": "02b2b560c85a057d1429b42d7d084e540c4f5312429a355a9b175e32e666d1f8"
+      },
+      "truth_sha": "8065653a39c312bcde40920104690c773e8883d57771dd4caf88d1961f0edbae"
+    },
+    "mixed_small_19006": {
+      "cells": 600,
+      "genes": 300,
+      "inputs": "a83bfb46b2a97706d47e34d5b69b5cfb037ca4581b130778c9774bc6ba52f428",
+      "outputs": {
+        "chunter": "db5abc47d8df253ab2ee085d84f0071f3a4bd94b4a31a08afd41f5a47813973f",
+        "chunter2": "d09511262a86a666f9fbe318474e26fe1d7fc2c9aac34e9f1132fed79cf1b0ce",
+        "gene_robustnb": "8a20b8cb685bc68c6cbabe05940b91f1486383a9796c2f6796ddf9c9857e601c",
+        "gene_robustnb_diff_binary_20_8_24": "bfe430d780a00641d091f16c7d73ca92da4e63ccf43b4d671e156cdf49907e3f",
+        "gene_robustnb_mean_60_6": "08f60fbbc5cd3ce9a4b5d7e2990cf184e1cec2f1d3551df23aaf3293a6ad7706",
+        "gene_robustnb_normal_30_3": "28ce242c405bdb0393f8012b5c1ce0512858be19c3667acb1bc0b73f6a013b3c",
+        "gene_robustnb_normal_60_6": "02bd621670a6a9b624cac8913e52cc0868c0600ab3a2f5c0dcba25abefd118d0",
+        "pca": "97b402a64b9aa6e0946a4d89a8b8b0d6acc0c9f9e4de99bcf6337f3f2df7c103",
+        "scprisma": "e34bc899f238ab26d219ad7e6565f2e826a75f37f84105e73362d2340850056a",
+        "scprisma300": "1e9850078151fbc5090d42c4d13ba47e6fcd4e936c96474f6d3f807cefc54d76",
+        "scprisma_alpha": "0572bd220a87a54c07af47642e56b9b8d3b0c3fa6a608719cfc5707dd37fbfe9",
+        "scprisma_numpy": "9eba79ac7143a0dc77ac62b250a7f79b6ba39caff70b060b6688e75b440c4d49",
+        "velocycle": "7406dfc19a6c0f6ee0ff9de07109387036a872eff0e1a991d4af7c950a55ac9a"
+      },
+      "truth_sha": "d626aa78339da031476395c9bac08ae7a540c14c17835261728384023334f86e"
+    },
+    "mixed_small_19007": {
+      "cells": 600,
+      "genes": 300,
+      "inputs": "5b436a6b3b5fd8ff2e8add36971cae85dc85307b1537c7ff2147221353e6d7ee",
+      "outputs": {
+        "chunter": "8891242cd0ffabdaba3e5b1d76574be5f60ebf6c7eb771df0bdfeca017403dab",
+        "chunter2": "1972605eb6f77e66c46c11a28fee78e3d15a61e474cc3e5eaaba8529e4d4c49f",
+        "gene_robustnb": "db1715ab82d1d572e9d4083c3eeb2f108ccf90d696e354643e94a2bd381826ae",
+        "gene_robustnb_diff_binary_20_8_24": "087e59b418950d7c648820d2fc909415fba720789665858be4ae85d01f753c93",
+        "gene_robustnb_mean_60_6": "77d0c335710326cd3724fbac1fa43930f660bd08e747d6a05e95b7c5d0bc6c9a",
+        "gene_robustnb_normal_30_3": "e208c87d3e3d823b0c11eacd8b4ac43c7925ecd1581061a2f2551d4b7efadebb",
+        "gene_robustnb_normal_60_6": "586393fa86c83b108679650ade415a9a6a08cf5fbd442a2c95d70150a0bfa67c",
+        "pca": "f53cd4bd43d8e5fe5334a026333e361e281c0a0462a1709ccae839e57610e1fc",
+        "scprisma": "7e0a291ea3860f402f6e8245124e91717872372452b1836151b56010b04f4642",
+        "scprisma300": "1d1c8c248dac7db71417d9eaa66ffcdf8e1b31bed504f04701b198832f71efe2",
+        "scprisma_alpha": "550be703dae4603be76c3c04c863c2d3c7b988c758d833f177b5f0dd72f27bb2",
+        "scprisma_numpy": "a2f399142cc947832bbe3b58379d6b9b839980ec91d3b02764e34ae241766e2a",
+        "velocycle": "887abc11e11794c1a10c1ce72614c5598c4e11873a79384006c675178eb8aa02"
+      },
+      "truth_sha": "aed3cceca71d46e550f81694488595728125abd41c42eafc8829f47a35a3773d"
+    },
+    "mixed_small_19008": {
+      "cells": 600,
+      "genes": 300,
+      "inputs": "078d85bac755f906afe278fd835cd975579fd67464781ade376cbe71b2551aef",
+      "outputs": {
+        "chunter": "7b31aa1becb0f9bb831b2f14690676fb696b065bec6c9ad14fe7ed2d5d32c732",
+        "chunter2": "b6098244ddb95bd1a5dae1664bcff05d743b6479197403ddf7b18edb711e2ae6",
+        "gene_robustnb": "3bfb4b77977327a5e89a3a04275fbb6d70b661a73ece2fbe51b6e7ebf28a4da7",
+        "gene_robustnb_diff_binary_20_8_24": "fdf7b00fc6bee6a28ce4699579915f1fc7e2e34d9621ea790cef816966ff94d9",
+        "gene_robustnb_mean_60_6": "2fff84d5009da51f241856c537cdd22b235e38550c9542c2ac85ef4201a10f9d",
+        "gene_robustnb_normal_30_3": "1dd80c37ec6d3d63182b689bb3a045314b322564ff40516b4e8e5dacd909d672",
+        "gene_robustnb_normal_60_6": "5c1899e6556398f621f9f493966aa2f56789b0716e4aed466dae3d57c75fd9e8",
+        "pca": "9a22d6b9bd582f6c354dd9a30d90ddaf942d8fd2d2529c0be2b44e0d5ba14d68",
+        "scprisma": "11fa8748fa57ba3f8028d524fa8b6e5feab82b639778121c87d3741e96d87946",
+        "scprisma300": "bc764e6f59236961a484e2ef6c5725131cc16667f0149c64bb50f3fa6d220821",
+        "scprisma_alpha": "b724208d7e079abe9512b0062288f6191715a5575153a5eeff6813f26ede3b54",
+        "scprisma_numpy": "dd9a86f1e14be0102c868985e414ab890e379a456f7584ba9363865b8656022b",
+        "velocycle": "e40170a420788301f2440d91fb3fe28eaf87ffffd8c26ef38a0abf2094aaf178"
+      },
+      "truth_sha": "f4098462aaf85ecfaddeea866b080cdd2f06b3a73766ede96709acb7cd2e751d"
+    },
+    "mixed_small_19009": {
+      "cells": 600,
+      "genes": 300,
+      "inputs": "6162f83479747ba05c3a807dd60016e40f761417123c4aff4583ff7c9cf8e3c9",
+      "outputs": {
+        "chunter": "5e41d39c36112e4204d9d63a815512be25c127500282d3ab6a1d39fc23b04e7d",
+        "chunter2": "8470d368550af345a8076cc13bf55620ff0162b56481f85605a6adba65378182",
+        "gene_robustnb": "34d8c18a588926c5ec89c87ece1a85eadf8b7e528a05e74c07cf3f48b85dd9b5",
+        "gene_robustnb_diff_binary_20_8_24": "56844fd020b1e653dac207052670b3e3c737546e5b4e28e3c8db3c078f6ecb63",
+        "gene_robustnb_mean_60_6": "8ad20e29ece0ccf35ff266ca3fa8889b8e60a8679c0b3db3d726173162097c7b",
+        "gene_robustnb_normal_30_3": "d608f053f3f9f31211ef56007561000e32e5cd0b064f1dd3f488a80a41ec1633",
+        "gene_robustnb_normal_60_6": "30ea05715b5a549d9a6b8def0a75eb34c10a5cf953a2f6eab488988fe9fd6c37",
+        "pca": "72224548f2d9f4743ac5210c31795bb0d5b33c3ab6ccb79522e03754b852f128",
+        "scprisma": "7fb615012febcb79ca6a92a1d531367b69b1e58d59614ff0cf13977c56f5b76e",
+        "scprisma300": "79183ea023a49309d623460a07bebd49e54cd00728e5b6acd659f41aeaa15706",
+        "scprisma_alpha": "de40b297e75df9e8de16e664c61573dc645ac02cdf2a7cc2b77bf7b334651c25",
+        "scprisma_numpy": "5df21c205a15c96e5694b5bc1715a5df1fd9f5036a0abc7ec35a27620a2ed066",
+        "velocycle": "9aab36e264cb8dd9990b5c1c348d1cb0e99595cc74617e2170b52b6762157339"
+      },
+      "truth_sha": "01d203d1f38e3b51b3d201f3e3233291a3a9973c430334fd8311d882c275d8bd"
+    },
+    "mixed_small_19010": {
+      "cells": 600,
+      "genes": 300,
+      "inputs": "2d895fea5894439a6e06335f229c7ab85d54551767d49c2ad4486e60758e118c",
+      "outputs": {
+        "chunter": "18f268a73477d68ec8479eeb21bf587c2a6064bc4571b81921b8754eeddcae9c",
+        "chunter2": "d5e631fb8c1caebc3502fce154b196d719e86d034940790f8132d791295fa8bd",
+        "gene_robustnb": "5d1e678fa3f08cdb51cb957782495114cf67cf5e568a66d5e37cf09d53bfbe30",
+        "gene_robustnb_diff_binary_20_8_24": "ac3faa26a4f3fcb127e8362d25d25a973dce230402cd27abdaf50bd56e9d47eb",
+        "gene_robustnb_mean_60_6": "e9296b143e71e2ba25c48bfd6465d60a4e47094ca7e4fc3c51aa6ca7eb1608f5",
+        "gene_robustnb_normal_30_3": "d74979b6e134c7b5f960c62a185c48911914bdd61628d26902f5c0451a4f93d3",
+        "gene_robustnb_normal_60_6": "4353d520c0d611d697761c7cad975077cc33a427ed79af1774d13551befc8237",
+        "pca": "5ecee351217cc5b83fd59bf245dbfe317714c9f68bb5054d990405c477de0202",
+        "scprisma": "d58537791ed12d33a216489efa837102bedeab93608634a6c9a7432702f912d6",
+        "scprisma300": "90c21a5fed6ea31e806577e6ec45d6e18c27543e7ffe8d7795fe77bdf12a4868",
+        "scprisma_alpha": "c99936f27841b6c3386e7c94f61ebef1fac5f35fad318dc2c9dd258aeee9c035",
+        "scprisma_numpy": "84b6f78fd03d12c9c3fe5e22bb34faab3b5252d0e75c82c706e81e78d19a96d8",
+        "velocycle": "286afdd9838d044ed7f487c1853dea67a19ca13173c7961280e965d6cf71618b"
+      },
+      "truth_sha": "2b8513eb4789aa9f32928901e3e958c1855155a0b22e89c2e22d1152eb7d8073"
+    },
+    "mixed_small_19011": {
+      "cells": 600,
+      "genes": 300,
+      "inputs": "e8b99c43ea35d8644c1dda88963d43f37b2dac159f6ccde86a34009d9f9d5923",
+      "outputs": {
+        "chunter": "f90a7e53828d001e5ff9cf139a3850bad5890ea6890b9a9294ad85199d326215",
+        "chunter2": "85102089f6b34eae619b98cde8290b59bc15f1c3441652f2cd719b218deb2a15",
+        "gene_robustnb": "fc503c6a9afb072e1e18a633f93e452a7e87b20772d2433481a2f12e553e96b0",
+        "gene_robustnb_diff_binary_20_8_24": "5a8e2b48cfddcdabfb6ecc082213f5e3c1cc58eb435714143e434e0e96a3caef",
+        "gene_robustnb_mean_60_6": "ae7e8fd51371b826e6b88077059fa0cff2d43a0d716e4c4bd7fcf74d7b7afeac",
+        "gene_robustnb_normal_30_3": "3bb59f28f4120148cc94d76c30e8a2996ce73d47f76a3350758f1eaab4caea5e",
+        "gene_robustnb_normal_60_6": "979e13bfc2c1b482bc4c170a5ab9451cbd0fe582c30aedbd5acb3132406e611e",
+        "pca": "b4d939751325db585578695229e175c410c9f245096650dc34ab9438bbd4fdb1",
+        "scprisma": "13b97c388b9866669cf6fb889b3ecdfa45367e93f71ce3c0346b47d2e50014bd",
+        "scprisma300": "fe1cfab8dd99d6b0caa62e06dc7aea68070c26139cf3889f844a56e2b7885e51",
+        "scprisma_alpha": "422481c54576b25b0da52ae0432a4b11136c1aa124ef7de46a8a88c395a4f0bc",
+        "scprisma_numpy": "11bd4a2caa4589a0c4fc07cd19c79ff05875af95df14f992974476d16cc435c5",
+        "velocycle": "f806bd65d01a9e91a8132ecc7fad5950b3c5e7c2caccd46f9a211c402e479b44"
+      },
+      "truth_sha": "8f78c85014314f03af7a875e9dd56ea8e5e5948a401a524f11e1797a97db2e5e"
+    },
+    "mixed_small_19012": {
+      "cells": 600,
+      "genes": 300,
+      "inputs": "8397d3072687c3a66aca8b0dead512a065da890fc87d554d75551b28d21bb47a",
+      "outputs": {
+        "chunter": "cb71e84c7315a12bfc40f618e3781802dc2a019851b60b5ad1bb965efdec091a",
+        "chunter2": "c70b40e56d81cfcfed649ef4eb252e9d01e631174c1d26d5d516e83bcd6b8204",
+        "gene_robustnb": "b17664e21d7146555a72a19be6557a118c7d3eb024df686f089267cc63f8039e",
+        "gene_robustnb_diff_binary_20_8_24": "a4550de49ad9255da3411cdbf741792a3205cc75a8e82ba648cf91c3b45428f6",
+        "gene_robustnb_mean_60_6": "b5fd09bb489b0dcd41ac1ef973171a0fdb90bed754bab66c0391721b195fb18b",
+        "gene_robustnb_normal_30_3": "dbe81ad6e35e9dca17b513754b9382276933e594e18d64d1716a480acee4d630",
+        "gene_robustnb_normal_60_6": "2773b501c8eba639c4d7735e9bee32962a6c6ebebc34bc79532ddcd39e4e2eb8",
+        "pca": "5e67086b57bc70b7063cd967025f5079c5b2648366268ba1006f2559157225a1",
+        "scprisma": "f19d1446b4fe3c461204a8c09c8d6d42e271194b10bb85ec007ff32fa9a09160",
+        "scprisma300": "4d49d7daef0b4b525ec1f2fb781e63f6f57ec3ef43d9cc06a0cdf2cbce17d990",
+        "scprisma_alpha": "640c51989c33692b75c0e23e93181f4d8860166eb9b8f6c93452a9f4a060c433",
+        "scprisma_numpy": "f247ce9e6ee66b6777f8fca343d2711353ea3a7da5763231c0ff0450378d24ff",
+        "velocycle": "607a547b4af0744a120a8faddc58f34116020b69a586dee0fa0e6e074619436d"
+      },
+      "truth_sha": "ed96f1149d8c52febe02dbf2969258ba0b11023f9a89376fbf1b0b7764bc7727"
+    },
+    "mixed_small_19013": {
+      "cells": 600,
+      "genes": 300,
+      "inputs": "3b28809eaccaf45065ec703775244e90b3ab44ffc77338470d7a9711de627880",
+      "outputs": {
+        "chunter": "0cbc42c4293dc5619c659b66398f9c7ce48917dcfdc5f374d9f7cd91b7446542",
+        "chunter2": "5122ca4f2c9458d0b624bea61aab019e3f4dd7bc401d0b5e0bbd208ff4476e94",
+        "gene_robustnb": "cdb98d77d80e202d8e11454bcd805ea335a07a0d7f99d1d0fa61825768665a1d",
+        "gene_robustnb_diff_binary_20_8_24": "d8c87d27cd0f8c3313368e835ab3b2c8b9232e47c0391099d79b4ba52d5917e4",
+        "gene_robustnb_mean_60_6": "463cd10ff162f6fc0477c655e7c67830188c3dd049bac094abfbf40fa70773fe",
+        "gene_robustnb_normal_30_3": "65f7c87fe63004caa09522b616d10f3a694572c780f5eadd42aa44a7183091b8",
+        "gene_robustnb_normal_60_6": "c361bf288aaa0820e25f94da47d592baf2686c0e5e81408b17cdf7d0cdfc8a92",
+        "pca": "35fbe371e933155a53d2a8cf13527d86d279c1c8a040b4d4076d024569d7e335",
+        "scprisma": "31a6343d7e0f7250b63a118c5c352fcc46ab97457b9eb4c7181589eb3b38d182",
+        "scprisma300": "bb08b3287ebbc3c7075e306eb8bd75fd4c0347e3929fd0c6f6211a65c992e06e",
+        "scprisma_numpy": "b9c6b950467530a3028fbcefe8b3f6f9a4bda1ea798c92505899e2eb81bbd766",
+        "velocycle": "b58a12501f991a50c3440c94da67ef976b1d7c17a1c0f8ab3f9c1f19593f58b7"
+      },
+      "truth_sha": "f58b2afa9fe36dfd77f77a82daee39530f0a907a4f29c71def50a039cd3e0114"
+    },
+    "mixed_small_19014": {
+      "cells": 600,
+      "genes": 300,
+      "inputs": "79fa692b243aa8e2f9ff29dfb9753a2ca068444f7771443742c05a9b9b008002",
+      "outputs": {
+        "chunter": "e1acb1e6d1cb4858b5ff0fe7e07133868f5ab399f3116466cc1364045c65a385",
+        "chunter2": "1d67def875e451066f501b2089f5c3c4d28f042934a332fc53da7a0697fc1c6e",
+        "gene_robustnb": "38968d3833e8b008b00d1a4e40d4b2d457836e7fa08a4276c35e6e86e6ca2d48",
+        "gene_robustnb_diff_binary_20_8_24": "4b53a08d30b9e688cc8085976da28be1ef0e729825f7bbf8203e26f8b66ec54c",
+        "gene_robustnb_mean_60_6": "5863a7a5a74a34867ddf6377fb55ca223a690911d9dedb0f7ec4a2dcd172e19e",
+        "gene_robustnb_normal_30_3": "01cda54663d3f6c636a41af71c811527d8ecb0b4bad48a3145f9104d22528173",
+        "gene_robustnb_normal_60_6": "5d74cc65691fd6019b3229643627bb79458abd0865bc8b6b1f94d49fe1e5a11f",
+        "pca": "68fab7cde4cb328f07bbd2f7bd08567c47965930ff88c0f70726258264fd8bd8",
+        "scprisma": "00aaf3abb034113c34d9f87db549dc3ec2292ba1739a65edcd20ece34e8be00f",
+        "scprisma300": "bdbbd46f92d94bacda4f5553e4659942f297aa6c2ea3d0874e16975f4e02b282",
+        "scprisma_numpy": "e7309e812220b52f8dc2a3b3b10117bdbf0df575437e8f8a3cf0ecbb4b449e67",
+        "velocycle": "c19b7ed05fa9722f81b8ca803a99c9ee9b729738f436ec3758bedc3fd341f51b"
+      },
+      "truth_sha": "0ab2f1dc82557ad9402dd71eabedb87b1befc8214ab9d38c3c49cbc8254093ab"
+    },
+    "mixed_small_19015": {
+      "cells": 600,
+      "genes": 300,
+      "inputs": "bd5db593f45fc6f99472240755b717ff76ddd762fe476931ced97dd78a60055d",
+      "outputs": {
+        "chunter": "ee9b764b226964b288b241d2dbc36a74b4303ea2bb7e592b9a15f0cec3040724",
+        "chunter2": "4a4120bec35ee2fc8c6e549bc0d05883004476777fa49f0be52ceb2590dde70d",
+        "gene_robustnb": "fa50ca96b64b19a7c56757d955798784fb10ef508d2d3ad950a5ad860e758955",
+        "gene_robustnb_diff_binary_20_8_24": "a29148dd651e101aa81fa6e346403f5a279f5b2b10cccf152fcd32887604ca24",
+        "gene_robustnb_mean_60_6": "2fecc95ad261772297b966eb8d16bd66f622eb434c95e8126dbcf042a0251a1c",
+        "gene_robustnb_normal_30_3": "03cf0fef67494827c28f74f1ecb3ae05d882ed7f76e5c1fc8f2c6a53a49ae8cf",
+        "gene_robustnb_normal_60_6": "28f9d821935b426945928c9c60b66da8ab6d316677270410831996684aa11cba",
+        "pca": "54e5b6ecc66c431ee3557ffa604d0f2fe3555d4cb2288997e33a7012805cc97e",
+        "scprisma": "a240efcecfb208314b381fa7c6a60b13823d7b9c5ca30ee86d1ab7516a8da1e8",
+        "scprisma300": "baf45d6ebb22054ba4dc3a0129cfe30348a49711977c83167b330ceaeeee3294",
+        "scprisma_numpy": "684edfce1b964afa03b327676cfcc3eb92b521e27d8bea7f91ebae2a0ba85bda",
+        "velocycle": "da086eb9b4a8b83c6e00a2952111c2dfbeaf5240b9e42c7e91aa62a9a7a638b8"
+      },
+      "truth_sha": "7657283bc13cf15cc66d4dc24ef4a49b69365e62dd94572ba657102ddf44a719"
+    },
+    "mixed_small_19016": {
+      "cells": 600,
+      "genes": 300,
+      "inputs": "5c26416faa651aac1c1fc23dc34e4387dd9a496b9e14316fa4fd1eb51ea62544",
+      "outputs": {
+        "chunter": "1156311ef99ab0739251f46158beefbb5b018f4cbb474aa1bff4702e1a50a9cd",
+        "chunter2": "b82ca315a0e66366806009e053302631bae9d152c7a5a53806d19bcae3e72d11",
+        "gene_robustnb": "20c815e8365cd183294ec1b8b9ae1b863a9345e519e865d9e31ae24155f4da05",
+        "gene_robustnb_diff_binary_20_8_24": "9873533270b8424071df6a946241298d3b94fc3385688f011c05f6a88b6d38a8",
+        "gene_robustnb_mean_60_6": "f30412ee4a0f1f85a67a3a541330966c23a152805b7ca3e9ac4d79b1c2b60830",
+        "gene_robustnb_normal_30_3": "dc74b7faebe2b219402915563417c24ee53572137168dfb4b908baa0bdce7c46",
+        "gene_robustnb_normal_60_6": "8ba247b800fba9aea839780ee5383dc2ce80f223d51e72053be04654fb4b106f",
+        "pca": "c7c86406d596c4eaa944a8ce1a4a591139918a48a7109658e530c8c9e61ddf90",
+        "scprisma": "5b34dc21693a23d3869c5a11483f48eee870594b98fc1de0c5f13a0b0396dad4",
+        "scprisma300": "a63d0f194be285c7beeb52708a68431ef915ee6a239a30003aa77b65b29cc047",
+        "scprisma_numpy": "7c8d95548992b67c58dfcab595147975cc605d9421e2dbb76f9f83ac6499ef5d",
+        "velocycle": "2d40fd4084e6e87de98e67275f67812e4895343d1fe9b5fb4d6b3423148229e9"
+      },
+      "truth_sha": "60a2255dc4d33f2568ce2071d59358d4a190f6dfcf07bbb10e29e071a87f390d"
+    },
+    "mixed_small_19017": {
+      "cells": 600,
+      "genes": 300,
+      "inputs": "3155a22e1113558c51d86691cc0f88d9d0d7ee2dd0c250a76e14f8c6291ab4ea",
+      "outputs": {
+        "chunter": "b7e81f1cf0bf01e1044dbee3a11870558fbd85d3f5389609f306705b13e31f29",
+        "chunter2": "6446bfc1b14a08a5dc5cfbabc4bcb69cf645618346c8e7ac69d1586ac1e5c29d",
+        "gene_robustnb": "cc57306a812f4a986cec4d94365e1ba1c3b8e0c74c7a48a497863fa9d00146b6",
+        "gene_robustnb_diff_binary_20_8_24": "d28159488a655c7f513b8c0afc74f9d3fd2415d23db475c5edffb3285cd2754d",
+        "gene_robustnb_mean_60_6": "b282c986dc811c9137945901444be33ef577ca7bf48853a4c23c840b15487da6",
+        "gene_robustnb_normal_30_3": "0ba2d2d13f7cfa80daf96c933d8a92fbf55a537cfc7e7d084b2748c4d6b07c76",
+        "gene_robustnb_normal_60_6": "d8bbb73bcf060c72002c83d27f9a8c46cdceeddf5dad5c82afc05f7c471585ce",
+        "pca": "8ee38c72df54b375655fd0efb4aa2823c8cc831cebd7172d680b874e2fce479a",
+        "scprisma": "fe1b86c3e95574762c041c844162b94a0a6161c74c357c848d2cae32696b8980",
+        "scprisma300": "663d2266c2b12bfb789df9e2937b0992cf2e5448d2322f3893bc653317f00b2d",
+        "scprisma_numpy": "01b67875774a16ec0f2551d1235ccda0a1ef922fde5f3a4a64e0048c41f47a1a",
+        "velocycle": "b8217e12b21254d8d169b07019dcea777f933d561d237a2b48647b041b990a70"
+      },
+      "truth_sha": "6e48b3db08d80bfb06e2a62d091422cce865dd9750ba76fd62a786edb1893985"
+    },
+    "mixed_small_19018": {
+      "cells": 600,
+      "genes": 300,
+      "inputs": "a83af531efecdbe990dfe1bbc882c453748c40f5929a55c777312f378e47ce43",
+      "outputs": {
+        "chunter": "f7e5da58497bb75a2a9ac8ddd32c74515b674ae7e1bf6bbab6f42b30411b5d67",
+        "chunter2": "5dfc6674bbe1095eb7f130434a4453e50212da5e6c10d0baedd2de825d9096a7",
+        "gene_robustnb": "9c2acacbd4846238ad925aaa5935993c4b7ff5eb25b9ad5486881214200d22b0",
+        "gene_robustnb_diff_binary_20_8_24": "73b5511420d92a703e45b3b367a31a20df40b8d0d9141062027f4f6bab0ce3a8",
+        "gene_robustnb_mean_60_6": "84b8e489eb2b868dc08c6299a147da8f699f487b9722254eb7ce8a8d068f03c4",
+        "gene_robustnb_normal_30_3": "3407491e7952189458cc303ec28af7448d54ce7e1a1b0deedeb4c29a46232bd5",
+        "gene_robustnb_normal_60_6": "5cab3a02fb9416d18da7ad0b3276ddd15ad0be7fb4a49521795ec69184b87639",
+        "pca": "4d60454602e04975b870737e709c3116e0c1f020dd019853fd0d2e5b2eefdb87",
+        "scprisma": "f138c280c4b7a34f7ca1bceb38816bd91cd5bfb22e85c45079487c6627a4180f",
+        "scprisma300": "323e6c2fa6c80756b25b3b334cfb47edd070e3e77d28054438ac8051fa3d96f1",
+        "scprisma_alpha": "fa8ba31bf268b35f56f89a2440c2e2cea96d210831b4941f33bf989225491a24",
+        "scprisma_numpy": "07bad350932fa130105501574ca50972002411e2dd55ed119f9f1a58b33699d7",
+        "velocycle": "52b1b29259b43ea0dff9cbc0b74e14d640c0ce1bf04b4988baa41760d03baac2"
+      },
+      "truth_sha": "1383e0ac3c7303867257552a2c6d71eb4742699678650469796b9d47ce377810"
+    },
+    "mixed_small_19019": {
+      "cells": 600,
+      "genes": 300,
+      "inputs": "e7f3d9b61a01d3326b9f66c5db0a72a3f0d69243b085821044b194447b5e95a4",
+      "outputs": {
+        "chunter": "84868235ee811cfbd272e083193d1d7b5885e558e95bd3d498afa671688a78ed",
+        "chunter2": "d3cd3e736e2fcb02a9a48d36c9f30132c87cd6dc44ef9359b9d19234ad8b5a01",
+        "gene_robustnb": "2a1d030e432ea58e858219618a9225b8d0624a10bfa58fe377464d21d78e6600",
+        "gene_robustnb_diff_binary_20_8_24": "272578edcd416a55a177b3527176a5d2a37a63e09e561d703cfebe8f13277e66",
+        "gene_robustnb_mean_60_6": "da6ce8daacfe7124d014bbd670581c571e00d7ba1c1d3dab9e6d498cdadbc65b",
+        "gene_robustnb_normal_30_3": "b4c4b58ae323823bec223bb5f2aa69175c0b9b52bf7ac2c4d22949411de5dcc7",
+        "gene_robustnb_normal_60_6": "aebd1887cb8975461fe5458fde92c94c394bfaba89ed6f6661b12fbd3bb54e24",
+        "pca": "d01085371f7d64ca6b5223ccfe9382ecec08ef4c90af834e95dee34507d24b5b",
+        "scprisma": "f81800191e6fff7953b1257733620444e4f34545004cab9cecd4f564b41395d4",
+        "scprisma300": "09f9cd3802336057976c7d3aeda8bdd573c010d3154616058dee719e4de15437",
+        "scprisma_numpy": "4713d1462499fdca739663e948411cbc97ce97365b7cd287da17e6451c5edd15",
+        "velocycle": "337cc967e642e13d464c4dcb61c95fe86b2f1416fc4683b6a501b1b2f62eaed2"
+      },
+      "truth_sha": "4ba51075041765d54aa83fbed9a490fbd46adafde548989ee99bd17b9c874787"
+    },
+    "mixed_small_19020": {
+      "cells": 600,
+      "genes": 300,
+      "inputs": "a44ea1c21340c86bab546194a47be89cbf736b2219ee32a546bb98fce3064ecb",
+      "outputs": {
+        "chunter": "56b2281ce72611547e22d88ec3a8fe8ad460d7fec67347faa32e9cc3213d0b76",
+        "chunter2": "7a6ec591b591fd75f56caf3b41d9cedc3a98d2bfb4957168b07e92017aaa7362",
+        "gene_robustnb": "7208ea216b092201e4043fc6d19230895fcd5f0a63be16a136f93f8477852f01",
+        "gene_robustnb_diff_binary_20_8_24": "9c9f75eab35bb075fc846ccae4e8058537119a633f00ffa97a4473f6d85ff4bf",
+        "gene_robustnb_mean_60_6": "f96f6e8fa209df5e94f0f4008a30190391ce7b576aabe583bd9a9e473506ecee",
+        "gene_robustnb_normal_30_3": "f2020385b213ebcbfb20e69a431f5e23fe4a7e5785fc2d5197ccafe463199897",
+        "gene_robustnb_normal_60_6": "43fb814ead8b2e357213c8a61165fe179d1e1b7e3748c69d71b13963fdcf1a64",
+        "pca": "99e4bc7283b323bf96af01383fc475337d21fdbf39b168a2bed0d63319ba7626",
+        "scprisma_numpy": "781fdbd418e3d0ab274ef1d6822a422529e72cb114863a6d7a5586e78f8fef0f",
+        "velocycle": "04d06e30d166c8dcc951daa7efd526b9f397d6e2152152015d379752f4f9d422"
+      },
+      "truth_sha": "cc7ee4c7f31da84557c1a9739acefb9ce17a160a8716020c537e24dd8445ecee"
+    }
+  }
+}
