@@ -32,10 +32,17 @@ def library():
     return obj
 
 
-def intervals(distance, *, representative=False):
+def intervals(distance, *, representative=False, max_cells=3000):
+    """Keep the 3,000-cell pilot limit by default. The native solver supports up to 10,000."""
     n = len(distance)
     d = np.ascontiguousarray(distance, dtype=np.float32)
-    if d.shape != (n, n) or not (3 <= n <= 3000) or not np.isfinite(d).all() or d.min() < 0 or np.any(d.diagonal()):
+    if (
+        d.shape != (n, n)
+        or not (3 <= n <= max_cells <= 10000)
+        or not np.isfinite(d).all()
+        or d.min() < 0
+        or np.any(d.diagonal())
+    ):
         raise ValueError("Invalid precomputed dissimilarity")
     if not np.array_equal(d, d.T):
         raise ValueError("Expected symmetric distances")

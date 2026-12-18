@@ -6,6 +6,8 @@
 
 ![Cell-cycle markers in three early-window samples before and after smoothing](original.png)
 
+[Follow-up using early-regeneration HVGs and all 6,065 cells](early-hvg/README.md)
+
 ## Samples and measurements
 
 We reused the [androgen pilot](../androgen-pilot/README.md) whole-transcriptome depth adjustment, pooled luminal cells and three 1,100-cell draws. Each draw has 50 cells per library in 11 stages with two libraries per stage. The early window follows notebook cell 21 in Karthaus cell-cycle analysis and retains castration day 28 and regeneration days 1, 2, 3 and 7 (500 cells). The archived filtered object contains only the first four stages. We also examined those four stages (400 cells) without reproducing its density trimming. The equal-size all-stage control retains 22 or 23 cells in each of the 22 libraries (500 total), with 226–228 cells in common with the corresponding early sample.
