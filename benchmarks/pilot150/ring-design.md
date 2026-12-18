@@ -1,0 +1,11 @@
+# Ring detection on the original 600-cell panels
+
+Frozen on 18 December 2026 after checking the previously reported counts and exploring the larger nested panels. This is a paired reanalysis. The 600 cells are a subset of previously used 3,000-cell draws.
+
+Reuse the original 20 draws in each of four conditions, all 600 cells, the same S-only counts, the same seed per draw, the same 99 column-wise permutations and the same diameter-normalized ring statistic. The candidate fits use exactly the same raw shuffled matrices as the reference. Every permutation starts with raw counts. Repeat the complete preprocessing including fitting PCA, estimating dispersions and building the graph or moving points. The one-sided Monte Carlo p-value is (1 + number of shuffled scores at least the observed score) / 100, with nominal significance defined by p ≤ 0.05 per simulated dataset. Keep each method separate. Do not select the smallest p-value from several fits.
+
+- The 600-cell reference figures come from the archived test. Recompute the corresponding scores as a reproduction check.
+- The candidate recipes keep the same proportion of other cells in each neighbourhood as in the 3,000-cell study. For the primary local PCA recipe use 30 neighbours for three half steps. For the diffusion candidate use 20 neighbours, 8 steps and 24 nonconstant eigenvectors. Include the stronger 60-neighbour, six-step variant separately. In each case start with the same adjusted count residuals.
+- Store the two-dimensional birth and death coordinates of all observed and shuffled H1 features. Match Ripser's single-precision distance input, coefficients modulo three and Euclidean geometry. Check the H1 computation against the original Ripser implementation.
+
+The null is exchangeability of cells within each gene independently. A rejection is evidence for a higher ring statistic than expected under that destruction of cross-gene dependence. It is not a universal test against every non-circular process. The open trajectory is an empirical specificity check. A 300-gene mixed panel has its own matched 300-gene shuffle distribution. The separate 3,000-cell experiment uses independent calibration and test samples.

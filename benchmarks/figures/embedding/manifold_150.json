@@ -1,0 +1,43 @@
+{
+  "cells": 3000,
+  "draw": 19001,
+  "filtration": "Euclidean Vietoris-Rips, F3",
+  "genes": 150,
+  "input_sha256": "4c507d05fefa7fca9a163aeb90af26bd3f91572ca61c5d1f1393b83c91dc0a76",
+  "kernel": "Gaussian with sigma equal to distance to neighbor k, self excluded",
+  "layer": "S",
+  "median_displacement": 0.10954356061954619,
+  "neighbors": 55,
+  "output_sha256": "a01df4dc1a70d9436f873c04da81369a5185c487589a953b7ede161ed0ed6b87",
+  "passes": 1,
+  "results": {
+    "after": {
+      "arc90_deg": 21.44369562788645,
+      "birth": 0.8176000118255615,
+      "death": 1.4865189790725708,
+      "diameter": 13.959952658744365,
+      "h1_features": 1563,
+      "native": 0.048938060354902606,
+      "rank": 0.6126747307926572,
+      "second": 0.6368347406387329,
+      "top": 0.6689189672470093,
+      "top_over_diameter": 0.04791699396115112,
+      "top_over_second": 1.0503807731596058
+    },
+    "before": {
+      "arc90_deg": 8.468604973164146,
+      "birth": 1.0907045602798462,
+      "death": 1.7773855924606323,
+      "diameter": 16.96306460079356,
+      "h1_features": 1622,
+      "native": 0.019770769043143958,
+      "rank": 0.486754225035345,
+      "second": 0.6223081946372986,
+      "top": 0.6866810321807861,
+      "top_over_diameter": 0.04048095366851707,
+      "top_over_second": 1.1034420534683882
+    }
+  },
+  "step": 0.5,
+  "tangent_dimension": 1
+}

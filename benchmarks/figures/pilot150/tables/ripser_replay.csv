@@ -1,0 +1,11 @@
+seed,panel,method,diagrams_matched,p
+22001,mixed,base,100,0.13
+22001,mixed,gene_robustnb_normal_60_6,100,0.31
+22001,mixed,gene_robustnb,100,0.39
+22001,mixed,gene_robustnb_mean_60_6,100,0.02
+22001,mixed,gene_robustnb_diff_binary_20_8_24,100,0.66
+22001,gradient_noise,base,100,0.9
+22001,gradient_noise,gene_robustnb_normal_60_6,100,0.02
+22001,gradient_noise,gene_robustnb,100,0.49
+22001,gradient_noise,gene_robustnb_mean_60_6,100,0.74
+22001,gradient_noise,gene_robustnb_diff_binary_20_8_24,100,0.33

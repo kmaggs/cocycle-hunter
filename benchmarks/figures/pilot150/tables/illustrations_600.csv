@@ -1,0 +1,5 @@
+panel,criterion,seed,native
+cycle,typical,22019,0.8686094305039728
+cycle,weakest,22070,0.7263091236559968
+mixed,typical,22039,0.8515185775272204
+mixed,weakest,22091,0.17391784092559445

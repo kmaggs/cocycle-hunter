@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<meta name="color-scheme" content="light dark">
+<title>Finding a cycle · cHunter synthetic comparisons</title>
+<style>
+:root{--paper:#f7f9f8;--ink:#123246;--sub:#446175;--panel:#fff;--rule:#d5e1e4;--accent:#026962;--soft:#def2ed;--loop:#b54005;--point:#207092;--unknown:#577a91}
+@media(prefers-color-scheme:dark){:root{--paper:#0e1a20;--ink:#edf3f5;--sub:#b0c9d7;--panel:#15272e;--rule:#36505b;--accent:#92e1d6;--soft:#194342;--loop:#ffaa6a;--point:#7cc7f0;--unknown:#96b1c6}}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:15px/1.45 system-ui,sans-serif;margin:0;font-variant-numeric:tabular-nums}
+main{max-width:1320px;margin:0 auto;padding:22px clamp(10px,2.8vw,35px) 38px}
+h1,h2,h3,p{margin:0}
+h1{font:normal clamp(27px,3vw,37px)/1.2 Georgia,serif;letter-spacing:-.022em}
+h2{font-size:19px;line-height:1.4;font-weight:620;margin-bottom:7px}
+h3{font-size:15px;font-weight:650}
+.kicker{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:3px}
+p,small,.quiet{color:var(--sub)}
+p,small,th,td{font-size:13px}
+header,.bar,.group,.metrics,.head,.guide,.divider{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+header,.bar,.metrics,.divider{justify-content:space-between}
+header{align-items:flex-end;margin-bottom:16px}
+label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:570;color:var(--sub);min-width:0}
+button,select{border-radius:7px;border:1px solid var(--rule);padding:7px 10px;color:var(--ink);background:var(--panel);font:500 13px/1.3 system-ui,sans-serif;min-height:35px;max-width:100%;cursor:pointer}
+select{width:100%;padding-right:18px;text-overflow:ellipsis}
+button[aria-pressed=true]{background:var(--soft);border-color:var(--accent);box-shadow:inset 0 -2px var(--accent)}
+button:hover:not(:disabled),select:hover{border-color:var(--accent)}
+button:disabled{opacity:.38;cursor:default}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.filters{display:grid;grid-template-columns:1.3fr 1.1fr .91fr 1.04fr;gap:10px}
+.bar{padding:12px 0 7px}
+.bar .group{gap:4px}
+.bar .group button{font-size:13px}
+#legend{min-width:164px}
+#colour{height:7px;border-radius:3px}
+.ticks{display:flex;justify-content:space-between;gap:8px;color:var(--sub);font-size:11px;line-height:1.6}
+#meta{margin:0 0 8px}
+#cards{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#cards.triple{grid-template-columns:repeat(3,minmax(0,1fr))}
+article{min-width:0;border:1px solid var(--rule);border-radius:12px;background:var(--panel);overflow:hidden}
+.head{padding:13px 15px 0;display:block}
+.head select{font-size:14px;font-weight:650}
+.cloud,.diag,.null{width:100%;display:block}
+.cloud{height:clamp(294px,35vw,401px);touch-action:none;cursor:grab}
+.triple .cloud{height:clamp(255px,27vw,359px)}
+.cloud:active{cursor:grabbing}
+.diag{height:209px}
+.null{height:85px}
+.metrics{margin:0 16px;padding:9px 0;border-block:1px solid var(--rule);gap:5px}
+.metrics strong{font-weight:650;font-size:15px}
+.metrics small{font-size:12px}
+.yes{color:var(--loop)}
+.divider{margin:9px 16px 0;gap:4px}
+.divider small{font-size:12px}
+.guide{padding:10px 0 15px}
+.guide p{max-width:100%}
+details{border-top:1px solid var(--rule);padding:12px 0}
+details summary{font-size:15px;font-weight:620;cursor:pointer}
+details p{margin-top:7px;max-width:95ch}
+section.results{padding:17px 0;border-top:1px solid var(--rule)}
+table{width:100%;font-size:14px;border-collapse:collapse}
+td,th{text-align:right;border-bottom:1px solid var(--rule);padding:9px 12px}
+th{color:var(--sub);font-weight:600}
+td:first-child,th:first-child{text-align:left;padding-left:0}
+td:last-child,th:last-child{padding-right:0}
+table+ p{margin-top:10px}
+[hidden]{display:none!important}
+@media(max-width:900px){.filters{grid-template-columns:1fr 1fr}#cards.triple{grid-template-columns:1fr 1fr}.triple .cloud{height:300px}}
+@media(max-width:640px){#cards,#cards.triple{grid-template-columns:minmax(0,1fr)}.filters{gap:8px}select{font-size:14px}.bar{gap:10px}.guide{padding-top:12px}td,th{padding:8px 4px}.group{max-width:100%}.cloud{height:290px}.diag{height:183px}}
+@media(max-width:440px){.filters{grid-template-columns:minmax(0,1fr)}.bar .group button{padding:7px 8px}th,td{font-size:12px}}
+@media(pointer:coarse){select,button{min-height:44px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><div class="kicker">cHunter  /  Simulations</div><h1>Finding a cycle in noisy expression</h1></div>
+<p>Drag a cloud to rotate all views. The cells stay paired.</p>
+</header>
+<div class="filters">
+<label>Comparison<select id="subset">
+<option value="confirmed">600 cells · new draws</option>
+<option value="original">600 cells · original draws</option>
+<option value="big">3,000 cells · phase examples</option></select></label>
+<label>Simulated geometry<select id="geometry"></select></label>
+<label>Draw<select id="seed"></select></label>
+<label>Colour cells by<select id="paint"></select></label>
+</div>
+<div class="bar">
+<div class="group" id="presets" role="group" aria-label="View direction">
+<button data-pose="24,31">3D view</button><button data-pose="0,0">Axes 1–2</button><button data-pose="0,90">Axes 1–3</button><button data-pose="90,90">Axes 2–3</button>
+</div>
+<div class="group" role="group" aria-label="Zoom">
+<button id="out" aria-label="Decrease zoom">−</button><button id="reset" aria-label="Reset zoom to 100%">100%</button><button id="in" aria-label="Increase zoom">+</button>
+</div>
+<div id="legend"><div id="colour"></div><div id="ticks" class="ticks"></div></div>
+</div>
+<p id="meta" aria-live="polite"></p>
+<div id="cards"></div>
+<div class="guide"><p id="key"></p></div>
+<section id="summary" class="results"><h2 id="count-title"></h2><table>
+<thead><tr><th>Geometry</th><th>Original</th><th>Adjusted + local PCA</th></tr></thead>
+<tbody id="table"></tbody>
+</table><p id="count-note"></p></section>
+<details open><summary>How to read these comparisons</summary>
+<p><b>Ring detection.</b> The orange diamond marks the loop with the largest lifetime, the difference between its death and birth distances. Each blue point represents one persistence interval. The lifetime ratio divides the longest lifetime by the second longest. Diagram axes share a distance scale across the visible methods.</p>
+<p><b>Ring score.</b> Sort lifetimes from longest to shortest. Subtract half the second, one quarter of the third, one eighth of the fourth and so on from the longest. Divide by the cloud diameter times √3 / 2. The strip compares the observed score (diamond) with 99 reference scores (dots) after shuffling each gene independently and repeating every preprocessing step.</p>
+<p><b>Decision.</b> A call requires p ≤ 0.05, where p equals one plus the number of shuffled scores at least as high as the observed score, divided by 100. This asks whether the signal exceeds what is expected for independently shuffled genes. Open gradients assess false ring interpretations on structured data. A call cannot establish biological cycling on its own.</p>
+<p><b>Phase.</b> Agreement is the mean cosine of predicted minus simulated phase after allowing a single rotation and reversal for the whole draw. One is perfect. Order repeats this after converting both sets of angles to circular ranks. Colour alignment uses truth only for display and scoring.</p>
+<p><b>Gradient leakage.</b> The percentage reduction in five-fold prediction error for the gradient when a sine and cosine of ranked phase are added to an intercept. Lower is better. A negative value means prediction got worse. Only the regression uses held-out cells.</p>
+</details>
+<details><summary>What each method sees</summary>
+<p>All methods receive spliced counts. The isolated panel has 150 cyclic genes. The open gradient spans roughly half a cycle in a separate simulation. The mixed panel has 150 genes of each type in random order. The matched negative keeps that gradient and replaces its cyclic component with shuffled genes.</p>
+<p>Original PCA uses log counts per 10,000. Adjustment uses gene-wise negative binomial residuals with a cell size factor based on the geometric mean of one plus the counts. PCA then retains three scores.</p>
+<p>At 600 cells, local PCA moves halfway towards a Gaussian-weighted local mean, perpendicular to one estimated tangent. It repeats this six times with 60 neighbours. At 3,000 cells, the default uses 150 neighbours for three passes and the stronger version uses 300 for six passes. The plane version preserves two tangents. The ordinary mean version preserves none. The single pass on original PCA uses 55 neighbours.</p>
+<p>Diffusion uses the symmetric union of 100 neighbours in adjusted PCA space and eight random walk steps. The full method uses 24 nonconstant coordinates for persistence and phase. Only the first three are shown. Each cloud has its own zoom with equal scale along the three axes. Display coordinates are quantized for portability. The statistics use the full saved precision.</p>
+<p>Phase fits use the longest loop. Ring scores use all loop lifetimes. The 600-cell counts compare a single fixed local recipe against the original. The 3,000-cell examples are selected to show typical and weak phase fits, with the first draw used for exploration. Individual examples do not estimate error rates.</p>
+</details>
+</main>
+<script id="dataset" type="application/json">@@DATA@@</script>
+<script>
+"use strict";
+const byId=id=>document.getElementById(id);
+const data=JSON.parse(byId("dataset").textContent);
+const subset=byId("subset"), geometry=byId("geometry"), seed=byId("seed"), paint=byId("paint"), cards=byId("cards");
+const PI=Math.PI, tau=PI*2;
+const palettes={};
+function ramp(colors){
+ const C=colors.map(c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)));
+ return Array.from({length:256},(_,n)=>{
+  const q=n/255*(C.length-1), i=Math.min(Math.floor(q),C.length-2),a=q-i;
+  return "rgb("+C[i].map((v,j)=>Math.round(v+a*(C[i+1][j]-v))).join(",")+")";
+ });
+}
+palettes.true=palettes.fit=ramp(data.palette);palettes.gradient=ramp(data.gradient);
+const colour=v=>getComputedStyle(document.documentElement).getPropertyValue("--"+v).trim();
+function decode(s,Type){
+ const bin=atob(s),u=new Uint8Array(bin.length);
+ for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+ return new Type(u.buffer);
+}
+let yaw=24,tilt=31,zoom=1,view=null,vis=[],rows={},pointer=null,frame=0;
+function options(el,items,val){
+ el.replaceChildren(...items.map(([key,label])=>new Option(label,key)));
+ if(items.some(([k])=>k===val))el.value=val;
+}
+function selectDraws(){
+ const big=subset.value==="big";
+ rows=big?data.large:Object.fromEntries(Object.entries(data.small).filter(([id])=>(Number(id)>22000)===(subset.value==="confirmed")));
+ options(seed,Object.keys(rows).map(k=>[k,k]),seed.value);
+ options(geometry,Object.keys(rows[seed.value]).map(k=>[k,data.panels[k]]),geometry.value);
+ setDraw();
+}
+function setDraw(){
+ view=rows[seed.value][geometry.value];
+ const big=subset.value==="big";
+ const names=Object.keys(view.clouds);
+ const paints=[];
+ if(view.true)paints.push(["true","Simulated phase"]);
+ if(names.every(name=>view.clouds[name].fit))paints.push(["fit","cHunter phase"]);
+ if(view.gradient)paints.push(["gradient","Open gradient"]);
+ if(!paints.length)paints.push(["none","No phase label"]);
+ options(paint,paints,paint.value);
+ paint.disabled=paints.length===1;
+ const description=big?data.examples[seed.value].join(" / "):subset.value==="confirmed"?"Independent evaluation":"Original reanalysis";
+ const genes=["mixed","gradient_noise"].includes(geometry.value)?"300 genes, 150 per component":"150 genes";
+ byId("meta").textContent=description+"  ·  "+view.n.toLocaleString("en-GB")+" cells  ·  "+genes+"  ·  All cells shown at 100% zoom";
+ const prev=vis.map(v=>v.name);
+ cards.replaceChildren();cards.classList.toggle("triple",big);
+ const chosen=names.slice(0,big?3:2);
+ if(big&&prev.length===3&&prev.every(name=>names.includes(name)))chosen.splice(0,3,...prev);
+ vis=chosen.map((name,i)=>{
+  const card=document.createElement("article");
+  card.innerHTML='<div class="head"></div><canvas class="cloud" role="img"></canvas><div class="metrics"></div><div class="divider"><h3>Loop persistence</h3><small class="ratio"></small></div><canvas class="diag" role="img"></canvas><div class="divider perm"><h3>Ring score</h3><small>99 shuffles</small></div><canvas class="null" role="img"></canvas>';
+  const head=card.querySelector(".head");
+  const v={card,name,cloud:card.querySelector(".cloud"),diag:card.querySelector(".diag"),nullplot:card.querySelector(".null")};
+  if(big){
+   const sel=document.createElement("select");sel.setAttribute("aria-label","Preprocessing for cloud "+(i+1));
+   options(sel,names.map(n=>[n,n]),name);
+   sel.onchange=()=>{v.name=sel.value;populate(v);drawAll()};head.append(sel);
+  }else{const h=document.createElement("h3");h.textContent=name;head.append(h)}
+  cards.append(card);populate(v);
+  v.cloud.onpointerdown=e=>{
+    pointer={id:e.pointerId,x:e.clientX,y:e.clientY,yaw,tilt};v.cloud.setPointerCapture(e.pointerId);
+  };
+  v.cloud.onpointermove=e=>{
+    if(!pointer||pointer.id!==e.pointerId)return;
+    yaw=pointer.yaw+(e.clientX-pointer.x)*.50;
+    tilt=pointer.tilt-(e.clientY-pointer.y)*.5; redraw();
+  };
+  v.cloud.onlostpointercapture=()=>{pointer=null};
+  return v;
+ });
+ setLegend();setTable();drawAll();
+}
+function populate(v){
+ const c=view.clouds[v.name],card=v.card;
+ v.c=c;v.pos=decode(c.xyz,Int16Array);v.bars=decode(c.h1,Uint16Array);v.scores=c.scores?decode(c.scores,Float32Array):null;
+ v.colours={};for(const key of ["true","gradient","fit"]){
+  const src=key==="fit"?c.fit:view[key]; if(src)v.colours[key]=decode(src,Uint16Array);
+ }
+ v.cloud.setAttribute("aria-label",v.name+", "+view.n+" cells in three dimensions");
+ v.diag.setAttribute("aria-label","All "+v.bars.length/2+" loop intervals for "+v.name);
+ v.nullplot.setAttribute("aria-label","Observed and 99 shuffled scores");
+ const stats=card.querySelector(".metrics");stats.replaceChildren();
+ function stat(text,emph=false,flag=false){
+  const e=document.createElement(emph?"strong":"small");e.textContent=text;if(flag)e.className="yes"; stats.append(e);
+ }
+ if(v.scores){stat(c.p<=.05?"Ring call":"No call",true,c.p<=.05);stat("p = "+c.p.toFixed(2))}
+ if(c.fit){
+  stat("Agreement "+c.agreement.toFixed(3),!v.scores);
+  if(!v.scores){stat("Order "+c.rank.toFixed(3));if(c.leakage!==undefined)stat("Leakage "+(100*c.leakage).toFixed(2)+"%")}
+ }
+ card.querySelector(".ratio").textContent=(c.dims===24?"24 modes · ":"")+(c.ratio?"Ratio "+c.ratio.toFixed(2)+"×":"One or no loop");
+ card.querySelector(".perm").hidden=v.nullplot.hidden=!v.scores;
+}
+function setTable(){
+ const split=subset.value==="original"?"reanalysis":"confirmation",rez=byId("summary");
+ rez.hidden=subset.value==="big"||!data.counts.length;
+ if(rez.hidden)return;
+ const filtered=data.counts.filter(r=>r.split===split);
+ byId("count-title").textContent="Ring detections across "+filtered[0].n+(split==="reanalysis"?" original draws":" independent draws");
+ const body=byId("table");body.replaceChildren();
+ for(const panel of ["shuffle","arc","gradient_noise","cycle","mixed"]){
+  const r=filtered.filter(x=>x.panel===panel);if(!r.length)continue;
+  const tr=body.insertRow();tr.insertCell().textContent=data.panels[panel];
+  for(const method of Object.keys(view.clouds)){
+    const x=r.find(item=>item.method===method);tr.insertCell().textContent=x.calls+" / "+x.n;
+  }
+ }
+ byId("count-note").textContent=split==="reanalysis"?"Exploratory. These draws informed the method choice. The new draws show the independent check.":"Both methods used the same observations and shuffle streams. Rows share simulations. Each column applies one fixed recipe.";
+}
+function setLegend(){
+ const mode=paint.value;
+ byId("legend").hidden=mode==="none";if(mode==="none")return;
+ const grad=mode==="gradient";
+ byId("colour").style.background="linear-gradient(to right,"+(grad?data.gradient:data.palette).join(",")+")";
+ byId("ticks").replaceChildren(...(grad?["Low","High"]:["0","π/2","π","3π/2","2π"]).map(t=>{let x=document.createElement("span");x.textContent=t;return x}));
+}
+function canvas(el){
+ const ratio=Math.min(window.devicePixelRatio||1,2),w=el.clientWidth,h=el.clientHeight;
+ if(!w||!h)return null;
+ const W=Math.round(w*ratio),H=Math.round(h*ratio);
+ if(el.width!==W||el.height!==H){el.width=W;el.height=H}
+ const g=el.getContext("2d");
+ g.setTransform(ratio,0,0,ratio,0,0);g.clearRect(0,0,w,h);g.font="12px system-ui";g.fillStyle=colour("sub");g.strokeStyle=colour("rule");return {g,w,h};
+}
+function plotCloud(v){
+ const ctx=canvas(v.cloud);if(!ctx)return;const {g,w,h}=ctx;
+ const a=yaw*PI/180,b=tilt*PI/180,c=Math.cos(a),s=Math.sin(a),d=Math.cos(b),f=Math.sin(b);
+ const scale=.474*zoom*Math.min(w,h)/32767,x=v.pos,pts=[],n=x.length/3;
+ for(let i=0;i<n;i++){
+  const t=i*3,u=c*x[t]+s*x[t+1],r=-s*x[t]+c*x[t+1],z=x[t+2];
+  pts.push([w/2+u*scale,h/2-(d*r+f*z)*scale,d*z-f*r,i]);
+ }
+ pts.sort((a,b)=>a[2]-b[2]);
+ const co=v.colours[paint.value],palette=palettes[paint.value],plain=colour("unknown");
+ g.globalAlpha=.76;
+ const size=Math.max(1.35,Math.min(w,h)*(n>1000?.0057:.0085))*Math.sqrt(zoom);
+ for(const [u,y,,i] of pts){
+  g.fillStyle=co?palette[co[i]>>8]:plain;g.beginPath();g.arc(u,y,size,0,tau);g.fill();
+ }
+ g.globalAlpha=1;
+}
+function line(g,x,y,X,Y){g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.stroke()}
+function dia(g,x,y,s){g.save();g.translate(x,y);g.rotate(PI/4);g.fillStyle=colour("loop");g.fillRect(-s,-s,2*s,2*s);g.restore()}
+function diagram(v,max){
+ const ctx=canvas(v.diag);if(!ctx)return;const {g,w,h}=ctx;
+ const side=Math.min(w-80,h-51),left=(w-side)/2+11,bottom=side+10;
+ g.font="11px system-ui";
+ for(let i=0;i<=3;i++){
+  const k=i*side/3,t=(i*max/3).toFixed(max<3?2:1);
+  g.textAlign="center";g.fillText(t,left+k,bottom+14);g.textAlign="right";g.fillText(t,left-6,bottom-k+4);
+  line(g,left,bottom-k,left+side,bottom-k);line(g,left+k,10,left+k,bottom);
+ }
+ g.textAlign="center";g.fillText("Birth",left+side/2,bottom+31);
+ g.save();g.translate(left-40,bottom-side/2);g.rotate(-PI/2);g.fillText("Death",0,0);g.restore();
+ g.setLineDash([3,3]);g.strokeStyle=colour("sub");line(g,left,bottom,left+side,10);g.setLineDash([]);
+ const scale=v.c.scale/65535*side/max;
+ g.fillStyle=colour("point");g.globalAlpha=.48;
+ for(let j=0;j<v.bars.length;j+=2){g.beginPath();g.arc(left+v.bars[j]*scale,bottom-v.bars[j+1]*scale,1.75,0,tau);g.fill()}
+ g.globalAlpha=1;
+ if(v.bars.length){const i=(v.c.top||0)*2,x=left+v.bars[i]*scale,y=bottom-v.bars[i+1]*scale;
+ g.strokeStyle=colour("loop");g.setLineDash([2,3]);line(g,x,y,x,bottom-v.bars[i]*scale);g.setLineDash([]);dia(g,x,y,3.6)}
+}
+function strip(v,max){
+ const ctx=canvas(v.nullplot);if(!ctx)return;const {g,w}=ctx;
+ const x=t=>25+(w-50)*t/max;g.textAlign="center";line(g,25,51,w-25,51);
+ for(const q of [0,.5,1])g.fillText((q*max).toFixed(3),x(q*max),68);
+ g.fillStyle=colour("point");g.globalAlpha=.56;
+ for(let i=1;i<v.scores.length;i++){g.beginPath();g.arc(x(v.scores[i]),15+((i*47)%99)/99*30,2.1,0,tau);g.fill()}
+ g.globalAlpha=1;g.strokeStyle=colour("loop");line(g,x(v.scores[0]),10,x(v.scores[0]),51);dia(g,x(v.scores[0]),26,4);
+}
+function drawClouds(){
+ byId("reset").textContent=Math.round(zoom*100)+"%";
+ byId("in").disabled=zoom>=2.25;byId("out").disabled=zoom<=.5;
+ document.querySelectorAll("[data-pose]").forEach(el=>el.setAttribute("aria-pressed",String(el.dataset.pose===[yaw,tilt].join(","))));
+ vis.forEach(plotCloud);
+}
+function redraw(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;drawClouds()})}
+function drawAll(){
+ if(!vis.length)return;drawClouds();
+ const max=Math.ceil(Math.max(...vis.map(v=>v.c.scale))*1.05*2)/2;
+ const smax=Math.max(...vis.map(v=>v.scores?Math.max(...v.scores):0))*1.07;
+ vis.forEach(v=>{diagram(v,max);if(v.scores)strip(v,smax)});
+ const mode=subset.value==="big";
+ byId("key").textContent=mode?"The first three coordinates are shown. Full diffusion fits use 24. Change the colour to compare simulated and fitted phase. The orange diamond marks the longest loop.":"Orange diamonds mark the longest loop and the observed score. Blue dots in the bottom strips show the 99 shuffle scores. Higher scores appear farther right.";
+}
+subset.onchange=selectDraws;seed.onchange=geometry.onchange=setDraw;
+paint.onchange=()=>{setLegend();drawClouds()};
+byId("in").onclick=()=>{zoom=Math.min(2.25,zoom+.25);redraw()};
+byId("out").onclick=()=>{zoom=Math.max(.5,zoom-.25);redraw()};
+byId("reset").onclick=()=>{zoom=1;redraw()};
+document.querySelectorAll("[data-pose]").forEach(b=>b.onclick=()=>{[yaw,tilt]=b.dataset.pose.split(",").map(Number);redraw()});
+window.addEventListener("resize",drawAll);matchMedia("(prefers-color-scheme: dark)").addEventListener("change",drawAll);
+selectDraws();
+</script>
+</body>
+</html>

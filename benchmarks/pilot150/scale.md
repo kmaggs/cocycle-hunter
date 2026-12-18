@@ -1,0 +1,7 @@
+# Does the stronger recipe still recover the phase with more cells?
+
+Exploratory check added 18 December 2026 after reviewing the 3,000-cell phase results and initial 600-cell confirmation results. The primary comparisons and all detection decisions stay fixed. The dense local PCA fit with 300 neighbours and six half steps had been tried in the original development mixture, and on the separate 3,000-cell isolated evaluation panels. Complete this comparison on all 20 existing 3,000-cell mixtures with seeds 21101–21120. This retains the 10% neighbourhood and six half steps of the 600-cell confirmation. Retain the same 150 cycle genes, 150 gradient genes, all cells, solver and scoring.
+
+Report the result alongside the lighter primary recipe, including any deterioration. These same mixtures have been inspected under other methods, so this is an exploratory check of phase recovery. It is not an additional independent detection study. Do not transfer a cutoff from isolated 150-gene controls. Keep the shuffle test on the 3,000-cell panels limited to the previously selected diffusion recipe.
+
+Also report paired changes in 600-cell detection relative to ordinary mean smoothing across all five geometries to separate the contribution of the local direction from that of averaging. Estimate intervals in the same way as for the other paired differences. These comparisons reuse the fixed outputs from the 100-draw study.

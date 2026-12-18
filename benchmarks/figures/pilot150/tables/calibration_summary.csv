@@ -1,0 +1,16 @@
+method,panel,genes,cutoff,positive,draws
+base,arc,150,0.02698163837830525,3,20
+base,cycle,150,0.02698163837830525,0,20
+base,shuffle,150,0.02698163837830525,1,20
+gene_robustnb_normal_150_3,arc,150,0.022259913457711212,0,20
+gene_robustnb_normal_150_3,cycle,150,0.022259913457711212,17,20
+gene_robustnb_normal_150_3,shuffle,150,0.022259913457711212,0,20
+gene_robustnb_diff_binary_100_8_24,arc,150,0.02207699954550341,0,20
+gene_robustnb_diff_binary_100_8_24,cycle,150,0.02207699954550341,20,20
+gene_robustnb_diff_binary_100_8_24,shuffle,150,0.02207699954550341,0,20
+gene_robustnb_normal_300_6,arc,150,0.04418889155683206,0,20
+gene_robustnb_normal_300_6,cycle,150,0.04418889155683206,20,20
+gene_robustnb_normal_300_6,shuffle,150,0.04418889155683206,0,20
+gene_robustnb_diff_binary_100_8_24,mixed,300,0.025708101036173086,19,20
+gene_robustnb_diff_binary_100_8_24,gradient_noise,300,0.025708101036173086,0,20
+gene_robustnb_diff_binary_100_8_24,noise300,300,0.025708101036173086,1,20

@@ -1,0 +1,6 @@
+split,cells,panel,genes,method,reference,both,method_only,mean_only,neither,n,mean,lower,upper
+confirmation,600,shuffle,150,gene_robustnb_normal_60_6,gene_robustnb_mean_60_6,0,4,3,93,100,0.01,-0.04,0.06
+confirmation,600,arc,150,gene_robustnb_normal_60_6,gene_robustnb_mean_60_6,0,5,4,91,100,0.01,-0.05,0.07
+confirmation,600,cycle,150,gene_robustnb_normal_60_6,gene_robustnb_mean_60_6,93,1,4,2,100,-0.03,-0.08,0.01
+confirmation,600,mixed,300,gene_robustnb_normal_60_6,gene_robustnb_mean_60_6,49,19,10,22,100,0.09,-0.01,0.19
+confirmation,600,gradient_noise,300,gene_robustnb_normal_60_6,gene_robustnb_mean_60_6,1,2,1,96,100,0.01,-0.02,0.04

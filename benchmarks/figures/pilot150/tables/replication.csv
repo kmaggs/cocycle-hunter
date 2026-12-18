@@ -1,0 +1,5 @@
+split,cells,panel,genes,method,calls,draws,fraction,wilson_lower,wilson_upper,median_p,median_ring
+evaluation,3000,shuffle,150,gene_robustnb_diff_binary_100_8_24,0,20,0.0,0,0.16112515805281935,0.44999999999999996,0.008647920922787105
+evaluation,3000,arc,150,gene_robustnb_diff_binary_100_8_24,2,20,0.1,0.027866481213768224,0.30103364522848725,0.65,0.006775547655154316
+evaluation,3000,cycle,150,gene_robustnb_diff_binary_100_8_24,20,20,1.0,0.8388748419471808,1,0.01,0.08549557093170738
+evaluation,3000,mixed,300,gene_robustnb_diff_binary_100_8_24,20,20,1.0,0.8388748419471808,1,0.01,0.07272541787547265

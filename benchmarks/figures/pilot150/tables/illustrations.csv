@@ -1,0 +1,9 @@
+split,panel,criterion,method,seed,native
+internal,cycle,typical,gene_robustnb_normal_150_3,19007,0.9022293782777172
+internal,cycle,weakest,gene_robustnb_normal_150_3,19014,0.8477186405727273
+internal,mixed,typical,gene_robustnb_diff_binary_100_8_24,19013,0.8982592736528434
+internal,mixed,weakest,gene_robustnb_diff_binary_100_8_24,19003,0.8512299721827778
+evaluation,cycle,typical,gene_robustnb_normal_150_3,21113,0.8971311289494918
+evaluation,cycle,weakest,gene_robustnb_normal_150_3,21101,0.7914970630071461
+evaluation,mixed,typical,gene_robustnb_diff_binary_100_8_24,21102,0.898806057706204
+evaluation,mixed,weakest,gene_robustnb_diff_binary_100_8_24,21101,0.47400291448102216

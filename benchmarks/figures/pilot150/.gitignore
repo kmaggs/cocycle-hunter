@@ -1,0 +1,9 @@
+# The two reports include the individual PDF pages. Keep preview images for the examples.
+/*.pdf
+/*.png
+!/ring-19001.png
+!/ring-22001.png
+!/ring-22002.png
+!/confirmation-*.png
+!/development.png
+!/evaluation-*.png
