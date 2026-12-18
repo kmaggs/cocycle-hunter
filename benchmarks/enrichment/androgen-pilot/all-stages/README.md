@@ -4,6 +4,8 @@
 
 This [planned pilot](DESIGN.md) tests one known pathway. The three cell draws overlap and we have explored multiple preprocessing choices. Treat these results as diagnostics. No full enrichment screen or change to the main benchmark follows from them.
 
+See the [single-log comparison on the same cells and control lists](../single-log/README.md) for the effect of removing the second normalization and log.
+
 ## Local PCA without MAGIC
 
 The **ring score** measures the prominence of the longest-lived loop relative to other loops and the cloud diameter. Higher is stronger. **Controls ≥ target** counts matched panels with an equal or higher median ring score. The **nominal p-value** is (count + 1) / 100. **Stage order** is the fraction of the 165 possible triples of the 11 stage means encountered in chronological order around the circle, allowing one global direction reversal. Each entry summarizes three balanced draws. The last two columns give shortest angular distances from the intact mean. On a circle, 180° is opposite intact and 0° is a return to intact.

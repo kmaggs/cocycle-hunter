@@ -15,8 +15,9 @@ from ..prostate import gene_symbols
 from ..statistics import diameter_score
 from ..storage import sha256
 from .androgen import DRAWS
-from .androgen_grid import PIPES
+from .androgen_grid import ARCHIVED
 from .androgen_phase import key_for
+from .androgen_single import SINGLE
 from .androgen_stages import EARLY, OUT, PANELS, SIZES, B, randomize
 from .androgen_summary import KEY
 
@@ -64,12 +65,13 @@ def test_design():
 
 
 @pytest.mark.parametrize(("p", "n"), list(product(PANELS, SIZES)))
-def test_saved_diagrams_and_comparisons(p, n):
-    scores = pd.read_csv(OUT / "scores.csv.gz", float_precision="round_trip")
-    summary = pd.read_csv(OUT / "summary.csv", float_precision="round_trip")
+@pytest.mark.parametrize("study", [ARCHIVED, SINGLE], ids=["archived", "single"])
+def test_saved_diagrams_and_comparisons(study, p, n):
+    scores = pd.read_csv(study.out / "scores.csv.gz", float_precision="round_trip")
+    summary = pd.read_csv(study.out / "summary.csv", float_precision="round_trip")
     scores = scores[(scores.genes == p) & (scores.cells == n)]
-    assert len(scores) == 3 * 4 * (B + 1)
-    with np.load(OUT / "diagrams" / f"p{p}_{n}.npz") as z:
+    assert len(scores) == len(DRAWS) * len(study.pipes) * (B + 1)
+    with np.load(study.out / "diagrams" / f"p{p}_{n}.npz") as z:
         assert len(z.files) == len(scores)
         for row in scores.itertuples():
             k = key_for(p, row.draw, n, row.pipeline) + f"_{row.control:03d}"
@@ -78,7 +80,7 @@ def test_saved_diagrams_and_comparisons(p, n):
             life = h[:, 1] - h[:, 0]
             assert (life > 0).all() and np.isfinite(life).all()
             np.testing.assert_allclose(diameter_score(life, row.diameter), row.ring, atol=1e-14)
-    for method in PIPES:
+    for method in study.pipes:
         vals = scores[scores.pipeline == method].pivot(index="control", columns="draw", values="ring")
         assert vals.shape == (B + 1, 3) and not vals.isna().any().any()
         ranks = vals.median(axis=1)
@@ -131,15 +133,16 @@ def check_markers(x, g, j, n):
     return 1 - (resid**2).sum(0) / (base**2).sum(0)
 
 
-def test_cells_and_day_scores():
-    frame = pd.read_csv(OUT / "cells.csv.gz", float_precision="round_trip")
-    observed = pd.read_csv(OUT / "observed.csv", float_precision="round_trip")
-    stages = pd.read_csv(OUT / "stages.csv", float_precision="round_trip")
-    assert len(frame) == sum(SIZES) * len(DRAWS) * len(PANELS) * len(PIPES)
-    assert len(observed) == 72 and len(stages) == 72 * 66
+@pytest.mark.parametrize("study", [ARCHIVED, SINGLE], ids=["archived", "single"])
+def test_cells_and_day_scores(study):
+    frame = pd.read_csv(study.out / "cells.csv.gz", float_precision="round_trip")
+    observed = pd.read_csv(study.out / "observed.csv", float_precision="round_trip")
+    stages = pd.read_csv(study.out / "stages.csv", float_precision="round_trip")
+    assert len(frame) == sum(SIZES) * len(DRAWS) * len(PANELS) * len(study.pipes)
+    assert len(observed) == study.observed_count and len(stages) == study.observed_count * 66
     assert not observed.duplicated([*KEY, "draw"]).any()
     keyed = frame.groupby([*KEY, "draw"])
-    with np.load(OUT / "geometry.npz") as z, np.load(OUT / "design.npz") as g:
+    with np.load(study.out / "geometry.npz") as z, np.load(OUT / "design.npz") as g:
         for row in observed.itertuples():
             p, n, d, pipe = row.genes, row.cells, row.draw, row.pipeline
             j = DRAWS.index(d)
@@ -164,9 +167,10 @@ def test_cells_and_day_scores():
 
 
 @pytest.mark.parametrize("p", PANELS)
-def test_coordinate_geometry(p):
-    with np.load(OUT / "geometry.npz") as z:
-        for d, n, pipe in product(DRAWS, SIZES, PIPES):
+@pytest.mark.parametrize("study", [ARCHIVED, SINGLE], ids=["archived", "single"])
+def test_coordinate_geometry(study, p):
+    with np.load(study.out / "geometry.npz") as z:
+        for d, n, pipe in product(DRAWS, SIZES, study.pipes):
             k = key_for(p, d, n, pipe)
             x, h, c, t, phase, u, mask = [
                 z[k + "_" + s] for s in ("xyz", "h", "cocycle", "trace", "phase", "solution", "support")
@@ -225,13 +229,69 @@ def test_signed_gaps_and_input():
             np.testing.assert_allclose(gaps.loc[(*k, lib)].to_numpy(), angles, atol=1e-10)
 
 
-def test_synthetic_smoother_replays_no_magic_clouds():
+@pytest.mark.parametrize("study", [ARCHIVED, SINGLE], ids=["archived", "single"])
+def test_synthetic_smoother_replays_no_magic_clouds(study):
     """Starting after expression preprocessing and PC fitting, compare both implementations."""
     from ..pilot150.local import move as synthetic_move
 
-    with np.load(OUT / "geometry.npz") as g:
+    with np.load(study.out / "geometry.npz") as g:
         for p, d, n in product(PANELS, DRAWS, SIZES):
             before = g[key_for(p, d, n, "log") + "_xyz"]
             after = g[key_for(p, d, n, "local") + "_xyz"]
             replay = synthetic_move(before, n // 10, 6, dimensions=1)
             np.testing.assert_allclose(replay, after, atol=1e-10, rtol=1e-10)
+
+
+def test_single_log_matched_panels():
+    from ..geo_counts import COUNT_HASH
+    from ..prostate import LABEL_HASH
+
+    source = json.loads((SINGLE.out / "inputs.json").read_text())
+    assert source["design"] == sha256(OUT / "design.npz")
+    assert source["raw"] == COUNT_HASH and source["labels"] == LABEL_HASH
+    assert source["abundance_hash"] == sha256(SINGLE.out / "abundance.npz")
+    original = pd.read_csv(OUT / "matching.csv")
+    current = pd.read_csv(SINGLE.out / "matching.csv")
+    cols = ["genes", "control", "detection", "overlap"]
+    pd.testing.assert_frame_equal(original[cols], current[cols], check_exact=True)
+    with np.load(OUT / "design.npz") as d, np.load(SINGLE.out / "abundance.npz") as a:
+        assert np.isfinite(a["mean"]).all() and (a["mean"] > 0).all()
+        rows = d["rows"]
+        assert a["depth"].shape == rows.shape and (a["depth"] > 0).all()
+        u, ix, inv = np.unique(rows.ravel(), return_index=True, return_inverse=True)
+        assert len(u) == source["unique_cells"]
+        np.testing.assert_array_equal(a["depth"].ravel()[ix][inv], a["depth"].ravel())
+        for p in PANELS:
+            panels = d[f"genes{p}"]
+            values = current[current.genes == p].set_index("control")["mean_log"]
+            np.testing.assert_array_equal(values.index, np.arange(B + 1))
+            np.testing.assert_allclose(values, a["mean"][panels].mean(axis=1), atol=1e-12, rtol=0)
+
+
+def test_path_fraction():
+    from ..regeneration import STAGES
+
+    rows = pd.read_csv(SINGLE.out / "diameters.csv")
+    assert len(rows) == 36 and not rows.duplicated(["genes", "cells", "draw", "input"]).any()
+    with np.load(OUT / "design.npz") as design:
+        for label, study in [("Single log", SINGLE), ("Archived two-step", ARCHIVED)]:
+            with np.load(study.out / "geometry.npz") as g:
+                for f in rows[rows.input == label].itertuples():
+                    k = key_for(f.genes, f.draw, f.cells, "local")
+                    x = g[k + "_xyz"]
+                    indices = g[k + "_trace"]
+                    h = g[k + "_h"]
+                    np.testing.assert_allclose(
+                        [pdist(x[indices]).max(), np.linalg.norm(x[f.a] - x[f.b])], [f.path_diameter, f.diameter]
+                    )
+                    np.testing.assert_allclose(f.diameter, g[k + "_diameter"])
+                    assert f.a_on_path == (f.a in indices) and f.b_on_path == (f.b in indices)
+                    left, right = design["stage"][DRAWS.index(f.draw), [f.a, f.b]]
+                    assert (STAGES[left], STAGES[right]) == (f.stage_a, f.stage_b)
+                    lifetimes = sorted(h[:, 1] - h[:, 0], reverse=True)
+                    contrast = lifetimes[0] - sum(w * 2.0 ** (-i) for i, w in enumerate(lifetimes[1:], 1))
+                    np.testing.assert_allclose(
+                        [f.contrast, f.path_fraction, f.contrast_over_path_diameter, f.ring],
+                        [contrast, f.path_diameter / f.diameter, contrast / f.path_diameter, g[k + "_ring"]],
+                        atol=1e-12,
+                    )

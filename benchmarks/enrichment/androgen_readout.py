@@ -12,8 +12,8 @@ from ..regeneration import STAGES
 from ..statistics import triplet_signs, wrap
 from ..storage import save_npz, sha256
 from .androgen import DRAWS
-from .androgen_grid import PIPES, file_for
-from .androgen_phase import PHASES, key_for
+from .androgen_grid import ARCHIVED, file_for
+from .androgen_phase import key_for
 from .androgen_stages import OUT, PANELS, SIZES
 from .coverage import require
 
@@ -77,18 +77,18 @@ def chronology(phi, stage, library, scale):
     return out, rows
 
 
-def collect(partial=False):
+def collect(partial=False, study=ARCHIVED):
     scores = []
     by_stage = []
     all_data = {}
     cells = []
-    source = sha256(OUT / "inputs.json")
+    source = sha256(study.out / "inputs.json")
     with np.load(OUT / "design.npz") as a:
-        for p, draw, n, pipe in product(PANELS, DRAWS, SIZES, PIPES):
+        for p, draw, n, pipe in product(PANELS, DRAWS, SIZES, study.pipes):
             spec = {"genes": p, "draw": draw, "cells": n, "pipeline": pipe}
             key = key_for(p, draw, n, pipe)
-            layer, state = PIPES[pipe]
-            file = file_for(p, draw, n, layer, 0)
+            layer, state = study.pipes[pipe]
+            file = file_for(p, draw, n, layer, 0, study)
             j = DRAWS.index(draw)
             rows, stage, library, subtype, s, g2m = [
                 a[k][j, :n] for k in ["rows", "stage", "library", "subtype", "s", "g2m"]
@@ -102,7 +102,7 @@ def collect(partial=False):
                 diameter = g[state + "_diameter"].item()
             row = {**spec, "ring": ring, **marker_fit(xyz, stage, library, s, g2m)}
             scores.append(row)
-            path = PHASES / (key + ".npz")
+            path = study.cache / "phases" / (key + ".npz")
             if partial and not path.exists():
                 continue
             with np.load(path) as fit:
@@ -151,11 +151,11 @@ def collect(partial=False):
                 )
     table = pd.DataFrame(scores)
     if not partial:
-        require(len(table) == 72 and table.native.notna().all(), "Incomplete phase results")
-        table.to_csv(OUT / "observed.csv", index=False)
-        pd.DataFrame(by_stage).to_csv(OUT / "stages.csv", index=False)
-        save_npz(OUT / "geometry.npz", **all_data)
-        pd.concat(cells).to_csv(OUT / "cells.csv.gz", index=False, compression={"method": "gzip", "mtime": 0})
+        require(len(table) == study.observed_count and table.native.notna().all(), "Incomplete phase results")
+        table.to_csv(study.out / "observed.csv", index=False)
+        pd.DataFrame(by_stage).to_csv(study.out / "stages.csv", index=False)
+        save_npz(study.out / "geometry.npz", **all_data)
+        pd.concat(cells).to_csv(study.out / "cells.csv.gz", index=False, compression={"method": "gzip", "mtime": 0})
     return table
 
 

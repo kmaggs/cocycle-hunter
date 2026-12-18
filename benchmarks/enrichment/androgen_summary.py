@@ -7,7 +7,7 @@ import pandas as pd
 
 from ..storage import save_npz, sha256
 from .androgen import DRAWS
-from .androgen_grid import LAYERS, PIPES, file_for
+from .androgen_grid import ARCHIVED, file_for
 from .androgen_phase import key_for
 from .androgen_stages import OUT, PANELS, SIZES, B
 from .coverage import require
@@ -37,12 +37,14 @@ SUMMARY = [
 ]
 
 
-def collect():
+def collect(study=ARCHIVED, mean_log=None):
     rows = []
     controls = []
-    lookup = {v: k for k, v in PIPES.items()}
-    source = sha256(OUT / "inputs.json")
+    lookup = {v: k for k, v in study.pipes.items()}
+    source = sha256(study.out / "inputs.json")
     with np.load(OUT / "design.npz") as d:
+        if mean_log is None:
+            mean_log = d["mean"]
         for p in PANELS:
             matched = d[f"genes{p}"]
             for i, cols in enumerate(matched):
@@ -50,15 +52,15 @@ def collect():
                     {
                         "genes": p,
                         "control": i,
-                        "mean_log": d["mean"][cols].mean(),
+                        "mean_log": mean_log[cols].mean(),
                         "detection": d["detection"][cols].mean(),
                         "overlap": np.isin(cols, matched[0]).sum(),
                     }
                 )
             for n in SIZES:
                 diagrams = {}
-                for i, draw, layer in product(range(B + 1), DRAWS, LAYERS):
-                    with np.load(file_for(p, draw, n, layer, i)) as f:
+                for i, draw, layer in product(range(B + 1), DRAWS, study.layers):
+                    with np.load(file_for(p, draw, n, layer, i, study)) as f:
                         require(f["source"].item() == source, "Changed design")
                         np.testing.assert_array_equal(f["cols"], matched[i])
                         for state in ("before", "after"):
@@ -70,22 +72,25 @@ def collect():
                             diagrams[k] = h.astype(np.float32)
                             np.testing.assert_array_equal(diagrams[k], h)
                             rows.append({"genes": p, "cells": n, "pipeline": pipe, "control": i, "draw": draw, **stats})
-                save_npz(OUT / "diagrams" / f"p{p}_{n}.npz", **diagrams)
+                save_npz(study.out / "diagrams" / f"p{p}_{n}.npz", **diagrams)
                 print("Saved", p, n, len(diagrams), flush=True)
     table = pd.DataFrame(rows)
-    table.to_csv(OUT / "scores.csv.gz", index=False, compression={"method": "gzip", "mtime": 0})
-    pd.DataFrame(controls).to_csv(OUT / "matching.csv", index=False)
+    table.to_csv(study.out / "scores.csv.gz", index=False, compression={"method": "gzip", "mtime": 0})
+    pd.DataFrame(controls).to_csv(study.out / "matching.csv", index=False)
     return table
 
 
-def summarize(scores, obs):
-    require(len(scores) == (B + 1) * 72 and not scores.duplicated([*KEY, "control", "draw"]).any(), "Missing trial")
+def summarize(scores, obs, study=ARCHIVED):
+    require(
+        len(scores) == (B + 1) * study.observed_count and not scores.duplicated([*KEY, "control", "draw"]).any(),
+        "Missing trial",
+    )
     paired = obs.merge(scores[scores.control == 0], on=[*KEY, "draw"], validate="one_to_one", suffixes=("", "_check"))
-    require(len(paired) == 72, "Missing observed readouts")
+    require(len(paired) == study.observed_count, "Missing observed readouts")
     np.testing.assert_allclose(paired.ring, paired.ring_check, rtol=1e-12)
     medians = scores.groupby([*KEY, "control"]).ring.median().reset_index()
     rows = []
-    for p, n, pipe in product(PANELS, SIZES, PIPES):
+    for p, n, pipe in product(PANELS, SIZES, study.pipes):
 
         def part(f, p=p, n=n, pipe=pipe):
             return f[(f.genes == p) & (f.cells == n) & (f.pipeline == pipe)]
@@ -120,11 +125,11 @@ def summarize(scores, obs):
     return pd.DataFrame(rows), medians
 
 
-if __name__ == "__main__":
-    table = collect()
-    final, med = summarize(table, pd.read_csv(OUT / "observed.csv", float_precision="round_trip"))
-    med.to_csv(OUT / "medians.csv", index=False)
-    final.to_csv(OUT / "summary.csv", index=False)
+def export(study=ARCHIVED, mean_log=None):
+    table = collect(study, mean_log)
+    final, med = summarize(table, pd.read_csv(study.out / "observed.csv", float_precision="round_trip"), study)
+    med.to_csv(study.out / "medians.csv", index=False)
+    final.to_csv(study.out / "summary.csv", index=False)
     print(
         final[
             [
@@ -143,3 +148,7 @@ if __name__ == "__main__":
         .round(3)
         .to_string(index=False)
     )
+
+
+if __name__ == "__main__":
+    export()

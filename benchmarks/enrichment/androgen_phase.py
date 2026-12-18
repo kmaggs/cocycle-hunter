@@ -12,8 +12,8 @@ from scipy.spatial.distance import pdist, squareform
 from ..pilot150.low_memory import top_class
 from ..storage import save_npz, sha256
 from .androgen import DRAWS
-from .androgen_grid import PIPES, file_for
-from .androgen_stages import CACHE, OUT, PANELS, SIZES
+from .androgen_grid import ARCHIVED, file_for
+from .androgen_stages import CACHE, PANELS, SIZES
 from .coverage import require
 from .early_hvg import loop_path
 
@@ -91,19 +91,19 @@ def recover(x, h):
     }
 
 
-def one(panel, draw, n, pipe):
+def one(panel, draw, n, pipe, study=ARCHIVED):
     start = time.monotonic()
     key = key_for(panel, draw, n, pipe)
-    out = PHASES / (key + ".npz")
-    layer, state = PIPES[pipe]
-    file = file_for(panel, draw, n, layer, 0)
+    out = study.cache / "phases" / (key + ".npz")
+    layer, state = study.pipes[pipe]
+    file = file_for(panel, draw, n, layer, 0, study)
     digest = sha256(file)
     if out.exists():
         with np.load(out) as g:
             require(g["input_hash"].item() == digest, "Changed input")
         return
     with np.load(file) as f:
-        require(f["source"].item() == sha256(OUT / "inputs.json"), "Swapped design")
+        require(f["source"].item() == sha256(study.out / "inputs.json"), "Swapped design")
         x, h = f[state], f[state + "_h"]
     print("Starting", key, flush=True)
     data = recover(x, h)
