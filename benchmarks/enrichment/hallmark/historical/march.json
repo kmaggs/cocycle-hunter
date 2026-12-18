@@ -1,0 +1,16 @@
+{
+  "March": "0d93387fc9d367ca10faf0c701e3dad2a2286f42216365875c1109b696f433c5",
+  "design": "cf32a77a256e881e7047a9ee6af62f3a608525eda9ad55f579b2bd81b0675db1",
+  "hvg": 2359,
+  "matrix": "848cb9d2dbe42509a7e63b02d3650a1767d8642b9368f5b84ff8c764a069e23a",
+  "recipe": "march",
+  "selected": 1933,
+  "versions": {
+    "graphtools": "1.5.3",
+    "magic-impute": "3.0.0",
+    "numpy": "2.2.5",
+    "ripser": "0.6.12",
+    "scikit-learn": "1.5.2",
+    "scipy": "1.15.2"
+  }
+}

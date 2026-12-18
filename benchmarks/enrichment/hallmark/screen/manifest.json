@@ -1,0 +1,23 @@
+{
+  "files": {
+    "full-early-diagrams.npz": "af2817b2142d8184a437e1c2d9ec681d135a0c5933d9ef496034cd04ed1a223c",
+    "full-geometry.npz": "e5710973722f2195bf528d82c6dee4d02d56c192df3c113ae9bd30107772c68e",
+    "full_second-geometry.npz": "1695cff4383c62294e59c5cdf6a886ebbaef7d75512783889025e507f48951a1",
+    "main-all-diagrams.npz": "3b9838e53772d21e8909abe179bc8bc78dbc456883f632067f844a625a2c741a",
+    "main-all-geometry.npz": "4fde1e19d4dddf33451e016a53e428ab206908dd7bfe70fcae53a9279d803e52",
+    "main-early-diagrams.npz": "16eb2ce60de10c93f48f34ab27c89267594745ee46d070a372a54a89b6be8aaa",
+    "main-early-geometry.npz": "74e502435866ddbdd0eb19067f2f859f8112d1f04ae173690d476bd1a13f6045",
+    "other-all-diagrams.npz": "905cbd26df55d6ba70b6018f367e79c31b9f6f428aa105b730ad73a6ce3a09e5",
+    "other-all-geometry.npz": "c413e7681f59cd68ce4a1b29b16a18cfb65bb4b79211ebd10da07139f25a54e6",
+    "other-early-diagrams.npz": "893df765c53b768b23f209a038d6e4add38020d20dca0f1b8deaf4cad685e995",
+    "other-early-geometry.npz": "5ccac0861b4f0c18bea2b99e9f5b6d6b8ce493d6da5564ebd789fbe1a2831140",
+    "overview.csv": "93f97cfbb9771dfeacad5d7f77b0624d973b35061899f24c9bfaa07cbb7fd2ae",
+    "primary.csv": "33a37b9269b3a9c0537fcc70295fabea7ace290b706c217ab8a8c86acd9beb25",
+    "rankings.csv": "95c0dd4a5ef073f02987e78bc7651eb6aac3278ea1ea8572c56756e82c99b025",
+    "scores.csv.gz": "e4736156500f74c9c3360952edd5d30c29f34b1c81bf056295b68da5cd59ebc3",
+    "unsmoothed-all.csv": "fe0c74b8d5e168f363ac41e9325a08fc2e63ed50983ac868596a5b7cfc5a815d",
+    "unsmoothed-early.csv": "6f3227b462b892f2d8665b6c365c6760c7499c21644d108f54b70012feba1c46"
+  },
+  "fingerprint": "fa21dd2819a6a36eafcacbd383c56c6c49a9d946c235665ce72e69851c2dcc1a",
+  "plan": "8866c0557a0eff836f3a7fde56711b6e50e4a1b7277b6d4f2ada483105abc923"
+}

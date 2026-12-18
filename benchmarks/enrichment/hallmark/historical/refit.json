@@ -1,0 +1,28 @@
+{
+  "March": "0d93387fc9d367ca10faf0c701e3dad2a2286f42216365875c1109b696f433c5",
+  "design": "cf32a77a256e881e7047a9ee6af62f3a608525eda9ad55f579b2bd81b0675db1",
+  "hvg": 1595,
+  "magic": {
+    "decay": 1,
+    "knn": 4,
+    "n_jobs": 4,
+    "n_pca": 100,
+    "random_state": 240308,
+    "solver": "exact",
+    "t": 1,
+    "verbose": false
+  },
+  "matrix": "c40cda5f10a9180ff05026cc1e2f5897a07d8c05791dc5ef829311c5dde24621",
+  "max_abs_operator_error": 0.0,
+  "nnz": 376724,
+  "recipe": "refit",
+  "selected": 1933,
+  "versions": {
+    "graphtools": "1.5.3",
+    "magic-impute": "3.0.0",
+    "numpy": "2.2.5",
+    "ripser": "0.6.12",
+    "scikit-learn": "1.5.2",
+    "scipy": "1.15.2"
+  }
+}
