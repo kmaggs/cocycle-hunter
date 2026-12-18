@@ -1,0 +1,51 @@
+pathway,mapped,historical,unique_measured,ambiguous_excluded,single_all,detect_all,single_early,detect_early,two_all,two_early
+TNF-alpha Signaling via NF-kB,191,100,189,0,89,171,100,175,100,109
+Hypoxia,193,63,181,0,60,162,61,167,65,80
+Cholesterol Homeostasis,71,24,68,0,24,66,29,66,24,35
+Mitotic Spindle,196,26,195,0,25,188,32,192,29,35
+Wnt-beta Catenin Signaling,40,5,38,0,5,35,7,36,5,8
+TGF-beta Signaling,52,12,51,0,12,50,9,50,12,11
+IL-6/JAK/STAT3 Signaling,79,23,73,0,18,63,20,65,23,25
+DNA Repair,144,13,138,0,8,133,18,133,12,19
+G2-M Checkpoint,194,37,183,0,41,181,59,181,40,55
+Apoptosis,155,58,154,0,47,137,47,139,57,58
+Notch Signaling,31,5,30,0,5,29,7,29,5,8
+Adipogenesis,196,35,186,0,24,179,29,181,35,37
+Estrogen Response Early,195,45,187,0,46,168,46,174,48,50
+Estrogen Response Late,192,56,180,0,57,157,54,161,54,59
+Androgen Response,98,29,95,0,23,93,32,93,29,39
+Myogenesis,195,47,183,0,48,137,51,146,51,55
+Protein Secretion,94,7,93,0,7,93,6,93,8,12
+Interferon Alpha Response,90,29,84,0,26,79,32,80,31,37
+Interferon Gamma Response,184,59,178,0,49,151,55,158,61,68
+Apical Junction,193,34,184,0,29,144,30,152,34,36
+Apical Surface,44,5,40,0,5,33,7,35,5,9
+Hedgehog Signaling,36,5,34,0,6,25,7,26,5,6
+Complement,185,50,174,1,42,138,48,142,50,54
+Unfolded Protein Response,109,24,103,0,19,101,24,101,23,28
+PI3K/AKT/mTOR  Signaling,99,11,95,0,12,87,13,88,13,16
+mTORC1 Signaling,188,36,179,0,33,174,47,174,37,61
+E2F Targets,196,35,189,0,42,187,58,188,35,55
+Myc Targets V1,184,10,177,0,12,176,18,177,11,19
+Myc Targets V2,55,5,55,0,5,55,8,55,5,8
+Epithelial Mesenchymal Transition,194,78,190,0,79,154,92,161,79,90
+Inflammatory Response,193,57,184,0,40,128,48,139,55,56
+Xenobiotic Metabolism,192,38,176,0,33,146,39,146,36,39
+Fatty Acid Metabolism,150,27,144,0,22,132,23,133,25,32
+Oxidative Phosphorylation,195,12,180,0,7,179,9,178,12,10
+Glycolysis,194,36,187,0,29,166,38,174,34,54
+Reactive Oxygen Species Pathway,45,9,42,0,9,39,8,40,9,10
+p53 Pathway,192,53,185,0,51,176,53,178,50,60
+UV Response Up,151,35,143,0,28,129,34,130,35,43
+UV Response Dn,142,35,135,0,35,122,34,126,38,40
+Angiogenesis,35,15,34,0,14,29,16,30,14,15
+heme Metabolism,188,22,173,0,17,155,14,156,20,25
+Coagulation,129,36,110,0,34,86,40,88,35,43
+IL-2/STAT5 Signaling,193,59,187,0,54,156,52,160,59,56
+Bile Acid Metabolism,111,16,99,0,8,76,10,77,15,15
+Pperoxisome,102,11,97,0,9,82,12,84,10,14
+Allograft Rejection,186,37,171,1,29,112,37,118,38,49
+Spermatogenesis,129,19,104,1,13,71,21,74,20,24
+KRAS Signaling Up,196,61,186,1,57,148,66,154,63,71
+KRAS Signaling Dn,191,29,152,0,19,85,20,88,28,31
+Pancreas Beta Cells,39,4,31,0,3,16,4,16,5,3

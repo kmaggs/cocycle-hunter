@@ -1,0 +1,55 @@
+{
+  "archived_layer_max_abs_error": {
+    "log1p_10k": 7.430552405596202e-07,
+    "raw_counts": 9.655732551294705e-07
+  },
+  "design": "cf32a77a256e881e7047a9ee6af62f3a608525eda9ad55f579b2bd81b0675db1",
+  "expression": {
+    "log.npz": "7c7dc048a320a10d04e81ddc4e0ef0cedaf915699ec3a8a16d9908040c58e6c9",
+    "single.npy": "e478c0bee8b3465c4269c0a8eec54107d67166c173f2d7bf43ab12fc7435c6a5",
+    "two.npy": "9a90fcf164a0e87679afb6877f4c3bf5e3ce1872b7d04ccaef3509181f6ff1b8",
+    "two.npz": "57cc65bda8aeb860e71ce42e6fb2758677be0297524d366f57a55820603d2987"
+  },
+  "features": {
+    "single_all": 1637,
+    "single_early": 1838,
+    "single_historic": 1595,
+    "two_all": 2364,
+    "two_early": 2496,
+    "two_historic": 2359
+  },
+  "pilot_panels": "fc0f155fb14af73c4d19ccf0849c899fe280e59336e1f0c2adb16f833c5568f2",
+  "provenance": {
+    "Hallmarks": "f55f55619d7c5a527bd91558a689f212dcde1ee8b7764db7937509b3ef79e33e",
+    "March_MAGIC": "0d93387fc9d367ca10faf0c701e3dad2a2286f42216365875c1109b696f433c5",
+    "UMIs": "53538f3601e86531032f0cab09606453e45f3161aa4bc8d31289d1aa5a827d1c",
+    "androgen_design": "9d9d82d525980b7b720b8646c76f0ea99f6f9b6e667adce62db73323d0f04121",
+    "annotations": "ae397d0bd9d3b75efbebb52416f609b79e999eafe6a1fd8451e3168638440a53",
+    "markers": "eb666ba4f7b7a8b2845e1586d42687feaf813e9fa1fdadba89dacd4093411ac0",
+    "orthologs": "892b8505818b832498987ad5d7037084b34c9017affc5e2c17858a94a3bea16d",
+    "pre_MAGIC": "58150eae8fa1d0d94d686d2903cefb021a1b761bc6af03224ba980f93361974e",
+    "previous_geometry": "15fb741a916077a836836fa5316291afd15d6b6934ee811cdb03ecdeab67c4a0"
+  },
+  "seeds": [
+    49001,
+    49002,
+    49003,
+    49004,
+    49005,
+    49006,
+    49007,
+    49008,
+    49009,
+    49010
+  ],
+  "versions": {
+    "anndata": "0.11.4",
+    "magic-impute": "3.0.0",
+    "numpy": "2.2.5",
+    "pandas": "2.2.3",
+    "ripser": "0.6.12",
+    "scanpy": "1.11.1",
+    "scikit-learn": "1.5.2",
+    "scipy": "1.15.2"
+  }
+}
