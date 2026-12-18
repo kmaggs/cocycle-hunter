@@ -36,6 +36,18 @@ The [source audit](transformation.json) verified the first step against all 220,
 
 On the **same 93 genes and 1,100-cell samples**, the [earlier pilot](../README.md) obtained median smoothed scores of 0.0157 with pooled whole-transcriptome Pearson residuals and 0.0664 with the synthetic count adjustment. The present input gives 0.310. The contrast supports sensitivity to the input transformation. It does not isolate the second normalization or log, and the previous control sets used different matching rules and 999 draws. The synthetic and biological workflows share the geometric smoother. Their expression transforms differ.
 
+### Which part matches the synthetic benchmark?
+
+| Step | [Synthetic ring detection](../../../pilot150/RESULTS.md) | Prostate local PCA without MAGIC |
+|---|---|---|
+| Expression | Gene-wise negative-binomial Pearson residuals, with a depth factor estimated from each panel | The two successive transforms above, using whole-cell totals before subsetting |
+| Input geometry | Three centred PCs, with one uniform rescaling to match the reference cloud radius | Three centred PCs in their original units |
+| Local smoothing | Six half-steps perpendicular to a local line, using 60 neighbours in a 600-cell sample | Same 10% rule and six half-steps, using 110, 220 or 440 neighbours |
+| Ring score | Lifetime contrast divided by scaled diameter | Same score |
+| Statistical reference | Shuffle cells independently within each gene and refit for each simulated dataset | Compare the three-draw median to those of other matched gene sets in the same cells |
+
+As a [replay check](../../test_androgen_stages.py), we passed all 18 stored pre-smoothing prostate point clouds without MAGIC to the original [synthetic smoother](../../../pilot150/local.py). The maximum absolute difference from the stored smoothed coordinates was zero. The prostate implementation additionally handles coincident points. Uniform rescaling does not alter this diameter-normalized score. The separate 3,000-cell phase benchmark included a lighter primary setting with 5% neighbours and three passes. The match here is to the 600-cell detection recipe.
+
 ## How much does global MAGIC add?
 
 ![All observed ring scores and all matched controls, together with stage order and return angles](figures/comparison.png)

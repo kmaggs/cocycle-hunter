@@ -223,3 +223,15 @@ def test_signed_gaps_and_input():
             means = [z[subset.stage.to_numpy() == stage].mean() for stage in [1, 2, 0, 10]]
             angles = np.angle(np.array(means[1::2]) / np.array(means[::2]), deg=True)
             np.testing.assert_allclose(gaps.loc[(*k, lib)].to_numpy(), angles, atol=1e-10)
+
+
+def test_synthetic_smoother_replays_no_magic_clouds():
+    """Starting after expression preprocessing and PC fitting, compare both implementations."""
+    from ..pilot150.local import move as synthetic_move
+
+    with np.load(OUT / "geometry.npz") as g:
+        for p, d, n in product(PANELS, DRAWS, SIZES):
+            before = g[key_for(p, d, n, "log") + "_xyz"]
+            after = g[key_for(p, d, n, "local") + "_xyz"]
+            replay = synthetic_move(before, n // 10, 6, dimensions=1)
+            np.testing.assert_allclose(replay, after, atol=1e-10, rtol=1e-10)
