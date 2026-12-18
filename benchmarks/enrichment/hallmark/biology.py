@@ -38,7 +38,7 @@ def markers(w):
     return [np.flatnonzero(d[key] & ~excluded) for key in ["s", "g2m"]]
 
 
-def record(recipe, seed, name):
+def record(recipe, seed, name, *, marker_lists=None):
     w = "all" if name == REFS[0] else "early"
     d = design()
     p = list(d["terms"]).index(name)
@@ -84,7 +84,7 @@ def record(recipe, seed, name):
                 row.update(values, chronology_status="ok")
                 time_rows += [{**basic, **r} for r in by_stage]
     else:
-        heldout = markers(w)
+        heldout = markers(w) if marker_lists is None else marker_lists
         for cols in heldout:
             require(len(cols) > 0 and not np.intersect1d(cols, genes(w, recipe, p)).size, "Marker leakage")
         signals = np.column_stack([read("single", cols, rows).mean(1) for cols in heldout])

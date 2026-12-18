@@ -114,13 +114,16 @@ def filter_cells(recipe, legacy, d):
     return small, mask, kept
 
 
-def score(x):
+def score(x, fixed=None):
     require(x.shape[1] > 2, "Insufficient genes for historical PCA")
     y = PCA(n_components=2, svd_solver="arpack", random_state=0).fit_transform(x).astype("float32")
     require(np.isfinite(y).all(), "Nonfinite local PCs")
-    density = np.exp(KernelDensity(kernel="gaussian", bandwidth=0.2).fit(y).score_samples(y))
-    lo, hi = np.percentile(density, [5, 100])
-    ix = np.flatnonzero((lo < density) & (density < hi))
+    if fixed is None:
+        density = np.exp(KernelDensity(kernel="gaussian", bandwidth=0.2).fit(y).score_samples(y))
+        lo, hi = np.percentile(density, [5, 100])
+        ix = np.flatnonzero((lo < density) & (density < hi))
+    else:
+        ix = fixed
     filtered = y[ix]
     diameter = float(pdist(filtered).max())
     h = ripser(filtered, maxdim=1, coeff=2)["dgms"][1]

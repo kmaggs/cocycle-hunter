@@ -1,8 +1,10 @@
 # Circular gene set enrichment in regenerating prostate
 
+[Completed 50-pathway screen, PCA and density pilot, and historical replay](hallmark/README.md)
+
 [Follow-up on Androgen Response and the synthetic MAGIC comparison](androgen-pilot/README.md)
 
-**Proposed analysis.** The coverage counts below are measured. The only new geometric calculations on these raw data were for runtime on random gene sets. This proposal contains no new pathway rankings, enrichment probabilities or biological validation.
+**Earlier proposal for matched-gene testing.** The coverage counts below are measured. The subsequent [descriptive screen](hallmark/README.md) reports pathway rankings using a separate design. The matched-gene tests proposed below have not been run across all pathways.
 
 The primary question is whether a predefined pathway produces a more prominent persistent loop than comparable gene sets in the same cells. A second question is whether cells follow the castration and regeneration stages around that loop. Keep the stage order hidden until the geometry and enrichment table are fixed.
 

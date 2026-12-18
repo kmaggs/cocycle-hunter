@@ -189,7 +189,7 @@ def run(which, workers):
     print(summary.round(4).to_string(index=False), flush=True)
     if which == "develop":
         picked = choose(summary)
-        picked["plan"] = sha256(ROOT / "PILOT_PLAN.md")
+        picked["plan"] = sha256(DEST / "plan-as-run.txt")
         picked["draw_table"] = sha256(path)
         print(picked, flush=True)
         lock = DEST / "choice.json"
