@@ -23,6 +23,6 @@ The 2,496 early HVGs occupy 79 joint bins. The three panels occupy 22, 26 and 52
 | Medium | 0.342 / 0.342 | 31.4% / 31.3% | 9 |
 | Large | 0.383 / 0.395 | 34.0% / 34.1% | 37 |
 
-The large panel has slightly lower mean expression than the matched sets. This comparison does not match genes on coexpression, functional annotation or their stage-specific profiles. The reference hypothesis treats membership as exchangeable within the expression and detection bins.
+The large panel has slightly lower mean log expression (0.38282) than every matched set (0.38349 to 0.42184). The Small and Medium means lie inside their matched ranges. This comparison does not match genes on coexpression, functional annotation or their stage-specific profiles. The reference hypothesis treats membership as exchangeable within the expression and detection bins.
 
 The saved [draws](draws.npz) contain each gene list and the matching features. Row zero is the observed panel. The other 99 rows share permutation numbers across the panels. The SHA-256 of the design archive used by the workers was `c29717348036656e2fed2ccc6cf4475892cbd218b68e4e87386a2c565d54e012`.

@@ -6,6 +6,8 @@ The 48- and 71-gene panels show a prominent loop after local PCA smoothing. The 
 
 ![Before and after smoothing, with paired persistence diagrams](full.png)
 
+[Matched gene-set test on the early window](matched/README.md) · [All-stage planning note](matched/ALL_STAGES_PLAN.md)
+
 ## Reading the results
 
 Each persistence point represents a loop in the three-dimensional cloud. Birth and death are the distances where that loop appears and disappears in the Vietoris–Rips filtration. The diamond identifies the longest lifetime, death minus birth. A high [ring score](../../../pilot150/TABLES.md#ring-score-and-decisions) means that the leading loop stands out relative to other loops and to the diameter of the cloud. The diameter is the largest pairwise distance. For lifetimes sorted from longest to shortest, subtract half of the second, a quarter of the third and so on from the first, then divide by the diameter times √3/2. Scores are descriptive. They provide neither a calibrated significance level nor a measure of phase accuracy.

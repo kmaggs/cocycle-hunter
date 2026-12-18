@@ -6,6 +6,7 @@ import pandas as pd
 from ..statistics import diameter_score, holm
 from ..storage import save_npz, sha256
 from .coverage import require
+from .early_hvg import measure
 from .early_null import CACHE, OUT, SIZES, SOURCE, STATES, B, N
 
 
@@ -102,6 +103,11 @@ def save_examples(scores):
                 examples[key + "_draw"] = np.array(draw)
                 for state in STATES:
                     examples[key + "_" + state] = fit[state]
+                # Trace the leading interval only for the displayed smoothed examples.
+                h, trace, stats = measure(fit["after"])
+                np.testing.assert_array_equal(h, fit["after_h"])
+                require(stats["ring"] == float(fit["after_score"]), "Changed example score")
+                examples[key + "_trace"] = trace
     save_npz(OUT / "examples.npz", **examples)
 
 
