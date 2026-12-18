@@ -18,8 +18,9 @@ from ...storage import DOWNLOADS, integers, save_npz, sha256, write_json
 from ..androgen_single import DESIGN
 from ..cell_cycle import WINDOW
 from ..coverage import GMT, LEGACY, ORTHOLOGS, require
-from ..early_hvg import OUT as PREVIOUS, RAW
-from .core import CACHE, N, ROOT, SAMPLES, WINDOWS
+from ..early_hvg import OUT as PREVIOUS
+from ..early_hvg import RAW
+from .core import CACHE, ROOT, SAMPLES, WINDOWS, N
 
 RAW_MATRIX = CACHE / "counts.npz"
 SINGLE = CACHE / "log.npz"
@@ -117,6 +118,7 @@ def samples(frame):
 def logs(archive):
     """Compute a genuine single log and check all archived nonzero values."""
     import json
+
     from anndata.io import read_elem
 
     source = json.loads((CACHE / "origin.json").read_text())

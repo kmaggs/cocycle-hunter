@@ -22,4 +22,3 @@ Keep other choices fixed unless indicated. Report all results even if the primar
 5. Revisit the historical cohort and paper pipeline separately. Reproduce the printed scores on the archived March matrix. Refit global MAGIC on the archived two-step inputs, on the genuine single log with the same old features and on the single log with re-estimated features. Use the original global and panel density filters, two PCs, field of two elements and exponent 99. Keep this score scale and cohort separate from the local screen. No reuse of the original probabilities.
 
 All alternatives are descriptive. No downstream replacement of the primary choice based on the ranks.
-
